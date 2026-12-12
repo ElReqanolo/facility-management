@@ -6,6 +6,8 @@ Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (l�
 
 Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen gelöst werden und warum, Beispiel, typische Fehler – Feld `lern`, gesammelt am Ende jeder Fach-Datei), danach geht es ans Üben. Zu jedem Thema mit Formeln (Mathe, BWL, Bau) gibt es neben dem Spickzettel eine **Formelsammlung** – einzeln am Thema oder gesammelt pro Fach (`formeln:FS([Name, Formel], …)` im Thema).
 
+**Karteikarten** (Leitner-System) in jedem Fach – für das ganze Fach (Karte auf der Themenseite) oder pro Thema (Knopf „🗂️ Karten“). Nach dem Umdrehen bewertest du dich selbst: ❌ **Nicht gewusst** → Karte kommt in derselben Runde nach drei Karten wieder · 🤔 **Unsicher** → ein Fach zurück · ✅ **Gewusst** → ein Fach weiter. Fach 1–5 heißt 1, 3, 7, 14 und 30 Tage Pause. Pro Runde kommen alle fälligen Karten und bis zu 15 neue. Die Karten entstehen automatisch aus der Fragenbank (`QB`, richtige Antwort + Erklärung auf der Rückseite), den Zeilen der Formelsammlung und dem optionalen Themen-Feld `karten:[[vorne, hinten], …]` (genutzt in Mathe). Der Fortschritt steht im Speicherstand (`S.kk`).
+
 **Mathe** (`mathe.js`): LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
 
 **BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.

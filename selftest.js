@@ -25,6 +25,11 @@ const {chromium}=require('playwright');
       if(g.fields&&!document.querySelector('.fields input:not([readonly])')&&correct(g)!==true)bad.push('Joker trägt falschen Wert ein: '+t.id)}}
     // Überspringen: neue Aufgabe, Boss-Platz, Leben und Serie bleiben
     S.f='mathe';S.skip=2;S.streak=4;start(null);{const n=cur.n,l=cur.lives,g=cur.g;$('skp').click();if(cur.n!==n||cur.lives!==l||S.streak!==4||S.skip!==1||cur.g===g)bad.push('Überspringen kaputt')}
+    // Karteikarten: jedes Thema hat Karten, IDs eindeutig, Leitner-Fächer wandern richtig
+    for(const t of ALL){const C=kkCards(t);if(!C.length)bad.push('keine Karteikarten: '+t.id);if(new Set(C.map(c=>c.id)).size!==C.length)bad.push('Karten-ID doppelt: '+t.id);
+      for(const c of C){d.innerHTML=c.f+'<hr>'+c.b;tex(d);const e=d.querySelector('.katex-error');if(e)bad.push('Karteikarte '+t.id+': '+e.title)}}
+    {S.f='steuer';S.kk={};kk();const c=KQ.q[0];$('kkflip').click();$('kkok').click();if(S.kk[c.id][0]!==1||!(S.kk[c.id][1]>Date.now()))bad.push('Karteikarte: Gewusst kaputt');
+     const d=KQ.q[0];$('kkflip').click();document.querySelector('#kkr button').click();if(S.kk[d.id][0]!==0||KQ.q[Math.min(3,KQ.q.length-1)]!==d)bad.push('Karteikarte: Nicht gewusst kaputt');S.kk={}}
     // Parser
     const t=[['1,5',1.5],['3/4',.75],['sqrt(2)',Math.SQRT2],['2√3',2*Math.sqrt(3)],['3pi/4',3*Math.PI/4],['-2',-2],['2^3',8],['40.000',40000],['1.234,5',1234.5],['12,5 %',12.5],['0.5',.5],['-1.500',-1500],['2 500 €',2500]];
     t.forEach(([s,v])=>{if(Math.abs(parseNum(s)-v)>1e-9)bad.push('parse '+s)});
