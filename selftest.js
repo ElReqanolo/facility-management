@@ -17,6 +17,7 @@ const {chromium}=require('playwright');
     ALL.forEach(t=>t.gens.forEach(x=>{if(!G[x])bad.push('unbekannter Generator '+x)}));
     ALL.map(t=>t.id).forEach((id,i,a)=>{if(a.indexOf(id)!==i)bad.push('Themen-ID doppelt: '+id)});   // S.t ist fächerübergreifend nach ID
     for(const t of ALL){if(!t.lern)bad.push('Erklärung fehlt: '+t.id)}
+    for(const t of ALL){if(!POD[t.id])bad.push('Podcast fehlt: '+t.id)}
     for(const t of ALL)for(const [k,h] of [['Spickzettel',t.theory],['Formeln',t.formeln||''],['Erklärung',t.lern||'']]){d.innerHTML=h;tex(d);const e=d.querySelector('.katex-error');if(e)bad.push(k+' '+t.id+': '+e.title)}
     // Tipp-Joker: nie die richtige Antwort ausblenden, eingetragene Werte müssen stimmen
     for(const f of Object.keys(SUBJ)){S.f=f;for(const t of fach().topics())for(let k=0;k<5;k++){S.tip=5;start(t.id);const g=cur.g;
@@ -34,9 +35,11 @@ const {chromium}=require('playwright');
     const t=[['1,5',1.5],['3/4',.75],['sqrt(2)',Math.SQRT2],['2√3',2*Math.sqrt(3)],['3pi/4',3*Math.PI/4],['-2',-2],['2^3',8],['40.000',40000],['1.234,5',1234.5],['12,5 %',12.5],['0.5',.5],['-1.500',-1500],['2 500 €',2500]];
     t.forEach(([s,v])=>{if(Math.abs(parseNum(s)-v)>1e-9)bad.push('parse '+s)});
     if(!isNaN(parseNum('alert(1)')))bad.push('parser accepts code');
-    return [...new Set(bad)].slice(0,30)});
+    {S.f='steuer';home();document.querySelector('[onclick^="pod("]').click();if(!document.getElementById('au')||!document.querySelector('details p'))bad.push('Podcast-Seite kaputt')}
+    return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
+  const fs=require('fs');for(const id of res[1])if(!fs.existsSync(__dirname+'/podcast/'+id+'.mp3'))errs.push('MP3 fehlt: podcast/'+id+'.mp3');
   // kaputter Speicherstand darf die Seite nicht leer lassen
   const p2=await b.newPage();p2.on('pageerror',e=>errs.push('kaputter Speicher: '+e.message));
   await p2.addInitScript(()=>localStorage.setItem('mq','{kaputt'));await p2.goto('file://'+__dirname+'/index.html');
   await p2.waitForFunction(()=>document.getElementById('app').children.length>0,null,{timeout:5000}).catch(()=>errs.push('kaputter Speicher: Seite bleibt leer'));
-  console.log(errs.concat(res).join('\n')||'OK');await b.close();process.exit(errs.length+res.length?1:0)})();
+  console.log(errs.concat(res[0]).join('\n')||'OK');await b.close();process.exit(errs.length+res[0].length?1:0)})();

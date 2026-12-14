@@ -32,7 +32,7 @@ main:focus{outline:none}
 .stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
 .mut{color:var(--mut);font-size:.9rem}
 button{font:inherit;border:0;border-radius:10px;padding:.55rem 1rem;cursor:pointer;background:var(--pri);color:#fff;font-weight:600}
-button.sec{background:var(--soft2);color:var(--acc)}
+button.sec{background:var(--soft2);color:var(--acc)}button.sec[aria-pressed=true]{background:var(--acc);color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
 .q{font-size:1.08rem;overflow-x:auto}
@@ -191,11 +191,16 @@ function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topi
 <div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, ${livesOf(lvlOf())} Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
 ${(k=>`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🗂️ Karteikarten</h3><b>${k.due}</b> fällig · <b>${k.neu}</b> neu · ${k.all} Karten insgesamt<div class="mut">Was du nicht weißt, kommt in derselben Runde wieder. Was du kannst, wandert ein Fach weiter und kommt erst nach 1, 3, 7, 14 und zuletzt 30 Tagen wieder.</div><div class="row"><button onclick="kk()">Karteikarten lernen</button></div></div>`)(kkStat(T))}
 ${F.card||''}
-<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
+<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button>${POD[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
 <p class="mut">${F.hint||''}</p>`)}
 function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function pod(id){const T=fach().topics(),i=T.findIndex(x=>x.id===id),t=T[i],nx=T.slice(i+1).find(x=>POD[x.id]);
+  show(`<div class="card theory"><div class="tag">🎧 Podcast · Lena erklärt, Tom fragt</div><h2>${t.emo} ${t.name}</h2><audio id="au" controls preload="metadata" src="podcast/${id}.mp3" style="width:100%"></audio>
+  <div class="row" role="group" aria-label="Tempo">${[1,1.25,1.5,1.75].map(v=>`<button class="sec" aria-pressed="${v===1}" onclick="$('au').playbackRate=${v};this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${de(v)}×</button>`).join('')}</div>
+  <details><summary>Skript mitlesen</summary>${POD[id].split('\n').map(l=>`<p><b>${l.startsWith('LENA')?'Lena':'Tom'}:</b> ${l.slice(l.indexOf(': ')+2)}</p>`).join('')}</details>
+  <div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="lern('${id}')">📖 Erklärung</button>${nx?`<button class="sec" onclick="pod('${nx.id}')">Nächste Folge ▶</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function formeln(id){const T=fach().topics().filter(t=>t.formeln&&(!id||t.id===id));show(`<div class="card theory"><div class="tag">📋 Formelsammlung</div><h2>${id?T[0].name:fach().name}</h2>${T.map(t=>(id?'':`<h3>${t.emo} ${t.name}</h3>`)+t.formeln).join('')}<div class="row">${id?`<button onclick="start('${id}')">Jetzt üben</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 // ---------- Karteikarten (Leitner-System) ----------
@@ -294,5 +299,6 @@ addEventListener('load',subjects);   // nach dem Neuladen immer auf der Startsei
 <script src="bau.js?v=5"></script>
 <script src="fm.js?v=5"></script>
 <script src="steuer.js?v=1"></script>
+<script src="podcast.js?v=1"></script>
 </body>
 </html>
