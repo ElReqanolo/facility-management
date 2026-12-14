@@ -10,6 +10,10 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 
 **Podcasts** 🎧 zu jedem Thema aller Fächer (47 Folgen, zusammen etwa 2¾ Stunden): Lena erklärt, Tom fragt nach und macht die typischen Fehler, am Ende gibt es drei Quizfragen und eine Zusammenfassung. Knopf „🎧 Podcast“ am Thema; dort Tempo 1× bis 1,75×, „Skript mitlesen“ und „Nächste Folge“. Die Skripte stehen in `podcast.js` (Inhalt aus Erklärung und Spickzettel des Themas), das Audio in `podcast/<id>.mp3`. Vertont offline mit [Piper](https://github.com/rhasspy/piper) (Stimmen „kerstin“ und „thorsten“) – nach einer Änderung am Skript: `python3 podcast/tts.py <stimmen-ordner> <id>` (Anleitung oben in der Datei).
 
+**Überblicksvideos** 🎬 (NotebookLM, je etwa 8–12 Minuten) oben auf der Themenseite von BWL, Baukonstruktion, Facility Management und Steuerlehre. Die Dateien liegen in `video/<fach>.mp4`, eingetragen in `VIDEO` in `index.html`. Neues Video (z. B. für Mathe): verkleinern mit
+`ffmpeg -i quelle.mp4 -c:v libx264 -preset slow -crf 30 -tune stillimage -c:a aac -b:a 64k -ac 1 -movflags +faststart video/mathe.mp4`
+(aus ~45 MB werden so ~10 MB; GitHub erlaubt höchstens 100 MB pro Datei) und in `VIDEO` eine Zeile `mathe:'Titel'` ergänzen.
+
 **Mathe** (`mathe.js`): LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
 
 **BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.
