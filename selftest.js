@@ -35,9 +35,11 @@ const {chromium}=require('playwright');
     const t=[['1,5',1.5],['3/4',.75],['sqrt(2)',Math.SQRT2],['2√3',2*Math.sqrt(3)],['3pi/4',3*Math.PI/4],['-2',-2],['2^3',8],['40.000',40000],['1.234,5',1234.5],['12,5 %',12.5],['0.5',.5],['-1.500',-1500],['2 500 €',2500]];
     t.forEach(([s,v])=>{if(Math.abs(parseNum(s)-v)>1e-9)bad.push('parse '+s)});
     if(!isNaN(parseNum('alert(1)')))bad.push('parser accepts code');
+    {S.f='bau';home();if(!$('vid'))bad.push('Überblicksvideo fehlt auf der Fachseite');S.f='mathe';home();if($('vid'))bad.push('Mathe zeigt Video ohne Datei')}
     {S.f='steuer';home();document.querySelector('[onclick^="pod("]').click();if(!document.getElementById('au')||!document.querySelector('details p'))bad.push('Podcast-Seite kaputt')}
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
-  const fs=require('fs');for(const id of res[1])if(!fs.existsSync(__dirname+'/podcast/'+id+'.mp3'))errs.push('MP3 fehlt: podcast/'+id+'.mp3');
+  const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
+  for(const id of res[1])if(!fs.existsSync(__dirname+'/podcast/'+id+'.mp3'))errs.push('MP3 fehlt: podcast/'+id+'.mp3');
   // kaputter Speicherstand darf die Seite nicht leer lassen
   const p2=await b.newPage();p2.on('pageerror',e=>errs.push('kaputter Speicher: '+e.message));
   await p2.addInitScript(()=>localStorage.setItem('mq','{kaputt'));await p2.goto('file://'+__dirname+'/index.html');
