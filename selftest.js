@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
     ALL.forEach(t=>t.gens.forEach(x=>{if(!G[x])bad.push('unbekannter Generator '+x)}));
     ALL.map(t=>t.id).forEach((id,i,a)=>{if(a.indexOf(id)!==i)bad.push('Themen-ID doppelt: '+id)});   // S.t ist fächerübergreifend nach ID
     for(const t of ALL){if(!t.lern)bad.push('Erklärung fehlt: '+t.id)}
-    for(const t of ALL){if(!POD[t.id])bad.push('Podcast fehlt: '+t.id)}
+    for(const t of ALL){if(!POD[t.id]&&!NLM[t.id])bad.push('Podcast fehlt: '+t.id)}
     for(const t of ALL)for(const [k,h] of [['Spickzettel',t.theory],['Formeln',t.formeln||''],['Erklärung',t.lern||'']]){d.innerHTML=h;tex(d);const e=d.querySelector('.katex-error');if(e)bad.push(k+' '+t.id+': '+e.title)}
     // Tipp-Joker: nie die richtige Antwort ausblenden, eingetragene Werte müssen stimmen
     for(const f of Object.keys(SUBJ)){S.f=f;for(const t of fach().topics())for(let k=0;k<5;k++){S.tip=5;start(t.id);const g=cur.g;
@@ -36,10 +36,16 @@ const {chromium}=require('playwright');
     t.forEach(([s,v])=>{if(Math.abs(parseNum(s)-v)>1e-9)bad.push('parse '+s)});
     if(!isNaN(parseNum('alert(1)')))bad.push('parser accepts code');
     {S.f='bau';home();if(!$('vid'))bad.push('Überblicksvideo fehlt auf der Fachseite');S.f='mathe';home();if($('vid'))bad.push('Mathe zeigt Video ohne Datei')}
-    {S.f='steuer';home();document.querySelector('[onclick^="pod("]').click();if(!document.getElementById('au')||!document.querySelector('details p'))bad.push('Podcast-Seite kaputt')}
+    {S.f='steuer';home();if(document.querySelectorAll('audio[src^="podcast/nlm/"]').length!==NLM.steuer.length)bad.push('Fach-Podcast fehlt auf der Fachseite');
+     document.querySelector('[onclick^="pod("]').click();if(!document.querySelector('audio[src^="podcast/nlm/"]')||document.querySelector('details'))bad.push('NotebookLM-Podcast-Seite kaputt');
+     S.f='mathe';home();document.querySelector('[onclick^="pod("]').click();if(!document.querySelector('audio[src$=".mp3"]')||!document.querySelector('details p'))bad.push('Podcast-Seite kaputt');
+     S.f='fm';pod('f_fun');if(document.querySelectorAll('audio').length!==2)bad.push('mehrere Folgen pro Thema fehlen')}
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
-  for(const id of res[1])if(!fs.existsSync(__dirname+'/podcast/'+id+'.mp3'))errs.push('MP3 fehlt: podcast/'+id+'.mp3');
+  const [POD,NLM]=await p.evaluate(()=>[POD,NLM]);
+  for(const id of res[1])if(!NLM[id]&&!fs.existsSync(__dirname+'/podcast/'+id+'.mp3'))errs.push('MP3 fehlt: podcast/'+id+'.mp3');
+  for(const k in NLM)for(const [f] of NLM[k])if(!fs.existsSync(__dirname+'/podcast/nlm/'+f+'.m4a'))errs.push('M4A fehlt: podcast/nlm/'+f+'.m4a');
+  for(const f of fs.readdirSync(__dirname+'/podcast'))if(f.endsWith('.mp3')&&!POD[f.slice(0,-4)])errs.push('alte MP3 ohne Skript: '+f);
   // kaputter Speicherstand darf die Seite nicht leer lassen
   const p2=await b.newPage();p2.on('pageerror',e=>errs.push('kaputter Speicher: '+e.message));
   await p2.addInitScript(()=>localStorage.setItem('mq','{kaputt'));await p2.goto('file://'+__dirname+'/index.html');

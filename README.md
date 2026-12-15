@@ -8,7 +8,10 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 
 **Karteikarten** (Leitner-System) in jedem Fach – für das ganze Fach (Karte auf der Themenseite) oder pro Thema (Knopf „🗂️ Karten“). Nach dem Umdrehen bewertest du dich selbst: ❌ **Nicht gewusst** → Karte kommt in derselben Runde nach drei Karten wieder · 🤔 **Unsicher** → ein Fach zurück · ✅ **Gewusst** → ein Fach weiter. Fach 1–5 heißt 1, 3, 7, 14 und 30 Tage Pause. Pro Runde kommen alle fälligen Karten und bis zu 15 neue. Die Karten entstehen automatisch aus der Fragenbank (`QB`, richtige Antwort + Erklärung auf der Rückseite), den Zeilen der Formelsammlung und dem optionalen Themen-Feld `karten:[[vorne, hinten], …]` (genutzt in Mathe). Der Fortschritt steht im Speicherstand (`S.kk`).
 
-**Podcasts** 🎧 zu jedem Thema aller Fächer (47 Folgen, zusammen etwa 2¾ Stunden): Lena erklärt, Tom fragt nach und macht die typischen Fehler, am Ende gibt es drei Quizfragen und eine Zusammenfassung. Knopf „🎧 Podcast“ am Thema; dort Tempo 1× bis 1,75×, „Skript mitlesen“ und „Nächste Folge“. Die Skripte stehen in `podcast.js` (Inhalt aus Erklärung und Spickzettel des Themas), das Audio in `podcast/<id>.mp3`. Vertont offline mit [Piper](https://github.com/rhasspy/piper) (Stimmen „kerstin“ und „thorsten“) – nach einer Änderung am Skript: `python3 podcast/tts.py <stimmen-ordner> <id>` (Anleitung oben in der Datei).
+**Podcasts** 🎧 (Knopf „🎧 Podcast“ am Thema; dort Tempo 1× bis 1,75× und „Nächste Folge“):
+- **NotebookLM-Folgen** für BWL, Baukonstruktion, Facility Management und Steuerlehre (43 Folgen, je etwa 15–25 Minuten). Eingetragen in `NLM` in `podcast.js` (Themen-ID → Liste aus Datei und Titel; mehrere Folgen pro Thema möglich, eine Folge darf an mehreren Themen hängen). Unter der Fach-ID (`bwl`, `bau`, `fm`, `steuer`) stehen die Folgen über das ganze Fach, die auf der Fachseite unter dem Überblicksvideo erscheinen. Audio in `podcast/nlm/<datei>.m4a`, verkleinert mit
+`ffmpeg -i quelle.m4a -vn -c:a aac -b:a 32k -ac 1 -ar 24000 -movflags +faststart podcast/nlm/<datei>.m4a` (aus ~16 MB werden so ~5 MB). Welche Folge zu welchem Thema gehört, steht in den Zuordnungsdateien, die NotebookLM zu jedem Fach erzeugt hat.
+- **Lena-und-Tom-Folgen** (Computerstimmen) für alle Themen ohne NotebookLM-Folge, also Mathe und „Zuständigkeit der Finanzbehörden“: Lena erklärt, Tom fragt nach, mit „Skript mitlesen“. Skripte in `POD` in `podcast.js`, Audio in `podcast/<id>.mp3`. Vertont offline mit [Piper](https://github.com/rhasspy/piper) (Stimmen „kerstin“ und „thorsten“) – nach einer Änderung am Skript: `python3 podcast/tts.py <stimmen-ordner> <id>` (Anleitung oben in der Datei).
 
 **Überblicksvideos** 🎬 (NotebookLM, je etwa 8–12 Minuten) oben auf der Themenseite von BWL, Baukonstruktion, Facility Management und Steuerlehre. Die Dateien liegen in `video/<fach>.mp4`, eingetragen in `VIDEO` in `index.html`. Neues Video (z. B. für Mathe): verkleinern mit
 `ffmpeg -i quelle.mp4 -c:v libx264 -preset slow -crf 30 -tune stillimage -c:a aac -b:a 64k -ac 1 -movflags +faststart video/mathe.mp4`
@@ -28,7 +31,7 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 
 - `index.html` – Seitengerüst, Design und Spiellogik (Quiz, Boss-Kampf, XP, Speicherstand) plus gemeinsame Helfer (`ri`, `pick`, `shuffle`, `de`, `tn`, `mc`, `mcq`, Fragenbank `QB`).
 - `mathe.js`, `bwl.js`, `bau.js`, `fm.js`, `steuer.js` – je ein Fach: Generatoren (`Object.assign(G,{…})`), Themenliste und Eintrag `SUBJ.<fach>={…}`.
-- `podcast.js` + `podcast/` – Podcast-Skripte (`POD`, eine Folge pro Themen-ID), MP3s und das Vertonungsskript `tts.py`.
+- `podcast.js` + `podcast/` – NotebookLM-Folgen (`NLM`, Audio in `podcast/nlm/`), Lena-und-Tom-Skripte (`POD`), deren MP3s und das Vertonungsskript `tts.py`.
 - `katex/` – KaTeX 0.16.11 für die Formeln (MIT-Lizenz, siehe `katex/LICENSE`).
 
 Ein neues Fach: eigene `<fach>.js` nach diesem Muster anlegen und in `index.html` unter den anderen Fach-Dateien einbinden. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
