@@ -17,6 +17,8 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 `ffmpeg -i quelle.mp4 -c:v libx264 -preset slow -crf 30 -tune stillimage -c:a aac -b:a 64k -ac 1 -movflags +faststart video/mathe.mp4`
 (aus ~45 MB werden so ~10 MB; GitHub erlaubt höchstens 100 MB pro Datei) und in `VIDEO` eine Zeile `mathe:'Titel'` ergänzen.
 
+**Themenvideos** 🎬 für alle 9 Steuerlehre-Themen (NotebookLM, je 6–9 Minuten), oben in der Erklärung des Themas und über den Knopf „🎬 Video“ an der Themenkarte. Gleicher Weg: Datei `video/<themen-id>.mp4` (z. B. `video/s_gew.mp4`), in `VIDEO` eine Zeile `s_gew:'Titel'`.
+
 **Mathe** (`mathe.js`): LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
 
 **BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.

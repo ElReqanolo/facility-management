@@ -35,7 +35,7 @@ const {chromium}=require('playwright');
     const t=[['1,5',1.5],['3/4',.75],['sqrt(2)',Math.SQRT2],['2√3',2*Math.sqrt(3)],['3pi/4',3*Math.PI/4],['-2',-2],['2^3',8],['40.000',40000],['1.234,5',1234.5],['12,5 %',12.5],['0.5',.5],['-1.500',-1500],['2 500 €',2500]];
     t.forEach(([s,v])=>{if(Math.abs(parseNum(s)-v)>1e-9)bad.push('parse '+s)});
     if(!isNaN(parseNum('alert(1)')))bad.push('parser accepts code');
-    {S.f='bau';home();if(!$('vid'))bad.push('Überblicksvideo fehlt auf der Fachseite');S.f='mathe';home();if($('vid'))bad.push('Mathe zeigt Video ohne Datei')}
+    {S.f='bau';home();if(!$('vid'))bad.push('Überblicksvideo fehlt auf der Fachseite');S.f='mathe';home();if($('vid'))bad.push('Mathe zeigt Video ohne Datei');S.f='steuer';home();lern('s_gew');if(!$('tvid'))bad.push('Themenvideo fehlt in der Erklärung')}
     {S.f='steuer';home();if(document.querySelectorAll('audio[src^="podcast/nlm/"]').length!==NLM.steuer.length)bad.push('Fach-Podcast fehlt auf der Fachseite');
      document.querySelector('[onclick^="pod("]').click();if(!document.querySelector('audio[src^="podcast/nlm/"]')||document.querySelector('details'))bad.push('NotebookLM-Podcast-Seite kaputt');
      S.f='mathe';home();document.querySelector('[onclick^="pod("]').click();if(!document.querySelector('audio[src$=".mp3"]')||!document.querySelector('details p'))bad.push('Podcast-Seite kaputt');
