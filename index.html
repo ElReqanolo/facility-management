@@ -309,18 +309,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Karten kippen leicht zur Maus */
 .card.topic:hover{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
 @media (prefers-reduced-motion:reduce){.fill::after{clip-path:none}.intro.out{display:none}.menu.out{display:none}}
-/* Semester-Leiste und leere Semester */
-.sems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin:0 0 1.4rem}
-.sems button{display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;padding:.75rem .9rem;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);text-align:left;position:relative;overflow:hidden}
-.sems button b{font-size:1.7rem;line-height:1;letter-spacing:-.05em;font-weight:900}
-.sems button span{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.sems button small{font-size:.75rem;color:var(--mut);font-weight:500}
-.sems button.empty b{color:var(--mut);opacity:.55}
-.sems button:hover{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pri)}
-.sems button[aria-selected=true]{background:linear-gradient(135deg,var(--pri),#a855f7);color:#fff;box-shadow:0 14px 30px -14px var(--pri)}
-.sems button[aria-selected=true] span,.sems button[aria-selected=true] small,.sems button[aria-selected=true] b{color:#fff;opacity:1}
-.sems button[aria-selected=true]::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:shine 3s linear infinite}
-@media (max-width:640px){.sems{grid-template-columns:repeat(3,minmax(0,1fr))}.sems button{padding:.6rem .7rem}.sems button b{font-size:1.4rem}}
+/* Semester-Panels und leere Semester */
 .sempanel:not([hidden])>*{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
 .soon{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(1rem,4vw,3rem);padding:clamp(1.4rem,4vw,2.6rem);border-radius:26px;color:#fff;
   background:radial-gradient(60% 80% at 85% 10%,#3b2fd0 0,transparent 70%),radial-gradient(50% 70% at 0 100%,#0e3b4a 0,transparent 70%),#0a0b16;min-height:260px}
@@ -391,7 +380,7 @@ body.focusing header::after{content:"";position:absolute;left:0;bottom:-1px;heig
 .focus .row{justify-content:center}
 @media (max-width:640px){#fbtn.run{order:3}}   /* laufender Timer rückt auf dem Handy in die Zeile mit Level und XP */
 @media (prefers-reduced-motion:reduce){.focus.out{display:none}}
-/* ===== Startseite: gemeinsame Teile der Entwürfe ===== */
+/* ===== Startseite: Ring und Helfer ===== */
 .ring{position:relative;display:inline-grid;place-items:center;flex:none}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring circle{fill:none}.ring .rbg{stroke:var(--soft2)}
@@ -404,118 +393,98 @@ body.focusing header::after{content:"";position:absolute;left:0;bottom:-1px;heig
 .subs{display:grid;gap:clamp(.8rem,2vw,1.2rem)}
 .card.topic h3{margin:0}
 
-[data-hv] .sems button::after{display:none}
-/* ===== Entwurf A: Kapitel ===== */
-[data-hv=a] .hudA{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem 1.6rem;align-items:center;padding:1.4rem 1.6rem;border-radius:26px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);margin-top:-3.5rem;position:relative;z-index:2}
-[data-hv=a] .hudA .ring .rfg{stroke:var(--pri)}
-[data-hv=a] .hudAt .eyebrow{margin:0 0 .2rem}[data-hv=a] .hudAt h3{font-size:clamp(1.5rem,3.5vw,2.2rem);margin:0;letter-spacing:-.04em}[data-hv=a] .hudAt p:last-child{margin:.2rem 0 0;color:var(--mut)}
-[data-hv=a] .hudAc{list-style:none;margin:0;padding:0;display:flex;gap:.5rem}
-[data-hv=a] .hudAc li{display:flex;flex-direction:column;align-items:center;min-width:4.6rem;padding:.6rem .5rem;border-radius:16px;background:var(--soft)}
-[data-hv=a] .hudAc b{font-size:1.6rem;letter-spacing:-.04em;line-height:1}[data-hv=a] .hudAc span{font-size:.72rem;color:var(--mut);margin-top:.25rem;white-space:nowrap}
-[data-hv=a] .hudA .rwhelp{grid-column:1/-1;margin:0}
-[data-hv=a] .sems{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0 0 1.6rem}
-[data-hv=a] .sems::before{content:"";position:absolute;left:8.33%;right:8.33%;top:1.15rem;height:2px;background:linear-gradient(90deg,var(--pri) calc(var(--i)*20%),var(--line) calc(var(--i)*20%));transition:background .6s}
-[data-hv=a] .sems button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;position:relative;padding:0 .2rem .2rem}
-[data-hv=a] .sems button i{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--card);border:2px solid var(--line);transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
-[data-hv=a] .sems button b{position:absolute;top:0;height:2.3rem;display:grid;place-items:center;font-size:1rem;font-weight:800;color:var(--mut)}
-[data-hv=a] .sems button small{font-size:.78rem;color:var(--mut);font-weight:600}
-[data-hv=a] .sems button.empty i{border-style:dashed}
-[data-hv=a] .sems button:hover i{transform:scale(1.12);border-color:var(--pri)}
-[data-hv=a] .sems button[aria-selected=true] i{background:var(--pri);border-color:var(--pri);box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 22%,transparent),0 8px 24px -6px var(--pri)}
-[data-hv=a] .sems button[aria-selected=true] b{color:#fff}[data-hv=a] .sems button[aria-selected=true] small{color:var(--ink)}
-[data-hv=a] .sems button:focus-visible i{outline:3px solid var(--gold);outline-offset:3px}
-[data-hv=a] .subs{gap:.7rem}
-[data-hv=a] .rowA{display:grid;grid-template-columns:5.5rem 1fr auto auto auto;align-items:center;gap:1.4rem;padding:1.2rem 1.5rem;cursor:pointer;overflow:hidden}
-[data-hv=a] .rowA::before{display:none}
-[data-hv=a] .rowA::after{opacity:1;background:linear-gradient(90deg,hsla(var(--h),80%,55%,.22),hsla(var(--h),80%,55%,0) 70%);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-[data-hv=a] .rowA:hover::after{transform:none}
-[data-hv=a] .rowA:hover{transform:translateX(6px);border-color:hsla(var(--h),80%,60%,.5)}
-[data-hv=a] .rnum{font-size:3.6rem;font-weight:900;letter-spacing:-.07em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px hsla(var(--h),70%,60%,.8);transition:color .4s}
-[data-hv=a] .rowA:hover .rnum{color:hsla(var(--h),80%,60%,.9)}
-[data-hv=a] .rmain h3{font-size:1.4rem;letter-spacing:-.03em}[data-hv=a] .rmain p{margin:.25rem 0 0;max-width:46ch}
-[data-hv=a] .remo{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}[data-hv=a] .rowA:hover .remo{transform:scale(1.25) rotate(-10deg)}
-[data-hv=a] .rstat{font-size:.82rem;color:var(--mut);line-height:1.55;white-space:nowrap}[data-hv=a] .rstat b{color:var(--ink)}
-[data-hv=a] .rowA .ring>span{font-size:.78rem}
-@media (max-width:760px){[data-hv=a] .hudA{grid-template-columns:auto 1fr;margin-top:-2rem}[data-hv=a] .hudAc{grid-column:1/-1}[data-hv=a] .hudAc li{flex:1}
-  [data-hv=a] .rowA{grid-template-columns:auto 1fr auto;gap:.4rem 1rem;padding:1rem}[data-hv=a] .rnum{font-size:2.4rem;grid-row:span 2}[data-hv=a] .rstat{grid-column:2;white-space:normal}[data-hv=a] .rowA .ring{grid-row:1;grid-column:3}[data-hv=a] .rowA .go{grid-column:3;grid-row:2}
-  [data-hv=a] .rmain p{display:none}[data-hv=a] .sems button small{font-size:.66rem}}
+/* ===== Startseite: Rang, Studienverlauf, Fächer als Kapitel ===== */
+.hudA{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem 1.6rem;align-items:center;padding:1.4rem 1.6rem;border-radius:26px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);margin-top:-3.5rem;position:relative;z-index:2}
+.hudA .ring .rfg{stroke:var(--pri)}
+.hudAt .eyebrow{margin:0 0 .2rem}.hudAt h3{font-size:clamp(1.5rem,3.5vw,2.2rem);margin:0;letter-spacing:-.04em}.hudAt p:last-child{margin:.2rem 0 0;color:var(--mut)}
+.hudAc{list-style:none;margin:0;padding:0;display:flex;gap:.5rem}
+.hudAc li{display:flex;flex-direction:column;align-items:center;min-width:4.6rem;padding:.6rem .5rem;border-radius:16px;background:var(--soft)}
+.hudAc b{font-size:1.6rem;letter-spacing:-.04em;line-height:1}.hudAc span{font-size:.72rem;color:var(--mut);margin-top:.25rem;white-space:nowrap}
+.hudA .rwhelp{grid-column:1/-1;margin:0}
+.sems{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0 0 1.6rem}
+.sems::before{content:"";position:absolute;left:8.33%;right:8.33%;top:1.15rem;height:2px;background:linear-gradient(90deg,var(--pri) calc(var(--i)*20%),var(--line) calc(var(--i)*20%));transition:background .6s}
+.sems button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;position:relative;padding:0 .2rem .2rem}
+.sems button i{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--card);border:2px solid var(--line);transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
+.sems button b{position:absolute;top:0;height:2.3rem;display:grid;place-items:center;font-size:1rem;font-weight:800;color:var(--mut)}
+.sems button small{font-size:.78rem;color:var(--mut);font-weight:600}
+.sems button.empty i{border-style:dashed}
+.sems button:hover i{transform:scale(1.12);border-color:var(--pri)}
+.sems button[aria-selected=true] i{background:var(--pri);border-color:var(--pri);box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 22%,transparent),0 8px 24px -6px var(--pri)}
+.sems button[aria-selected=true] b{color:#fff}.sems button[aria-selected=true] small{color:var(--ink)}
+.sems button:focus-visible i{outline:3px solid var(--gold);outline-offset:3px}
+.subs{gap:.7rem}
+.card.rowA{display:grid;grid-template-columns:5.5rem 1fr auto auto auto;align-items:center;gap:1.4rem;padding:1.2rem 1.5rem;cursor:pointer;overflow:hidden}
+.card.rowA::before{display:none}
+.card.rowA::after{opacity:1;background:linear-gradient(90deg,hsla(var(--h),80%,55%,.22),hsla(var(--h),80%,55%,0) 70%);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card.rowA:hover::after{transform:none}
+.card.rowA:hover{transform:translateX(6px);border-color:hsla(var(--h),80%,60%,.5)}
+.rnum{font-size:3.6rem;font-weight:900;letter-spacing:-.07em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px hsla(var(--h),70%,60%,.8);transition:color .4s}
+.card.rowA:hover .rnum{color:hsla(var(--h),80%,60%,.9)}
+.rmain h3{font-size:1.4rem;letter-spacing:-.03em}.rmain p{margin:.25rem 0 0;max-width:46ch}
+.remo{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.rowA:hover .remo{transform:scale(1.25) rotate(-10deg)}
+.rstat{font-size:.82rem;color:var(--mut);line-height:1.55;white-space:nowrap}.rstat b{color:var(--ink)}
+.card.rowA .ring>span{font-size:.78rem}
+@media (max-width:760px){.hudA{grid-template-columns:auto 1fr;margin-top:-2rem}.hudAc{grid-column:1/-1}.hudAc li{flex:1}
+  .card.rowA{grid-template-columns:auto 1fr auto;gap:.4rem 1rem;padding:1rem}.rnum{font-size:2.4rem;grid-row:span 2}.rstat{grid-column:2;white-space:normal}.rowA .ring{grid-row:1;grid-column:3}.rowA .go{grid-column:3;grid-row:2}
+  .rmain p{display:none}.sems button small{font-size:.66rem}}
 
-/* ===== Entwurf B: Bento ===== */
-[data-hv=b] .bento{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;grid-template-rows:auto auto;gap:.9rem;margin-top:-3.5rem;position:relative;z-index:2}
-[data-hv=b] .bt{background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:1.1rem 1.2rem;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;min-height:118px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-[data-hv=b] .bt:hover{transform:translateY(-4px)}
-[data-hv=b] .bt.big{grid-row:span 2;flex-direction:row;align-items:center;gap:1.4rem;background:linear-gradient(140deg,#5146e6,#9d4ff0 60%,#e8a200 140%);color:#fff;border:0}
-[data-hv=b] .bt.big .eyebrow{color:rgba(255,255,255,.7);margin:0}[data-hv=b] .bt.big .eyebrow::before{background:#fff}
-[data-hv=b] .bt.big h3{font-size:clamp(1.7rem,4vw,2.6rem);margin:.1rem 0;letter-spacing:-.04em}[data-hv=b] .bt.big .mut{color:rgba(255,255,255,.75)}
-[data-hv=b] .bt.big .ring .rbg{stroke:rgba(255,255,255,.2)}[data-hv=b] .bt.big .ring .rfg{stroke:#fff}[data-hv=b] .bt.big .ring small{color:rgba(255,255,255,.7)}
-[data-hv=b] .bt b{font-size:2.3rem;letter-spacing:-.05em;line-height:1}[data-hv=b] .bt small{color:var(--mut);font-size:.8rem}
-[data-hv=b] .be{position:absolute;right:-.3rem;bottom:-.8rem;font-size:4.2rem;opacity:.16;transform:rotate(-12deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s}
-[data-hv=b] .bt:hover .be{transform:rotate(0) scale(1.1);opacity:.35}
-[data-hv=b] .bt.next{grid-column:span 3;justify-content:center;gap:.15rem}[data-hv=b] .bt.next b{font-size:1.5rem}
-[data-hv=b] .sems{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:.3rem;border-radius:99px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);margin:0 0 1.3rem}
-[data-hv=b] .sems::before{content:"";position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - .6rem)/6);border-radius:99px;background:var(--ink);transform:translateX(calc(var(--i)*100%));transition:transform .55s cubic-bezier(.65,0,.2,1)}
-[data-hv=b] .sems button{all:unset;cursor:pointer;position:relative;z-index:1;text-align:center;padding:.6rem 0;border-radius:99px;font-weight:700;font-size:.9rem;color:var(--ink);transition:color .4s}
-[data-hv=b] .sems button.empty{color:var(--mut)}
-[data-hv=b] .sems button[aria-selected=true]{color:var(--bg)}
-[data-hv=b] .sems button:focus-visible{outline:3px solid var(--gold)}
-[data-hv=b] .subs{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-[data-hv=b] .cardB{border:0;color:#fff;background:linear-gradient(150deg,hsl(var(--h),70%,48%),hsl(calc(var(--h) + 35),75%,30%));min-height:290px;gap:.4rem}
-[data-hv=b] .cardB::before{color:rgba(255,255,255,.7);top:auto;bottom:1.25rem;right:1.4rem;font-size:1rem}
-[data-hv=b] .cardB::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.18),transparent 60%)}
-[data-hv=b] .bwm{position:absolute;right:-1.5rem;bottom:-2rem;font-size:9rem;opacity:.18;transform:rotate(-14deg);z-index:-1;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-[data-hv=b] .cardB:hover .bwm{transform:rotate(0) scale(1.1) translate(-10px,-10px)}
-[data-hv=b] .btop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem}
-[data-hv=b] .bemo{width:3.2rem;height:3.2rem;display:grid;place-items:center;font-size:1.7rem;border-radius:16px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-[data-hv=b] .cardB .ring .rbg{stroke:rgba(255,255,255,.22)}[data-hv=b] .cardB .ring .rfg{stroke:#fff}[data-hv=b] .cardB .ring>span{font-size:.72rem}
-[data-hv=b] .cardB h3{font-size:1.45rem;letter-spacing:-.03em}[data-hv=b] .cardB p{margin:0;color:rgba(255,255,255,.8);font-size:.9rem}
-[data-hv=b] .bchips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}[data-hv=b] .bchips span{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;background:rgba(255,255,255,.16)}
-[data-hv=b] .cardB .go{background:#fff;color:#111;align-self:flex-start;margin-top:auto}[data-hv=b] .cardB:hover .go{background:#fff;color:hsl(var(--h),70%,35%)}
-[data-hv=b] .rwhelp{margin:.7rem 0 0}
-@media (max-width:760px){[data-hv=b] .bento{grid-template-columns:1fr 1fr 1fr;margin-top:-2rem}[data-hv=b] .bt.big{grid-column:1/-1;grid-row:auto}[data-hv=b] .bt.next{grid-column:1/-1}[data-hv=b] .bt{min-height:96px;padding:.9rem}[data-hv=b] .bt b{font-size:1.8rem}[data-hv=b] .sems button{font-size:.74rem}}
 
-/* ===== Entwurf C: Quest ===== */
-[data-hv=c] .hudC{display:grid;grid-template-columns:auto 1fr auto;gap:1rem 1.4rem;align-items:center;padding:1.2rem 1.4rem;border-radius:26px;margin-top:-3.5rem;position:relative;z-index:2;color:#fff;
-  background:linear-gradient(120deg,#1a1640,#2a1f6e 50%,#3b1f5e);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px -20px rgba(60,40,200,.6),inset 0 1px 0 rgba(255,255,255,.12)}
-[data-hv=c] .ava{position:relative;width:5.2rem;height:5.2rem;border-radius:22px;display:grid;place-items:center;font-size:2.6rem;background:radial-gradient(circle at 30% 25%,#fff6c9,#f2a900 55%,#b87400);box-shadow:0 0 0 4px rgba(255,255,255,.15),0 0 30px rgba(242,169,0,.5);animation:avaF 3s ease-in-out infinite}
-@keyframes avaF{50%{transform:translateY(-4px) rotate(-3deg)}}
-[data-hv=c] .ava b{position:absolute;right:-.5rem;bottom:-.5rem;min-width:2rem;height:2rem;padding:0 .4rem;border-radius:99px;display:grid;place-items:center;font-size:.95rem;background:#fff;color:#1a1640;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-[data-hv=c] .hudCt .eyebrow{color:rgba(255,255,255,.6);margin:0}[data-hv=c] .hudCt h3{margin:.1rem 0 .5rem;font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.04em}
-[data-hv=c] .xpC{position:relative;height:1.5rem;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
-[data-hv=c] .xpC i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#34d399,#a3e635,#fbbf24);box-shadow:0 0 16px rgba(163,230,53,.7);animation:grow 1.4s .3s cubic-bezier(.16,1,.3,1) both;transform-origin:left}
-[data-hv=c] .xpC i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.25) 0 10px,transparent 10px 20px);animation:stripes 1s linear infinite}
-@keyframes stripes{to{background-position:22px 0}}
-[data-hv=c] .xpC span{position:relative;display:block;text-align:center;font-size:.75rem;font-weight:800;line-height:1.5rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-[data-hv=c] .inv{display:flex;gap:.45rem}
-[data-hv=c] .slot{position:relative;width:3.4rem;height:3.4rem;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-[data-hv=c] .slot:hover{transform:translateY(-4px) rotate(-4deg)}
-[data-hv=c] .slot b{position:absolute;right:-.35rem;bottom:-.35rem;font-size:.72rem;padding:.05rem .4rem;border-radius:99px;background:var(--gold);color:#1a1640}
-[data-hv=c] .slot.gift{animation:wig 2.4s ease-in-out infinite}
-@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-10deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
-[data-hv=c] .hudC .rwhelp{grid-column:1/-1;margin:0;color:rgba(255,255,255,.65)}[data-hv=c] .hudC .rwhelp summary{color:#c4b5fd}
-[data-hv=c] .sems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;margin:0 0 1.4rem}
-[data-hv=c] .sems button{all:unset;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:.8rem .4rem;border-radius:20px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-[data-hv=c] .sems button small{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:800}
-[data-hv=c] .sems button b{font-size:2.2rem;line-height:1;letter-spacing:-.05em;font-weight:900}
-[data-hv=c] .sems button span{font-size:.7rem;color:var(--mut);font-weight:600}
-[data-hv=c] .sems button.empty{background:repeating-linear-gradient(135deg,var(--card) 0 10px,var(--soft) 10px 20px)}[data-hv=c] .sems button.empty b{opacity:.4}
-[data-hv=c] .sems button:hover{transform:translateY(-4px)}
-[data-hv=c] .sems button[aria-selected=true]{background:linear-gradient(160deg,#34d399,#0ea5a4);color:#fff;border-color:transparent;box-shadow:0 14px 30px -12px #10b981}
-[data-hv=c] .sems button[aria-selected=true] small,[data-hv=c] .sems button[aria-selected=true] span{color:rgba(255,255,255,.85)}
-[data-hv=c] .sems button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-[data-hv=c] .subs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-[data-hv=c] .cardC{padding:0;overflow:hidden}[data-hv=c] .cardC::before{color:rgba(255,255,255,.85);z-index:1}
-[data-hv=c] .cart{position:relative;height:150px;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,hsl(var(--h),90%,70%),hsl(var(--h),75%,45%) 50%,hsl(calc(var(--h) + 30),70%,25%));overflow:hidden}
-[data-hv=c] .cart::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.25) 1px,transparent 1.5px);background-size:16px 16px;opacity:.5}
-[data-hv=c] .cemo{position:relative;font-size:4.6rem;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:avaF 3.4s ease-in-out infinite;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-[data-hv=c] .cardC:hover .cemo{transform:scale(1.18) rotate(-8deg)}
-[data-hv=c] .cstars{position:absolute;left:.9rem;top:.7rem;color:#fde68a;letter-spacing:2px;font-size:1rem;text-shadow:0 1px 4px rgba(0,0,0,.4)}
-[data-hv=c] .cbody{padding:1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
-[data-hv=c] .cbody h3{font-size:1.3rem;letter-spacing:-.03em}[data-hv=c] .cbody p{margin:0;font-size:.84rem}
-[data-hv=c] .segs{display:flex;gap:3px;margin:.4rem 0 .1rem}[data-hv=c] .segs i{flex:1;height:7px;border-radius:3px;background:var(--soft2)}
-[data-hv=c] .segs i.s0{background:hsla(var(--h),70%,60%,.35)}[data-hv=c] .segs i.s1{background:hsl(var(--h),70%,60%)}[data-hv=c] .segs i.s2{background:linear-gradient(90deg,hsl(var(--h),70%,60%),#fbbf24)}[data-hv=c] .segs i.s3{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
-[data-hv=c] .cardC .go{margin-top:auto;align-self:stretch;text-align:center;background:linear-gradient(90deg,hsl(var(--h),75%,50%),hsl(calc(var(--h) + 30),75%,45%));color:#fff}
-[data-hv=c] .cardC .go::after{content:"▶"}
-@media (max-width:760px){[data-hv=c] .hudC{grid-template-columns:auto 1fr;margin-top:-2rem}[data-hv=c] .inv{grid-column:1/-1;justify-content:space-between}[data-hv=c] .slot{flex:1}[data-hv=c] .sems{grid-template-columns:repeat(3,1fr)}}
+.rbar,.rmeta{display:none}
+/* --- Variante 1: weniger Farbe --- */
+[data-hv="1"] .rnum{-webkit-text-stroke:1px var(--line);color:transparent}
+[data-hv="1"] .rowA:hover .rnum{color:var(--line)}
+[data-hv="1"] .rowA::after{display:none}
+[data-hv="1"] .rowA:hover{transform:none;border-color:var(--line)}
+[data-hv="1"] .remo,[data-hv="1"] .rstat,[data-hv="1"] .hudAt .eyebrow{display:none}
+[data-hv="1"] .ring .rfg{stroke:var(--ink)!important}
+[data-hv="1"] .rowA .ring>span{color:var(--mut)}
+[data-hv="1"] .hudAc li{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+[data-hv="1"] .sems button[aria-selected=true] i{background:var(--ink);border-color:var(--ink);box-shadow:none}
+[data-hv="1"] .sems button[aria-selected=true] b{color:var(--bg)}
+[data-hv="1"] .sems::before{background:var(--line)}
+[data-hv="1"] .rowA .go{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* --- Variante 2: Liste ohne Karten --- */
+[data-hv="2"] .hudA{background:none;border:0;box-shadow:none;border-bottom:1px solid var(--line);border-radius:0;padding:1.2rem 0 1.4rem;margin-top:0;grid-template-columns:auto 1fr auto}
+[data-hv="2"] .hudA .ring{width:64px!important;height:64px!important}[data-hv="2"] .hudA .ring b{font-size:1.4rem}[data-hv="2"] .hudA .ring small{display:none}
+[data-hv="2"] .hudAt .eyebrow{display:none}[data-hv="2"] .hudAt h3{font-size:1.5rem}
+[data-hv="2"] .hudAc li{background:none;min-width:auto;padding:0 .7rem;flex-direction:row;gap:.35rem;align-items:baseline}[data-hv="2"] .hudAc b{font-size:1.1rem}
+[data-hv="2"] .remo,[data-hv="2"] .rstat,[data-hv="2"] .rowA .ring,[data-hv="2"] .rmain p{display:none}
+[data-hv="2"] .sems::before{display:none}
+[data-hv="2"] .sems{grid-template-columns:repeat(6,auto);justify-content:start;gap:1.8rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+[data-hv="2"] .sems button{flex-direction:row;padding:.4rem 0 .8rem;gap:.4rem;border-bottom:2px solid transparent;margin-bottom:-1px}
+[data-hv="2"] .sems button i{display:none}[data-hv="2"] .sems button b{position:static;display:block;white-space:nowrap;height:auto;font-size:.95rem;color:var(--mut)}[data-hv="2"] .sems button b::before{content:"Semester "}
+[data-hv="2"] .sems button small{display:none}
+[data-hv="2"] .sems button[aria-selected=true]{border-color:var(--ink)}[data-hv="2"] .sems button[aria-selected=true] b{color:var(--ink)}
+[data-hv="2"] .subs{gap:0}
+[data-hv="2"] .rowA{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:1.6rem .2rem;grid-template-columns:4rem 1fr auto}
+[data-hv="2"] .rowA::after{display:none}[data-hv="2"] .rowA:hover{transform:none}
+[data-hv="2"] .rnum{font-size:1rem;font-weight:700;letter-spacing:.08em;-webkit-text-stroke:0;color:var(--mut)}
+[data-hv="2"] .rowA:hover .rnum{color:var(--ink)}
+[data-hv="2"] .rmain h3{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.045em;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+[data-hv="2"] .rowA:hover .rmain h3{transform:translateX(8px)}
+[data-hv="2"] .rbar{display:block;height:2px;background:var(--line);margin-top:.7rem;max-width:340px}[data-hv="2"] .rbar i{display:block;height:100%;background:var(--ink)}
+[data-hv="2"] .rmeta{display:block;font-size:.78rem;color:var(--mut);margin-top:.35rem}
+[data-hv="2"] .rowA .go{background:none;color:var(--ink);box-shadow:none;padding:.5rem;font-size:0}[data-hv="2"] .rowA .go::after{font-size:1.6rem;margin:0}
+[data-hv="2"] .hudA .rwhelp{grid-column:1/-1}
+@media (max-width:760px){[data-hv="2"] .sems{gap:1rem;overflow-x:auto}[data-hv="2"] .sems button b::before{content:"Sem. "}[data-hv="2"] .rowA{grid-template-columns:2.6rem 1fr auto}[data-hv="2"] .rnum{grid-row:auto}[data-hv="2"] .rowA .go{grid-column:auto;grid-row:auto}[data-hv="2"] .hudAc{grid-column:1/-1}}
+/* --- Variante 3: ruhige Karten --- */
+[data-hv="3"] .hudA{grid-template-columns:auto 1fr auto;margin-top:-2.5rem}
+[data-hv="3"] .hudA .ring{width:72px!important;height:72px!important}[data-hv="3"] .hudA .ring b{font-size:1.5rem}
+[data-hv="3"] .hudAt .eyebrow{display:none}[data-hv="3"] .hudAt h3{font-size:1.6rem}
+[data-hv="3"] .subs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+[data-hv="3"] .rowA{grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-items:start;gap:.3rem 1rem;padding:1.5rem;min-height:210px}
+[data-hv="3"] .rnum{grid-column:1;font-size:.85rem;font-weight:700;letter-spacing:.1em;-webkit-text-stroke:0;color:var(--mut)}
+[data-hv="3"] .rowA:hover .rnum{color:var(--mut)}
+[data-hv="3"] .rmain{grid-column:1/-1}[data-hv="3"] .rmain h3{font-size:1.6rem;letter-spacing:-.04em}[data-hv="3"] .rmain p{font-size:.88rem}
+[data-hv="3"] .remo,[data-hv="3"] .rstat,[data-hv="3"] .rowA .ring{display:none}
+[data-hv="3"] .rbar{display:block;height:3px;border-radius:3px;background:var(--soft2);margin-top:1rem}[data-hv="3"] .rbar i{display:block;height:100%;border-radius:inherit;background:hsl(var(--h),70%,60%)}
+[data-hv="3"] .rmeta{display:block;font-size:.78rem;color:var(--mut);margin-top:.4rem}
+[data-hv="3"] .rowA::after{background:radial-gradient(400px circle at var(--mx,50%) var(--my,0),hsla(var(--h),70%,60%,.1),transparent 60%);transform:none;opacity:0;transition:opacity .4s}[data-hv="3"] .rowA:hover::after{opacity:1}
+[data-hv="3"] .rowA:hover{transform:translateY(-4px)}
+[data-hv="3"] .rowA .go{grid-column:2;grid-row:1;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-size:0;width:2.6rem;height:2.6rem;padding:0;display:grid;place-items:center}[data-hv="3"] .rowA .go::after{font-size:1.1rem;margin:0}
+[data-hv="3"] .rowA:hover .go{background:var(--ink);color:var(--bg)}
+[data-hv="3"] .sems button[aria-selected=true] i{background:var(--ink);border-color:var(--ink);box-shadow:none}[data-hv="3"] .sems button[aria-selected=true] b{color:var(--bg)}[data-hv="3"] .sems::before{background:var(--line)}
+@media (max-width:760px){[data-hv="3"] .rowA{grid-template-columns:1fr auto;padding:1.2rem}[data-hv="3"] .rnum{grid-row:auto}[data-hv="3"] .rowA .go{grid-column:2;grid-row:1}[data-hv="3"] .rmain p{display:block}[data-hv="3"] .hudAc{grid-column:1/-1}[data-hv="3"] .hudA{margin-top:-2rem}}
 </style>
 </head>
 <body>
@@ -744,14 +713,12 @@ function ranks(){cur=null;const l=lvlOf(),ri=RANKS.findIndex(x=>x[0]>l),me=(ri<0
   show(`<div class="card theory"><div class="tag">🏅 Ränge</div><h2>Deine Rang-Leiter</h2><p>Du bist <b>${RANKS[me][2]} ${RANKS[me][1]}</b> auf Level ${l}.${nx?` Noch <b>${nx[0]-l} Level</b> bis ${nx[2]} ${nx[1]}.`:' Höchster Rang erreicht!'}</p>
   <ol class="rks">${RANKS.map(([a,n,e],i)=>{const b=(RANKS[i+1]||[])[0]-1;return`<li class="rk ${i<me?'done':i===me?'me':'lock'}" style="animation-delay:${i*45}ms"><span class="rke" aria-hidden="true">${e}</span><span class="rkn"><b>${n}</b><small>${b?(a===b?'Level '+a:'Level '+a+'–'+b):'ab Level '+a}</small>${i===me&&nx?`<span class="rkp" role="progressbar" aria-label="Fortschritt bis ${nx[1]}" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></span>`:''}</span><span class="rks-s">${i<me?'✓':i===me?'Du':'🔒'}</span></li>`}).join('')}</ol>
   <div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
-function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
-  return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${xpFor(l+1)-S.xp} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div></div>`}
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';const l=lvlOf();show(`<section class="hero dark"><canvas class="fx" aria-hidden="true"></canvas><div class="hin"><p class="eyebrow">Lern-Quest · Klausurvorbereitung</p><h2 class="display"><span class="fill" data-t="Lernen, das">Lernen, das</span><br><span class="fill" data-t="hängen bleibt." style="--dl:.25s">hängen bleibt.</span></h2><p class="lead">Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>
 <div class="hstats"><div><b data-count="${l}">${l}</b><span>Level · ${rankOf(l)}</span></div><div><b data-count="${S.xp}">${S.xp}</b><span>XP gesammelt</span></div><div><b data-count="${S.streak}">${S.streak}</b><span>🔥 Serie</span></div><div><b data-count="${Object.keys(S.t).length}">${Object.keys(S.t).length}</b><span>Themen angefangen</span></div></div>
 <button class="cue" onclick="document.querySelector('.sect').scrollIntoView({behavior:'smooth'})" aria-label="Zu den Fächern">↓</button></div></section>${homeBody()}`)}
-// ---------- Startseite unter dem Hero: drei Entwürfe zur Auswahl (?v=a|b|c) ----------
-// shortcut: Entwurfs-Umschalter nur für die Auswahl, nach Lukas' Entscheidung bleibt einer übrig
-const HV=['a','b','c'].includes(new URLSearchParams(location.search).get('v'))?new URLSearchParams(location.search).get('v'):'a';document.documentElement.dataset.hv=HV;
+// shortcut: Varianten-Umschalter (?v=1|2|3) nur zur Auswahl, danach bleibt eine übrig
+if(/^[123]$/.test(new URLSearchParams(location.search).get('v')))document.documentElement.dataset.hv=new URLSearchParams(location.search).get('v');
+// ---------- Startseite unter dem Hero: Rang, Studienverlauf (Semester), Fächer als Kapitel ----------
 const ring=(p,sz,sw,inner='')=>{const r=(sz-sw)/2,c=2*Math.PI*r;return`<span class="ring" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" stroke-width="${sw}" class="rbg"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" stroke-width="${sw}" class="rfg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" style="--c:${c}"/></svg><span>${inner}</span></span>`};
 function sd(k,f){const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length,pc=Math.round(T.reduce((n,t)=>n+Math.min(30,(S.t[t.id]||{}).ok||0),0)/(30*T.length)*100);return{k,f,T,ok,full,pc,h:HUE[k]??260}}
 function lvInfo(){const l=lvlOf(),a=xpFor(l),b=xpFor(l+1),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((x,y)=>x-y)[0],rk=RANKS.filter(x=>x[0]<=l).pop();
@@ -760,23 +727,13 @@ const jokerHelp=()=>`<details class="rwhelp"><summary>Wie funktionieren Joker un
 const semPanels=card=>SEMS.map(n=>{const E=Object.entries(SUBJ).filter(([,f])=>(f.sem||1)===n);return`<div class="sempanel" id="sem${n}" role="tabpanel" aria-labelledby="semt${n}"${n===curSem()?'':' hidden'}>${E.length?`<div class="subs">${E.map(([k,f],i)=>card(sd(k,f),i)).join('')}</div>`:soon(n)}</div>`}).join('');
 const go=k=>`S.f='${k}';save();home()`;
 function homeBody(){const L=lvInfo(),tabs=(fn)=>`<div class="sems" role="tablist" aria-label="Semester" style="--i:${curSem()-1}">${SEMS.map(n=>`<button role="tab" id="semt${n}" aria-controls="sem${n}" aria-selected="${n===curSem()}" tabindex="${n===curSem()?0:-1}" onclick="semTab(${n})" class="${semN(n)?'':'empty'}">${fn(n)}</button>`).join('')}</div>`;
-  if(HV==='a')return`<section class="hudA">${ring(L.pct,92,7,`<b>${L.l}</b><small>Level</small>`)}<div class="hudAt"><p class="eyebrow">Dein Rang</p><h3>${L.re} ${L.rank}</h3><p>Noch <b>${L.need.toLocaleString('de-DE')} XP</b> bis Level ${L.l+1}${L.what?` · danach: ${L.what} ab Level ${L.nx}`:''}</p></div>
+  return`<section class="hudA">${ring(L.pct,92,7,`<b>${L.l}</b><small>Level</small>`)}<div class="hudAt"><p class="eyebrow">Dein Rang</p><h3>${L.re} ${L.rank}</h3><p>Noch <b>${L.need.toLocaleString('de-DE')} XP</b> bis Level ${L.l+1}${L.what?` · danach: ${L.what} ab Level ${L.nx}`:''}</p></div>
     <ul class="hudAc"><li><b>${S.tip||0}</b><span>💡 Tipp</span></li><li><b>${S.skip||0}</b><span>⏭️ Skip</span></li><li><b>${livesOf(L.l)}</b><span>❤️ Leben</span></li></ul>${jokerHelp()}</section>
     <h3 class="sect"><span>Studienverlauf</span></h3>${tabs(n=>`<i></i><b>${n}</b><small>${semN(n)?semN(n)+' Fächer':'bald'}</small>`)}
-    ${semPanels((d,i)=>`<div class="card topic rowA" style="--h:${d.h}" onclick="${go(d.k)}"><span class="rnum" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="rmain"><h3><span class="remo">${d.f.emo}</span> ${d.f.name}</h3><p class="mut">${d.f.desc}</p></div><div class="rstat"><b>${d.T.length}</b> Themen<br><b>${d.ok}</b> richtig<br><span class="stars">★</span> <b>${d.full}</b>/${d.T.length} gemeistert</div>${ring(d.pc,64,5,d.pc+'%')}<button class="go" onclick="event.stopPropagation();${go(d.k)}" aria-label="${d.f.name} lernen">Lernen</button></div>`)}`;
-  if(HV==='b')return`<section class="bento"><div class="bt big">${ring(L.pct,128,10,`<b>${L.l}</b><small>Level</small>`)}<div><p class="eyebrow">Rang</p><h3>${L.re} ${L.rank}</h3><p class="mut">${L.pct} % von Level ${L.l} · noch ${L.need.toLocaleString('de-DE')} XP</p></div></div>
-    <div class="bt"><span class="be">💡</span><b>${S.tip||0}</b><small>Tipp-Joker</small></div><div class="bt"><span class="be">⏭️</span><b>${S.skip||0}</b><small>Überspring-Joker</small></div><div class="bt"><span class="be">❤️</span><b>${livesOf(L.l)}</b><small>Leben im Boss</small></div>
-    <div class="bt next"><span class="be">🎁</span><small>Nächste Belohnung</small><b>${L.what?'Level '+L.nx:'–'}</b><small>${L.what||'Alles erreicht'}</small></div></section>${jokerHelp()}
-    <h3 class="sect"><span>Deine Fächer</span></h3>${tabs(n=>`${n}. Sem.`)}
-    ${semPanels(d=>`<div class="card topic cardB" style="--h:${d.h}"><span class="bwm" aria-hidden="true">${d.f.emo}</span><div class="btop"><span class="bemo">${d.f.emo}</span>${ring(d.pc,54,5,d.pc+'%')}</div><h3>${d.f.name}</h3><p>${d.f.desc}</p><div class="bchips"><span>${d.T.length} Themen</span><span>✓ ${d.ok}</span><span>★ ${d.full}/${d.T.length}</span></div><button class="go" onclick="${go(d.k)}">Lernen</button></div>`)}`;
-  return`<section class="hudC"><div class="ava"><span>${L.re}</span><b>${L.l}</b></div><div class="hudCt"><p class="eyebrow">Level ${L.l}</p><h3>${L.rank}</h3><div class="xpC"><i style="width:${L.pct}%"></i><span>${L.need.toLocaleString('de-DE')} XP bis Level ${L.l+1}</span></div></div>
-    <div class="inv" aria-label="Inventar"><div class="slot" title="Tipp-Joker">💡<b>${S.tip||0}</b></div><div class="slot" title="Überspring-Joker">⏭️<b>${S.skip||0}</b></div><div class="slot" title="Leben im Boss-Kampf">❤️<b>${livesOf(L.l)}</b></div>${L.what?`<div class="slot gift" title="Nächste Belohnung: ${L.what}">🎁<b>L${L.nx}</b></div>`:''}</div>${jokerHelp()}</section>
-    <h3 class="sect"><span>Wähle deine Welt</span></h3>${tabs(n=>`<small>Welt</small><b>${n}</b><span>${semN(n)?semN(n)+' Fächer':'🔒 gesperrt'}</span>`)}
-    ${semPanels(d=>`<div class="card topic cardC" style="--h:${d.h}"><div class="cart"><span class="cemo">${d.f.emo}</span><span class="cstars" aria-label="${d.full} von ${d.T.length} gemeistert">${'★'.repeat(Math.round(d.full/d.T.length*3))}${'☆'.repeat(3-Math.round(d.full/d.T.length*3))}</span></div><div class="cbody"><h3>${d.f.name}</h3><p class="mut">${d.f.desc}</p><div class="segs" aria-hidden="true">${d.T.map(t=>{const o=(S.t[t.id]||{}).ok||0;return`<i class="${o>=30?'s3':o>=15?'s2':o>=5?'s1':o?'s0':''}"></i>`}).join('')}</div><p class="mut">${d.ok} richtig · ${d.T.length} Themen</p><button class="go" onclick="${go(d.k)}">Spielen</button></div></div>`)}`}
+    ${semPanels((d,i)=>`<div class="card topic rowA" style="--h:${d.h}" onclick="${go(d.k)}"><span class="rnum" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="rmain"><h3><span class="remo">${d.f.emo}</span> ${d.f.name}</h3><p class="mut">${d.f.desc}</p><span class="rbar" aria-hidden="true"><i style="width:${d.pc}%"></i></span><small class="rmeta">${d.T.length} Themen · ${d.pc} %</small></div><div class="rstat"><b>${d.T.length}</b> Themen<br><b>${d.ok}</b> richtig<br><span class="stars">★</span> <b>${d.full}</b>/${d.T.length} gemeistert</div>${ring(d.pc,64,5,d.pc+'%')}<button class="go" onclick="event.stopPropagation();${go(d.k)}" aria-label="${d.f.name} lernen">Lernen</button></div>`)}`;}
 // ---------- Semester ----------
 // Fach-Datei legt das Semester mit sem:N in SUBJ fest (ohne Angabe: 1). Leere Semester zeigen eine „kommt bald“-Bühne.
 const SEMS=[1,2,3,4,5,6],curSem=()=>SEMS.includes(S.sem)?S.sem:1,semN=n=>Object.values(SUBJ).filter(f=>(f.sem||1)===n).length;
-const semTabs=()=>`<div class="sems" role="tablist" aria-label="Semester">${SEMS.map(n=>`<button role="tab" id="semt${n}" aria-controls="sem${n}" aria-selected="${n===curSem()}" tabindex="${n===curSem()?0:-1}" onclick="semTab(${n})" class="${semN(n)?'':'empty'}"><b>${n}</b><span>Semester</span><small>${semN(n)?semN(n)+' Fächer':'bald'}</small></button>`).join('')}</div>`;
 function semTab(n){S.sem=n;save();document.querySelector('.sems')?.style.setProperty('--i',n-1);document.querySelectorAll('.sems [role=tab]').forEach(b=>{const on=b.id==='semt'+n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   document.querySelectorAll('.sempanel').forEach(p=>p.hidden=p.id!=='sem'+n)}
 const soon=n=>`<div class="soon"><div class="soonbig" aria-hidden="true">0${n}</div><div class="soontx"><p class="eyebrow">Kommt bald</p><h3>${n}. Semester</h3><p>Hier landen deine Fächer aus dem ${n}. Semester, sobald es losgeht. Bis dahin: XP sammeln im ${SEMS.find(semN)||1}. Semester, deine Level und Ränge nimmst du mit.</p></div><div class="ghosts" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
