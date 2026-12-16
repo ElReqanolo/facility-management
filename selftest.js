@@ -40,6 +40,13 @@ const {chromium}=require('playwright');
      document.querySelector('[onclick^="pod("]').click();if(!document.querySelector('audio[src^="podcast/nlm/"]')||document.querySelector('details'))bad.push('NotebookLM-Podcast-Seite kaputt');
      S.f='mathe';home();document.querySelector('[onclick^="pod("]').click();if(!document.querySelector('audio[src$=".mp3"]')||!document.querySelector('details p'))bad.push('Podcast-Seite kaputt');
      S.f='fm';pod('f_fun');if(document.querySelectorAll('audio').length!==2)bad.push('mehrere Folgen pro Thema fehlen')}
+    // Medien-XP: Vorspulen zählt nicht, ab 90 % echter Wiedergabe einmalig XP
+    {S.m={};const m=document.createElement('audio');m.setAttribute('src','x.m4a');d.after(m);let ct=0;Object.defineProperty(m,'duration',{value:100});Object.defineProperty(m,'currentTime',{get:()=>ct});
+     const tu=t=>{ct=t;m.dispatchEvent(new Event('timeupdate'))},x0=S.xp;
+     tu(0);tu(95);for(let t=95;t<=100;t+=.25)tu(t);if(S.xp!==x0)bad.push('Medien-XP: Vorspulen gibt XP');
+     tu(0);for(let t=0;t<=80;t+=.25)tu(t);if(S.xp!==x0)bad.push('Medien-XP: zu früh vergeben');
+     for(let t=80;t<=90;t+=.25)tu(t);if(S.xp!==x0+10)bad.push('Medien-XP: nach 90 % keine XP');
+     tu(0);for(let t=0;t<=100;t+=.25)tu(t);if(S.xp!==x0+10)bad.push('Medien-XP: doppelt vergeben');m.remove();S.m={};S.xp=x0}
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
   const [POD,NLM]=await p.evaluate(()=>[POD,NLM]);
