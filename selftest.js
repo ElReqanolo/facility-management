@@ -60,6 +60,17 @@ const {chromium}=require('playwright');
     // Menü: alle Fächer als Kapitel, Pfeil blättert, Klick auf das aktive Fach öffnet es
     {S.f='mathe';menu(true);const B=document.querySelectorAll('#menu .mlist button');if(B.length!==Object.keys(SUBJ).length)bad.push('Menü: Fächer fehlen');
      $('menu').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));document.querySelector('#menu li.on button').click();if(S.f!==Object.keys(SUBJ)[1]||$('menu').classList.contains('out')===false)bad.push('Menü: Fach öffnen kaputt')}
+    // Fokus-Timer: Bonus-Stufen, Zeit läuft nur bei Aktivität, Tab-Verlassen bricht ab, Bonus genau einmal
+    {const x0=S.xp,f0=S.fok;[[10,10],[25,50],[45,135],[60,240]].forEach(([m,x])=>{if(foXp(m)!==x)bad.push('Fokus-Bonus '+m+' Min: '+foXp(m))});
+     $('fbtn').click();if(!$('frange'))bad.push('Fokus-Dialog öffnet nicht');document.querySelector('[data-m="25"]').click();$('fgo').click();
+     if(!FO||FO.min!==25||!/run/.test($('fbtn').className))bad.push('Fokus startet nicht');
+     FO.act=Date.now()-200e3;FO.last=Date.now()-1000;let l=FO.left;foTick();if(FO.left!==l||!FO.idle)bad.push('Fokus läuft ohne Aktivität weiter');
+     S.f='steuer';start(fach().topics()[0].id);if(cur.g.choices){cur.sel=0;check()}else{cur.tries++;foAct()}if(Date.now()-FO.act>1000)bad.push('Antwort zählt nicht als Aktivität');
+     FO.last=Date.now()-1000;l=FO.left;foTick();if(!(FO.left<l))bad.push('Fokus läuft trotz Aktivität nicht');
+     S.xp=x0;FO.left=500;FO.last=Date.now()-1000;foTick();if(FO||S.xp!==x0+50)bad.push('Fokus geschafft gibt keinen Bonus: '+(S.xp-x0));foTick();if(S.xp!==x0+50)bad.push('Fokus-Bonus doppelt');
+     focusUi(false);foStart(25);Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});foTick();FO.hid-=31e3;delete document.hidden;foTick();
+     if(FO||S.xp!==x0+50||!/verloren/.test($('focus').textContent))bad.push('Tab verlassen bricht Fokus nicht ab');
+     $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
     if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');

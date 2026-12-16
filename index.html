@@ -148,7 +148,7 @@ button.stat:hover{border-color:var(--pri);color:var(--pri)}
 .bar{flex:0 1 220px;min-width:90px;height:8px;background:var(--soft2)}
 .bar>i{background:linear-gradient(90deg,var(--pri),#a78bfa,var(--gold));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .8s cubic-bezier(.2,.8,.2,1);border-radius:inherit}
 @keyframes shine{to{background-position:-200% 0}}
-@media (max-width:640px){header{padding:.55rem .8rem;gap:.45rem}header h1{flex:1 1 auto;font-size:1rem}#snd,#theme{order:1}.bar{order:2;flex:1 0 100%;height:6px}.stat,button.stat{font-size:.8rem;padding:.2rem .65rem}#lvl,#xp,#streak{order:3}}
+@media (max-width:640px){header{padding:.55rem .8rem;gap:.45rem}header h1{flex:1 1 auto;font-size:1rem}#fbtn,#snd,#theme{order:1}.bar{order:2;flex:1 0 100%;height:6px}.stat,button.stat{font-size:.8rem;padding:.2rem .65rem}#lvl,#xp,#streak{order:3}}
 
 main{max-width:1080px;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 4rem}
 h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.03em;line-height:1.15;margin:.3rem 0 .8rem}
@@ -309,6 +309,50 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Karten kippen leicht zur Maus */
 .card.topic:hover{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
 @media (prefers-reduced-motion:reduce){.fill::after{clip-path:none}.intro.out{display:none}.menu.out{display:none}}
+/* ===== Fokus-Timer ===== */
+#fbtn{background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:99px;min-width:2.3rem;height:2.3rem;padding:0;display:grid;place-items:center;font-size:1rem}
+#fbtn:hover{transform:scale(1.1)}
+#fbtn.run{--p:0;padding:0 .8rem 0 .35rem;display:flex;gap:.45rem;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;border:0;box-shadow:0 0 0 1px var(--hair),0 0 18px -4px color-mix(in srgb,var(--pri) 60%,transparent);animation:fglow 2.4s ease-in-out infinite}
+#fbtn.run:hover{transform:translateY(-1px);background:var(--card);color:var(--ink)}
+#fbtn .fr{width:1.6rem;height:1.6rem;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--pri) calc(var(--p)*1turn),var(--soft2) 0);transition:background .5s}
+#fbtn .fr::before{content:"";width:1.05rem;height:1.05rem;border-radius:50%;background:var(--card)}
+#fbtn.idle{animation:none;box-shadow:0 0 0 1px var(--gold)}#fbtn.idle .fr{background:conic-gradient(var(--gold) calc(var(--p)*1turn),var(--soft2) 0)}
+@keyframes fglow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--pri) 50%,transparent),0 0 26px -2px color-mix(in srgb,var(--pri) 70%,transparent)}}
+/* schmale Fortschrittslinie unter der Kopfzeile, solange der Fokus läuft */
+body.focusing header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--fp,0)*100%);background:linear-gradient(90deg,var(--pri),#a78bfa,var(--gold));box-shadow:0 0 12px var(--pri);transition:width 1s linear}
+.focus{--ox:calc(100% - 7rem);--oy:2rem;position:fixed;inset:0;z-index:25;color:#fff;overflow:auto;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(55% 60% at 50% 40%,rgba(84,62,220,.42),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(20,122,110,.3),transparent 70%),#07080f;animation:fIn .7s cubic-bezier(.8,0,.2,1) both}
+.focus.out{animation:fOut .5s cubic-bezier(.7,0,.3,1) both}
+@keyframes fIn{from{clip-path:circle(0 at var(--ox) var(--oy))}to{clip-path:circle(150vmax at var(--ox) var(--oy))}}
+@keyframes fOut{from{clip-path:circle(150vmax at var(--ox) var(--oy))}to{clip-path:circle(0 at var(--ox) var(--oy))}}
+.fin{position:relative;z-index:1;width:min(560px,100%);padding:5rem clamp(1.2rem,5vw,2rem) 3rem;text-align:center}
+.fin>*{animation:up .8s cubic-bezier(.16,1,.3,1) both}.fin>:nth-child(2){animation-delay:.1s}.fin>:nth-child(3){animation-delay:.2s}.fin>:nth-child(4){animation-delay:.3s}.fin>:nth-child(n+5){animation-delay:.4s}
+.focus .eyebrow{color:rgba(255,255,255,.65);justify-content:center}
+.focus .mtop{justify-content:flex-start}
+.fdial{position:relative;width:min(68vw,15rem);aspect-ratio:1;margin:.4rem auto 1rem;display:grid;place-items:center}
+.fdial svg{position:absolute;inset:0;transform:rotate(-90deg);overflow:visible}
+.fdial circle{fill:none;stroke-width:6}
+.fdial .bg{stroke:rgba(255,255,255,.1)}
+.fdial .fg{stroke:url(#fgrad);stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 8px rgba(139,124,255,.8))}
+.fdial.idle .fg{stroke:var(--gold);filter:drop-shadow(0 0 8px rgba(232,162,0,.7))}
+.fbig{font-size:clamp(3.2rem,15vw,4.6rem);font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.fbig small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:.4rem}
+.fdial.tick .fbig{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+.frange{width:100%;accent-color:#a78bfa;margin:.4rem 0 .2rem;cursor:pointer}
+.fchips{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.fchips button{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);padding:.4rem 1rem;font-size:.9rem}
+.fchips button:hover,.fchips button[aria-pressed=true]{background:#fff;color:#07080f}
+.fxp{display:inline-block;margin:.6rem 0 .2rem;font-weight:900;font-size:1.25rem;padding:.3rem 1rem;border-radius:99px;background:linear-gradient(120deg,var(--pri),#c084fc);box-shadow:0 8px 24px -6px var(--pri)}
+.fxp.pop{animation:bump .35s}
+.frule{font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.62);max-width:44ch;margin:.8rem auto 0}
+.fstat{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:#c4b5fd;margin:.2rem 0}
+.fstat.idle{color:var(--gold)}
+.focus .go{margin-top:1.4rem;background:#fff;color:#07080f;padding:.85rem 1.6rem;font-size:1.05rem}
+.focus .go:hover{background:var(--gold);color:#07080f}
+.focus .row{justify-content:center}
+@media (max-width:640px){#fbtn.run{order:3}}   /* laufender Timer rückt auf dem Handy in die Zeile mit Level und XP */
+@media (prefers-reduced-motion:reduce){.focus.out{display:none}}
 </style>
 </head>
 <body>
@@ -319,6 +363,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
   <span class="stat" id="xp"></span>
   <span class="stat" id="streak" title="Serie richtiger Antworten"></span>
+  <button id="fbtn" onclick="focusUi(true)" aria-label="Fokus-Timer" title="Fokus-Timer: Bonus-XP fürs Durchziehen">⏱️</button>
   <button id="snd" onclick="toggleSound()" aria-pressed="true" aria-label="Töne an/aus"></button>
   <button id="theme" onclick="toggleTheme()" aria-label="Dunkelmodus umschalten"></button>
 </header>
@@ -410,6 +455,7 @@ function sfx(k,n=0){if(!sndOn())return;try{AC=AC||new (window.AudioContext||wind
     tick:()=>tone(NOTE(91),0,.05,'sine',.08),
     tip:()=>{[86,90,93].forEach((m,i)=>tone(NOTE(m),i*.05,.2,'sine',.08))},
     skip:()=>whoosh(0,.3,true),
+    focus:()=>{whoosh(0,.7,true);[60,64,67,71,76].forEach((m,i)=>tone(NOTE(m),.1+i*.11,1.3,'sine',.07))},
     intro:()=>{whoosh(0,.8,true);tone(NOTE(48),0,1.2,'sine',.15,NOTE(60));[60,67,72,79].forEach((m,i)=>tone(NOTE(m),.35+i*.09,.6,'triangle',.07))}})[k]?.()}
 // ---------- Effekte: Partikel-Hintergrund, Intro, Menü, Belohnungen ----------
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -469,6 +515,52 @@ function menu(open){let m=$('menu');const bg=$('burger');
     else if(e.key==='Tab'){const F=[m.querySelector('.mx'),B[i],...m.querySelectorAll('.ml')],x=F.indexOf(document.activeElement);e.preventDefault();F[(x+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});   // Fokus bleibt im Menü
   requestAnimationFrame(()=>B[i].focus({preventScroll:true}))}
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
+// ---------- Fokus-Timer ----------
+// Die Zeit läuft nur, solange gelernt wird (Antwort prüfen, Karteikarte bewerten, Video/Podcast läuft). Nach FO_IDLE ohne Aktivität hält sie an,
+// Tab länger als FO_AWAY verlassen = Fokus verloren. Bonus pro Minute: ab 25 Min ×2, ab 45 ×3, ab 60 ×4.
+// shortcut: die laufende Session lebt nur im Arbeitsspeicher, Neuladen der Seite beendet sie ohne Bonus; bei Bedarf in sessionStorage sichern
+const FO_IDLE=180e3,FO_AWAY=30e3,foXp=m=>m*(m>=60?4:m>=45?3:m>=25?2:1),foC=2*Math.PI*46;
+let FO=null;
+const foAct=()=>{if(FO)FO.act=Date.now()};
+const mmss=ms=>{const s=Math.ceil(Math.max(0,ms)/1e3);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function foStart(m){const n=Date.now();S.fmin=m;save();FO={min:m,left:m*60e3,last:n,act:n,hid:0,iv:setInterval(foTick,1000)};document.body.classList.add('focusing');sfx('focus');foPaint();focusUi(false,1)}
+function foTick(){if(!FO)return;const n=Date.now(),dt=Math.min(n-FO.last,2000);FO.last=n;
+  if(FO.hid&&n-FO.hid>FO_AWAY)return foEnd(false,'Du warst länger als 30 Sekunden in einem anderen Tab oder App.');
+  if(document.hidden){FO.hid=FO.hid||n;return}
+  FO.hid=0;FO.idle=n-FO.act>FO_IDLE;if(!FO.idle)FO.left-=dt;
+  if(FO.left<=0)return foEnd(true);foPaint()}
+document.addEventListener('visibilitychange',foTick);
+document.addEventListener('timeupdate',e=>{if(!e.target.paused)foAct()},true);
+// ok: Bonus gutschreiben und feiern · why: Grund fürs Scheitern anzeigen · beides leer: still abgebrochen
+function foEnd(ok,why){if(!FO)return;clearInterval(FO.iv);const m=FO.min,g=ok?foXp(m):0;FO=null;document.body.classList.remove('focusing');
+  if(ok){S.xp+=g;S.fok=(S.fok||0)+1;save();hud();confetti();sfx('win')}else sfx(why?'lose':'close');
+  foPaint();if(ok||why)focusUi(true,{ok,g,m,why});else focusUi(false,1)}
+function foPaint(){const b=$('fbtn'),p=FO?1-FO.left/(FO.min*60e3):0;document.body.style.setProperty('--fp',p);
+  if(!FO){b.className='';b.textContent='⏱️';b.setAttribute('aria-label','Fokus-Timer');return}
+  b.className='run'+(FO.idle?' idle':'');b.style.setProperty('--p',p);b.innerHTML=`<span class="fr" aria-hidden="true"></span>${FO.idle?'⏸ ':''}${mmss(FO.left)}`;b.setAttribute('aria-label','Fokus-Timer: noch '+mmss(FO.left)+(FO.idle?', angehalten':''));
+  const l=$('fleft');if(!l)return;l.firstChild.textContent=mmss(FO.left);const d=l.parentNode;d.classList.toggle('idle',!!FO.idle);d.querySelector('.fg').style.strokeDashoffset=foC*p;
+  const st=$('fst');st.className='fstat'+(FO.idle?' idle':'');st.textContent=FO.idle?'⏸ Angehalten – lös eine Aufgabe, dann läuft die Zeit weiter':'● Läuft – bleib dran'}
+const foDial=(cls,off,inner)=>`<div class="fdial ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fgrad"><stop offset="0" stop-color="#8b7cff"/><stop offset=".6" stop-color="#c084fc"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46" stroke-dasharray="${foC}" style="stroke-dashoffset:${off}"/></svg>${inner}</div>`;
+const FO_RULE='Die Zeit läuft nur, solange du lernst: Aufgaben, Karteikarten, Videos oder Podcasts. Nach 3 Minuten ohne Aktivität hält sie an. Verlässt du den Tab länger als 30 Sekunden, ist der Fokus weg.';
+function focusUi(open,res){let o=$('focus');
+  if(!open){if(o&&!o.classList.contains('out')){if(!res)sfx('close');o.classList.add('out');setTimeout(()=>o.remove(),calm()?0:500);$('fbtn').focus()}return}
+  o?.remove();const r=$('fbtn').getBoundingClientRect(),m=S.fmin||25;
+  o=document.createElement('div');o.id='focus';o.className='focus';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Fokus-Timer');
+  o.style.setProperty('--ox',r.left+r.width/2+'px');o.style.setProperty('--oy',r.top+r.height/2+'px');
+  o.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="mtop"><button class="mx" aria-label="Schließen">✕</button><span>⏱️ Fokusmodus</span></div><div class="fin">${
+    res?(res.ok?`<p class="eyebrow">Fokus geschafft</p>${foDial('',0,`<div class="fbig">🏆<small>${res.m} Minuten</small></div>`)}<h2 class="display" style="font-size:clamp(1.8rem,6vw,2.6rem)">Durchgezogen!</h2><div class="fxp">+${res.g} Bonus-XP</div><p class="frule">Das war deine ${S.fok}. Fokus-Session. Kurz Pause machen, dann gern die nächste.</p>`
+      :`<p class="eyebrow">Fokus verloren</p>${foDial('idle',foC,`<div class="fbig">💨<small>kein Bonus</small></div>`)}<p class="frule" style="font-size:1rem;color:#fff">${res.why}</p><p class="frule">${FO_RULE}</p>`)+`<div class="row"><button class="go" id="fnew">Neuer Fokus</button></div><div class="row"><button class="ml" data-x>Schließen</button></div>`
+    :FO?`<p class="eyebrow">Fokus läuft · ${FO.min} Minuten</p>${foDial('tick',0,`<div class="fbig" id="fleft">${mmss(FO.left)}<small>noch</small></div>`)}<p class="fstat" id="fst"></p><div class="fxp">+${foXp(FO.min)} Bonus-XP am Ende</div><p class="frule">${FO_RULE}</p><div class="row"><button class="go" data-x>Weiterlernen</button></div><div class="row"><button class="ml" id="fstop">Fokus abbrechen</button></div>`
+    :`<p class="eyebrow">Fokusmodus</p>${foDial('',foC*(1-m/120),`<div class="fbig"><span id="fmin">${m}</span><small>Minuten</small></div>`)}<input type="range" class="frange" id="frange" min="10" max="120" step="5" value="${m}" aria-label="Dauer in Minuten">
+      <div class="fchips">${[25,45,60,90].map(x=>`<button data-m="${x}" aria-pressed="${x===m}">${x} Min</button>`).join('')}</div><div class="fxp" id="fxp">+${foXp(m)} Bonus-XP</div>
+      <p class="frule">Ab 25 Minuten gibt es doppelt so viel Bonus pro Minute, ab 45 dreifach, ab 60 vierfach. ${FO_RULE}</p><div class="row"><button class="go" id="fgo">Fokus starten</button></div>${S.fok?`<p class="frule">Bisher ${S.fok} Fokus-Session${S.fok>1?'s':''} geschafft.</p>`:''}`}</div>`;
+  document.body.appendChild(o);fx(o.querySelector('canvas'));if(!res)sfx('open');foPaint();
+  const rg=$('frange'),set=v=>{rg.value=v;$('fmin').textContent=v;const x=$('fxp');x.textContent='+'+foXp(v)+' Bonus-XP';x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');o.querySelector('.fg').style.strokeDashoffset=foC*(1-v/120);o.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v))};
+  if(rg){rg.oninput=()=>{sfx('tick');set(+rg.value)};o.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sfx('tick');set(+b.dataset.m)});$('fgo').onclick=()=>foStart(+rg.value)}
+  if($('fstop'))$('fstop').onclick=()=>foEnd(false);if($('fnew'))$('fnew').onclick=()=>focusUi(true);
+  o.querySelectorAll('.mx,[data-x]').forEach(b=>b.onclick=()=>focusUi(false));
+  o.addEventListener('keydown',e=>{if(e.key==='Escape')focusUi(false);else if(e.key==='Tab'){const F=[...o.querySelectorAll('button,input')],x=F.indexOf(document.activeElement);e.preventDefault();F[(x+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});   // Fokus bleibt im Dialog
+  requestAnimationFrame(()=>(o.querySelector('.go')||o.querySelector('.mx')).focus({preventScroll:true}))}
 // ---------- XP für Videos & Podcasts ----------
 // Einmal pro Datei, erst wenn 90 % der Sekunden wirklich abgespielt wurden. Vorspulen zählt nicht: nur kleine Fortschritte beim Abspielen werden markiert.
 // S.m[src] = Zeichenkette mit '1' je gehörter Sekunde, nach der Belohnung = 1
@@ -544,7 +636,7 @@ function kkNext(){const c=KQ.q[0];if(!c)return kkEnde();const e=(S.kk||{})[c.id]
   $('kkflip').onclick=()=>{sfx('flip');$('kkb').hidden=false;$('kkr').innerHTML='<button class="sec" onclick="kkRate(0)">❌ Nicht gewusst</button><button class="sec" onclick="kkRate(1)">🤔 Unsicher</button><button id="kkok" onclick="kkRate(2)">✅ Gewusst</button>';$('kkok').focus()};
   $('kkflip').focus()}
 // Gewusst: ein Fach weiter · Unsicher: ein Fach zurück (mind. Fach 1) · Nicht gewusst: Fach 0, kommt nach 3 Karten wieder
-function kkRate(r){sfx(r===2?'ok':r===1?'tick':'bad');const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],x=r===2&&n>=1&&kkDue(c)?2:0,m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
+function kkRate(r){foAct();sfx(r===2?'ok':r===1?'tick':'bad');const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],x=r===2&&n>=1&&kkDue(c)?2:0,m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
   k[c.id]=[m,m?kkTag(KK_TAGE[m]):Date.now()];KQ.n++;
   S.xp+=x;KQ.xp=(KQ.xp||0)+x;
   if(m)KQ.ok+=r===2;else KQ.q.splice(Math.min(3,KQ.q.length),0,c);
@@ -598,7 +690,7 @@ function check(){
   if(cur.done)return next();
   const ok=correct(cur.g),fb=$('fb');
   if(ok===null){fb.className='fb bad';fb.textContent='Bitte erst alles ausfüllen (gültige Zahlen) bzw. etwas auswählen.';return}
-  cur.tries++;
+  cur.tries++;foAct();
   if(ok){S.streak++;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;S.xp+=sb;cur.score++;save();confetti();reward(gain+sb);
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
   else{S.streak=0;save();hud();sfx(cur.boss?'heart':'bad');$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
