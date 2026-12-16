@@ -57,6 +57,10 @@ const {chromium}=require('playwright');
      S.kk={};kk();const c=KQ.q[0];S.kk[c.id]=[2,Date.now()-1];KQ.q=[c,c];S.xp=0;kkRate(2);if(S.xp!==2)bad.push('Karteikarten-XP fehlen');
      S.kk={};kkRate(2);if(S.xp!==2)bad.push('neue Karteikarte gibt XP');S.kk={};S.xp=x0}
     {S.xp=2500;$('rank').click();if(document.querySelectorAll('.rk').length!==RANKS.length||!/Profi/.test(document.querySelector('.rk.me').textContent))bad.push('Rang-Übersicht per Klick kaputt');S.xp=0}
+    // Menü: alle Fächer als Kapitel, Pfeil blättert, Klick auf das aktive Fach öffnet es
+    {S.f='mathe';menu(true);const B=document.querySelectorAll('#menu .mlist button');if(B.length!==Object.keys(SUBJ).length)bad.push('Menü: Fächer fehlen');
+     $('menu').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));document.querySelector('#menu li.on button').click();if(S.f!==Object.keys(SUBJ)[1]||$('menu').classList.contains('out')===false)bad.push('Menü: Fach öffnen kaputt')}
+    if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
   const [POD,NLM]=await p.evaluate(()=>[POD,NLM]);
