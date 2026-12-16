@@ -309,18 +309,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Karten kippen leicht zur Maus */
 .card.topic:hover{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
 @media (prefers-reduced-motion:reduce){.fill::after{clip-path:none}.intro.out{display:none}.menu.out{display:none}}
-/* Semester-Leiste und leere Semester */
-.sems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin:0 0 1.4rem}
-.sems button{display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;padding:.75rem .9rem;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);text-align:left;position:relative;overflow:hidden}
-.sems button b{font-size:1.7rem;line-height:1;letter-spacing:-.05em;font-weight:900}
-.sems button span{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.sems button small{font-size:.75rem;color:var(--mut);font-weight:500}
-.sems button.empty b{color:var(--mut);opacity:.55}
-.sems button:hover{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pri)}
-.sems button[aria-selected=true]{background:linear-gradient(135deg,var(--pri),#a855f7);color:#fff;box-shadow:0 14px 30px -14px var(--pri)}
-.sems button[aria-selected=true] span,.sems button[aria-selected=true] small,.sems button[aria-selected=true] b{color:#fff;opacity:1}
-.sems button[aria-selected=true]::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:shine 3s linear infinite}
-@media (max-width:640px){.sems{grid-template-columns:repeat(3,minmax(0,1fr))}.sems button{padding:.6rem .7rem}.sems button b{font-size:1.4rem}}
+/* Semester-Panels und leere Semester */
 .sempanel:not([hidden])>*{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
 .soon{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(1rem,4vw,3rem);padding:clamp(1.4rem,4vw,2.6rem);border-radius:26px;color:#fff;
   background:radial-gradient(60% 80% at 85% 10%,#3b2fd0 0,transparent 70%),radial-gradient(50% 70% at 0 100%,#0e3b4a 0,transparent 70%),#0a0b16;min-height:260px}
@@ -391,6 +380,80 @@ body.focusing header::after{content:"";position:absolute;left:0;bottom:-1px;heig
 .focus .row{justify-content:center}
 @media (max-width:640px){#fbtn.run{order:3}}   /* laufender Timer rückt auf dem Handy in die Zeile mit Level und XP */
 @media (prefers-reduced-motion:reduce){.focus.out{display:none}}
+/* ===== Startseite: Ring und Helfer ===== */
+.ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none}.ring .rbg{stroke:var(--soft2)}
+.ring .rfg{stroke:hsl(var(--h,262),85%,65%);stroke-linecap:round;animation:ringIn 1.4s .2s cubic-bezier(.16,1,.3,1) both}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+.ring>span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:800;font-size:.85rem}
+.ring>span b{font-size:1.9rem;letter-spacing:-.05em}.ring>span small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:.15rem}
+.rwhelp{margin-top:.6rem;font-size:.88rem;color:var(--mut)}.rwhelp summary{font-weight:600;color:var(--acc);list-style:none}.rwhelp summary::before{content:"ⓘ ";}
+.rwhelp p{margin:.5rem 0 0;max-width:70ch}
+.subs{display:grid;gap:clamp(.8rem,2vw,1.2rem)}
+.card.topic h3{margin:0}
+
+/* ===== Startseite: Rang, Studienverlauf, Fächer als Kapitel ===== */
+.hudA{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem 1.6rem;align-items:center;padding:1.4rem 1.6rem;border-radius:26px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);margin-top:-3.5rem;position:relative;z-index:2}
+.hudA .ring .rfg{stroke:var(--pri)}
+.hudAt .eyebrow{margin:0 0 .2rem}.hudAt h3{font-size:clamp(1.5rem,3.5vw,2.2rem);margin:0;letter-spacing:-.04em}.hudAt p:last-child{margin:.2rem 0 0;color:var(--mut)}
+.hudAc{list-style:none;margin:0;padding:0;display:flex;gap:.5rem}
+.hudAc li{display:flex;flex-direction:column;align-items:center;min-width:4.6rem;padding:.6rem .5rem;border-radius:16px;background:var(--soft)}
+.hudAc b{font-size:1.6rem;letter-spacing:-.04em;line-height:1}.hudAc span{font-size:.72rem;color:var(--mut);margin-top:.25rem;white-space:nowrap}
+.hudA .rwhelp{grid-column:1/-1;margin:0}
+.sems{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0 0 1.6rem}
+.sems::before{content:"";position:absolute;left:8.33%;right:8.33%;top:1.15rem;height:2px;background:linear-gradient(90deg,var(--pri) calc(var(--i)*20%),var(--line) calc(var(--i)*20%));transition:background .6s}
+.sems button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;position:relative;padding:0 .2rem .2rem}
+.sems button i{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--card);border:2px solid var(--line);transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
+.sems button b{position:absolute;top:0;height:2.3rem;display:grid;place-items:center;font-size:1rem;font-weight:800;color:var(--mut)}
+.sems button small{font-size:.78rem;color:var(--mut);font-weight:600}
+.sems button.empty i{border-style:dashed}
+.sems button:hover i{transform:scale(1.12);border-color:var(--pri)}
+.sems button[aria-selected=true] i{background:var(--pri);border-color:var(--pri);box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 22%,transparent),0 8px 24px -6px var(--pri)}
+.sems button[aria-selected=true] b{color:#fff}.sems button[aria-selected=true] small{color:var(--ink)}
+.sems button:focus-visible i{outline:3px solid var(--gold);outline-offset:3px}
+.subs{gap:.7rem}
+.card.rowA{display:grid;grid-template-columns:5.5rem 1fr auto auto auto;align-items:center;gap:1.4rem;padding:1.2rem 1.5rem;cursor:pointer;overflow:hidden}
+.card.rowA::before{display:none}
+.card.rowA::after{opacity:1;background:linear-gradient(90deg,hsla(var(--h),80%,55%,.22),hsla(var(--h),80%,55%,0) 70%);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card.rowA:hover::after{transform:none}
+.card.rowA:hover{transform:translateX(6px);border-color:hsla(var(--h),80%,60%,.5)}
+.rnum{font-size:3.6rem;font-weight:900;letter-spacing:-.07em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px hsla(var(--h),70%,60%,.8);transition:color .4s}
+.card.rowA:hover .rnum{color:hsla(var(--h),80%,60%,.9)}
+.rmain h3{font-size:1.4rem;letter-spacing:-.03em}.rmain p{margin:.25rem 0 0;max-width:46ch}
+.remo{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.rowA:hover .remo{transform:scale(1.25) rotate(-10deg)}
+.rstat{font-size:.82rem;color:var(--mut);line-height:1.55;white-space:nowrap}.rstat b{color:var(--ink)}
+.card.rowA .ring>span{font-size:.78rem}
+@media (max-width:760px){.hudA{grid-template-columns:auto 1fr;margin-top:-2rem}.hudAc{grid-column:1/-1}.hudAc li{flex:1}
+  .card.rowA{grid-template-columns:auto 1fr auto;gap:.4rem 1rem;padding:1rem}.rnum{font-size:2.4rem;grid-row:span 2}.rstat{grid-column:2;white-space:normal}.rowA .ring{grid-row:1;grid-column:3}.rowA .go{grid-column:3;grid-row:2}
+  .rmain p{display:none}.sems button small{font-size:.66rem}}
+
+
+.rbar,.rmeta{display:none}
+/* Fächer als ruhige Liste ohne Karten (Lukas' Wahl) */
+.home .hudA{background:none;border:0;box-shadow:none;border-bottom:1px solid var(--line);border-radius:0;padding:1.2rem 0 1.4rem;margin-top:0;grid-template-columns:auto 1fr auto}
+.home .hudA .ring{width:64px!important;height:64px!important}.home .hudA .ring b{font-size:1.4rem}.home .hudA .ring small{display:none}
+.home .hudAt .eyebrow{display:none}.home .hudAt h3{font-size:1.5rem}
+.home .hudAc li{background:none;min-width:auto;padding:0 .7rem;flex-direction:row;gap:.35rem;align-items:baseline}.home .hudAc b{font-size:1.1rem}
+.home .remo,.home .rstat,.home .rowA .ring,.home .rmain p{display:none}
+.home .sems::before{display:none}
+.home .sems{grid-template-columns:repeat(6,auto);justify-content:start;gap:1.8rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.home .sems button{flex-direction:row;padding:.4rem 0 .8rem;gap:.4rem;border-bottom:2px solid transparent;margin-bottom:-1px}
+.home .sems button i{display:none}.home .sems button b{position:static;display:block;white-space:nowrap;height:auto;font-size:.95rem;color:var(--mut)}.home .sems button b::before{content:"Semester "}
+.home .sems button small{display:none}
+.home .sems button[aria-selected=true]{border-color:var(--ink)}.home .sems button[aria-selected=true] b{color:var(--ink)}
+.home .subs{gap:0}
+.home .rowA{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:1.6rem .2rem;grid-template-columns:4rem 1fr auto}
+.home .rowA::after{display:none}.home .rowA:hover{transform:none}
+.home .rnum{font-size:1rem;font-weight:700;letter-spacing:.08em;-webkit-text-stroke:0;color:var(--mut)}
+.home .rowA:hover .rnum{color:var(--ink)}
+.home .rmain h3{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.045em;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.home .rowA:hover .rmain h3{transform:translateX(8px)}
+.home .rbar{display:block;height:2px;background:var(--line);margin-top:.7rem;max-width:340px}.home .rbar i{display:block;height:100%;background:var(--ink)}
+.home .rmeta{display:block;font-size:.78rem;color:var(--mut);margin-top:.35rem}
+.home .rowA .go{background:none;color:var(--ink);box-shadow:none;padding:.5rem;font-size:0}.home .rowA .go::after{font-size:1.6rem;margin:0}
+.home .hudA .rwhelp{grid-column:1/-1}
+@media (max-width:760px){.home .sems{gap:1rem;overflow-x:auto}.home .sems button b::before{content:"Sem. "}.home .rowA{grid-template-columns:2.6rem 1fr auto}.home .rnum{grid-row:auto}.home .rowA .go{grid-column:auto;grid-row:auto}.home .hudAc{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -619,17 +682,26 @@ function ranks(){cur=null;const l=lvlOf(),ri=RANKS.findIndex(x=>x[0]>l),me=(ri<0
   show(`<div class="card theory"><div class="tag">🏅 Ränge</div><h2>Deine Rang-Leiter</h2><p>Du bist <b>${RANKS[me][2]} ${RANKS[me][1]}</b> auf Level ${l}.${nx?` Noch <b>${nx[0]-l} Level</b> bis ${nx[2]} ${nx[1]}.`:' Höchster Rang erreicht!'}</p>
   <ol class="rks">${RANKS.map(([a,n,e],i)=>{const b=(RANKS[i+1]||[])[0]-1;return`<li class="rk ${i<me?'done':i===me?'me':'lock'}" style="animation-delay:${i*45}ms"><span class="rke" aria-hidden="true">${e}</span><span class="rkn"><b>${n}</b><small>${b?(a===b?'Level '+a:'Level '+a+'–'+b):'ab Level '+a}</small>${i===me&&nx?`<span class="rkp" role="progressbar" aria-label="Fortschritt bis ${nx[1]}" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></span>`:''}</span><span class="rks-s">${i<me?'✓':i===me?'Du':'🔒'}</span></li>`}).join('')}</ol>
   <div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
-function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
-  return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${xpFor(l+1)-S.xp} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div></div>`}
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';const l=lvlOf();show(`<section class="hero dark"><canvas class="fx" aria-hidden="true"></canvas><div class="hin"><p class="eyebrow">Lern-Quest · Klausurvorbereitung</p><h2 class="display"><span class="fill" data-t="Lernen, das">Lernen, das</span><br><span class="fill" data-t="hängen bleibt." style="--dl:.25s">hängen bleibt.</span></h2><p class="lead">Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>
 <div class="hstats"><div><b data-count="${l}">${l}</b><span>Level · ${rankOf(l)}</span></div><div><b data-count="${S.xp}">${S.xp}</b><span>XP gesammelt</span></div><div><b data-count="${S.streak}">${S.streak}</b><span>🔥 Serie</span></div><div><b data-count="${Object.keys(S.t).length}">${Object.keys(S.t).length}</b><span>Themen angefangen</span></div></div>
-<button class="cue" onclick="document.querySelector('.sect').scrollIntoView({behavior:'smooth'})" aria-label="Zu den Fächern">↓</button></div></section>${rewards()}<h3 class="sect"><span>Deine Fächer</span></h3>${semTabs()}${SEMS.map(n=>{const E=Object.entries(SUBJ).filter(([,f])=>(f.sem||1)===n);return`<div class="sempanel" id="sem${n}" role="tabpanel" aria-labelledby="semt${n}"${n===curSem()?'':' hidden'}>${E.length?`<div class="grid">${E.map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length,pc=Math.round(T.reduce((n,t)=>n+Math.min(30,(S.t[t.id]||{}).ok||0),0)/(30*T.length)*100);
- return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="prog" role="progressbar" aria-label="Fortschritt ${f.name}" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="row"><button class="go" onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`:soon(n)}</div>`}).join('')}`)}
+<button class="cue" onclick="document.querySelector('.sect').scrollIntoView({behavior:'smooth'})" aria-label="Zu den Fächern">↓</button></div></section>${homeBody()}`)}
+// ---------- Startseite unter dem Hero: Rang, Studienverlauf (Semester), Fächer als Kapitel ----------
+const ring=(p,sz,sw,inner='')=>{const r=(sz-sw)/2,c=2*Math.PI*r;return`<span class="ring" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" stroke-width="${sw}" class="rbg"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" stroke-width="${sw}" class="rfg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" style="--c:${c}"/></svg><span>${inner}</span></span>`};
+function sd(k,f){const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length,pc=Math.round(T.reduce((n,t)=>n+Math.min(30,(S.t[t.id]||{}).ok||0),0)/(30*T.length)*100);return{k,f,T,ok,full,pc,h:HUE[k]??260}}
+function lvInfo(){const l=lvlOf(),a=xpFor(l),b=xpFor(l+1),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((x,y)=>x-y)[0],rk=RANKS.filter(x=>x[0]<=l).pop();
+  return{l,rank:rk[1],re:rk[2]||'🏅',pct:Math.round((S.xp-a)/(b-a)*100),need:b-S.xp,nx,what:nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben'].filter(Boolean).join(' + ')}}
+const jokerHelp=()=>`<details class="rwhelp"><summary>Wie funktionieren Joker und Leben?</summary><p>Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte). <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren. Ab Level 5 und 10 gibt es je ein Extra-Leben im Boss-Kampf.</p></details>`;
+const semPanels=card=>SEMS.map(n=>{const E=Object.entries(SUBJ).filter(([,f])=>(f.sem||1)===n);return`<div class="sempanel" id="sem${n}" role="tabpanel" aria-labelledby="semt${n}"${n===curSem()?'':' hidden'}>${E.length?`<div class="subs">${E.map(([k,f],i)=>card(sd(k,f),i)).join('')}</div>`:soon(n)}</div>`}).join('');
+const go=k=>`S.f='${k}';save();home()`;
+function homeBody(){const L=lvInfo(),tabs=(fn)=>`<div class="sems" role="tablist" aria-label="Semester" style="--i:${curSem()-1}">${SEMS.map(n=>`<button role="tab" id="semt${n}" aria-controls="sem${n}" aria-selected="${n===curSem()}" tabindex="${n===curSem()?0:-1}" onclick="semTab(${n})" class="${semN(n)?'':'empty'}">${fn(n)}</button>`).join('')}</div>`;
+  return`<div class="home"><section class="hudA">${ring(L.pct,92,7,`<b>${L.l}</b><small>Level</small>`)}<div class="hudAt"><p class="eyebrow">Dein Rang</p><h3>${L.re} ${L.rank}</h3><p>Noch <b>${L.need.toLocaleString('de-DE')} XP</b> bis Level ${L.l+1}${L.what?` · danach: ${L.what} ab Level ${L.nx}`:''}</p></div>
+    <ul class="hudAc"><li><b>${S.tip||0}</b><span>💡 Tipp</span></li><li><b>${S.skip||0}</b><span>⏭️ Skip</span></li><li><b>${livesOf(L.l)}</b><span>❤️ Leben</span></li></ul>${jokerHelp()}</section>
+    <h3 class="sect"><span>Studienverlauf</span></h3>${tabs(n=>`<i></i><b>${n}</b><small>${semN(n)?semN(n)+' Fächer':'bald'}</small>`)}
+    ${semPanels((d,i)=>`<div class="card topic rowA" style="--h:${d.h}" onclick="${go(d.k)}"><span class="rnum" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="rmain"><h3><span class="remo">${d.f.emo}</span> ${d.f.name}</h3><p class="mut">${d.f.desc}</p><span class="rbar" aria-hidden="true"><i style="width:${d.pc}%"></i></span><small class="rmeta">${d.T.length} Themen · ${d.pc} %</small></div><div class="rstat"><b>${d.T.length}</b> Themen<br><b>${d.ok}</b> richtig<br><span class="stars">★</span> <b>${d.full}</b>/${d.T.length} gemeistert</div>${ring(d.pc,64,5,d.pc+'%')}<button class="go" onclick="event.stopPropagation();${go(d.k)}" aria-label="${d.f.name} lernen">Lernen</button></div>`)}</div>`;}
 // ---------- Semester ----------
 // Fach-Datei legt das Semester mit sem:N in SUBJ fest (ohne Angabe: 1). Leere Semester zeigen eine „kommt bald“-Bühne.
 const SEMS=[1,2,3,4,5,6],curSem=()=>SEMS.includes(S.sem)?S.sem:1,semN=n=>Object.values(SUBJ).filter(f=>(f.sem||1)===n).length;
-const semTabs=()=>`<div class="sems" role="tablist" aria-label="Semester">${SEMS.map(n=>`<button role="tab" id="semt${n}" aria-controls="sem${n}" aria-selected="${n===curSem()}" tabindex="${n===curSem()?0:-1}" onclick="semTab(${n})" class="${semN(n)?'':'empty'}"><b>${n}</b><span>Semester</span><small>${semN(n)?semN(n)+' Fächer':'bald'}</small></button>`).join('')}</div>`;
-function semTab(n){S.sem=n;save();document.querySelectorAll('.sems [role=tab]').forEach(b=>{const on=b.id==='semt'+n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+function semTab(n){S.sem=n;save();document.querySelector('.sems')?.style.setProperty('--i',n-1);document.querySelectorAll('.sems [role=tab]').forEach(b=>{const on=b.id==='semt'+n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   document.querySelectorAll('.sempanel').forEach(p=>p.hidden=p.id!=='sem'+n)}
 const soon=n=>`<div class="soon"><div class="soonbig" aria-hidden="true">0${n}</div><div class="soontx"><p class="eyebrow">Kommt bald</p><h3>${n}. Semester</h3><p>Hier landen deine Fächer aus dem ${n}. Semester, sobald es losgeht. Bis dahin: XP sammeln im ${SEMS.find(semN)||1}. Semester, deine Level und Ränge nimmst du mit.</p></div><div class="ghosts" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
 // Pfeiltasten wechseln das Semester (Tab-Muster)
