@@ -143,12 +143,12 @@ header h1 button{padding:.3rem .2rem;font-weight:800}
 header h1 button:hover{box-shadow:none;transform:none;color:var(--pri)}
 .stat,button.stat{background:var(--card);color:var(--ink);border:1px solid var(--hair);padding:.28rem .8rem;font-size:.86rem;font-weight:650;box-shadow:none}
 button.stat:hover{border-color:var(--pri);color:var(--pri)}
-#theme{background:var(--card);border:1px solid var(--hair);border-radius:99px;width:2.3rem;height:2.3rem;padding:0;margin-left:0;display:grid;place-items:center}
-#theme:hover{transform:rotate(20deg)}
+#snd,#theme{background:var(--card);border:1px solid var(--hair);border-radius:99px;width:2.3rem;height:2.3rem;padding:0;margin-left:0;display:grid;place-items:center}
+#theme:hover{transform:rotate(20deg)}#snd{font-size:1rem}#snd:hover{transform:scale(1.1)}
 .bar{flex:0 1 220px;min-width:90px;height:8px;background:var(--soft2)}
 .bar>i{background:linear-gradient(90deg,var(--pri),#a78bfa,var(--gold));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .8s cubic-bezier(.2,.8,.2,1);border-radius:inherit}
 @keyframes shine{to{background-position:-200% 0}}
-@media (max-width:640px){header{padding:.55rem .8rem;gap:.45rem}header h1{flex:1 0 60%;font-size:1rem}#theme{order:1}.bar{order:2;flex:1 0 100%;height:6px}.stat,button.stat{font-size:.8rem;padding:.2rem .65rem}#lvl,#xp,#streak{order:3}}
+@media (max-width:640px){header{padding:.55rem .8rem;gap:.45rem}header h1{flex:1 1 auto;font-size:1rem}#snd,#theme{order:1}.bar{order:2;flex:1 0 100%;height:6px}.stat,button.stat{font-size:.8rem;padding:.2rem .65rem}#lvl,#xp,#streak{order:3}}
 
 main{max-width:1080px;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 4rem}
 h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.03em;line-height:1.15;margin:.3rem 0 .8rem}
@@ -319,6 +319,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
   <span class="stat" id="xp"></span>
   <span class="stat" id="streak" title="Serie richtiger Antworten"></span>
+  <button id="snd" onclick="toggleSound()" aria-pressed="true" aria-label="Töne an/aus"></button>
   <button id="theme" onclick="toggleTheme()" aria-label="Dunkelmodus umschalten"></button>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -378,11 +379,38 @@ const xpFor=l=>100*(l-1)+10*(l-1)*(l-2);
 const lvlOf=()=>{let l=1;while(xpFor(l+1)<=S.xp)l++;return l}, rankOf=l=>RANKS.filter(x=>x[0]<=l).pop()[1], livesOf=l=>3+(l>=5)+(l>=10), JMAX=5;
 // je ein Tipp- und Überspring-Joker für jedes noch nicht belohnte Level (auch rückwirkend für bestehende Spielstände)
 function grant(){const l=lvlOf(),jl=S.jl||1;if(l<=jl)return null;const got={};for(const k of ['tip','skip']){const add=Math.max(0,Math.min(JMAX-(S[k]||0),l-jl));S[k]=(S[k]||0)+add;got[k]=add}S.jl=l;save();return got}
-function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&l>+o.slice(6))levelUp(l,j);$('xpbar').style.width=(S.xp-xpFor(l))/(xpFor(l+1)-xpFor(l))*100+'%';countXP();bump('streak','🔥 '+S.streak)}
-function levelUp(n,j){j=j||{};const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
+function hud(){sndIcon();$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&l>+o.slice(6))levelUp(l,j);$('xpbar').style.width=(S.xp-xpFor(l))/(xpFor(l+1)-xpFor(l))*100+'%';countXP();bump('streak','🔥 '+S.streak)}
+function levelUp(n,j){j=j||{};sfx('level');const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
   e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div><div class="gifts">${gifts.map(x=>`<span>${x}</span>`).join('')}</div>`+
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
   document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
+// ---------- Töne (Web Audio, ohne Dateien) ----------
+// shortcut: Töne werden live synthetisiert, keine Samples; bei Wunsch nach „echten“ Klängen kleine Audiodateien nehmen
+let AC=null;const sndOn=()=>{try{return localStorage.getItem('mq-sound')!=='off'}catch(e){return true}};
+function toggleSound(){const on=!sndOn();try{localStorage.setItem('mq-sound',on?'on':'off')}catch(e){}sndIcon();if(on)sfx('tick')}
+const sndIcon=()=>{const b=$('snd');b.textContent=sndOn()?'🔊':'🔇';b.setAttribute('aria-pressed',sndOn())};
+// ein Ton: Frequenz f (Hz), Start t (s ab jetzt), Dauer d, Wellenform w, Lautstärke v, Gleiten nach f2
+function tone(f,t,d,w='sine',v=.18,f2){const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+t;o.type=w;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);
+  g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.012);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(AC.destination);o.start(T);o.stop(T+d+.05)}
+function whoosh(t=0,d=.45,up=true){const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;n.buffer=b;
+  const fl=AC.createBiquadFilter(),g=AC.createGain(),T=AC.currentTime+t;fl.type='bandpass';fl.Q.value=1.2;fl.frequency.setValueAtTime(up?300:2400,T);fl.frequency.exponentialRampToValueAtTime(up?2400:300,T+d);
+  g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.12,T+d*.4);g.gain.linearRampToValueAtTime(0,T+d);n.connect(fl).connect(g).connect(AC.destination);n.start(T)}
+const NOTE=n=>440*2**((n-69)/12);   // MIDI-Nummer → Hz
+function sfx(k,n=0){if(!sndOn())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+  ({ok:()=>{tone(NOTE(84),0,.18,'triangle',.16);tone(NOTE(88),.07,.22,'triangle',.16);tone(NOTE(91),.14,.35,'sine',.14)},
+    bad:()=>{tone(220,0,.18,'square',.06,180);tone(165,.12,.3,'square',.06,110)},
+    combo:()=>{const b=60+Math.min(n,20);[0,4,7,12,16].forEach((s,i)=>tone(NOTE(b+s),i*.055,.25,'triangle',.11))},
+    coin:()=>{tone(NOTE(95),0,.08,'square',.05);tone(NOTE(100),.06,.25,'square',.05)},
+    level:()=>{whoosh(0,.6);[[72,0],[76,.12],[79,.24],[84,.36],[88,.52],[91,.52],[96,.52]].forEach(([m,t])=>tone(NOTE(m),t,t>.5?1.1:.2,'triangle',.12));for(let i=0;i<8;i++)tone(NOTE(96+ri(0,12)),.7+i*.06,.15,'sine',.04)},
+    win:()=>{[[67,0],[72,.14],[76,.28],[79,.42],[84,.6]].forEach(([m,t],i)=>{tone(NOTE(m),t,i===4?.9:.18,'triangle',.13);tone(NOTE(m-12),t,i===4?.9:.18,'sine',.07)})},
+    lose:()=>{[[67,0],[63,.25],[60,.5],[55,.75]].forEach(([m,t])=>tone(NOTE(m),t,.35,'sawtooth',.045))},
+    heart:()=>{tone(300,0,.25,'sawtooth',.05,90)},
+    open:()=>whoosh(0,.5,true),close:()=>whoosh(0,.35,false),
+    flip:()=>{tone(NOTE(79),0,.06,'triangle',.08);tone(NOTE(86),.04,.09,'triangle',.06)},
+    tick:()=>tone(NOTE(91),0,.05,'sine',.08),
+    tip:()=>{[86,90,93].forEach((m,i)=>tone(NOTE(m),i*.05,.2,'sine',.08))},
+    skip:()=>whoosh(0,.3,true),
+    intro:()=>{whoosh(0,.8,true);tone(NOTE(48),0,1.2,'sine',.15,NOTE(60));[60,67,72,79].forEach((m,i)=>tone(NOTE(m),.35+i*.09,.6,'triangle',.07))}})[k]?.()}
 // ---------- Effekte: Partikel-Hintergrund, Intro, Menü, Belohnungen ----------
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // leuchtende Partikel, die langsam aufsteigen und der Maus leicht folgen; Schleife endet, wenn die Leinwand aus der Seite fliegt
@@ -402,7 +430,7 @@ function countXP(){const e=$('xp'),to=S.xp,from=e.dataset.v==null?to:+e.dataset.
   e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');const t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/800);e.textContent=Math.round(from+(to-from)*(1-(1-k)**3)).toLocaleString('de-DE')+' XP';if(k<1&&+e.dataset.v===to)requestAnimationFrame(f)})(t0)}
 // Belohnung für eine richtige Antwort: +XP fliegt in die Kopfzeile, Funken am Knopf, ab Serie 3 ein Combo-Banner
-function reward(n){if(calm())return;const b=$('chk'),x=$('xp');if(!b||!x)return;const r=b.getBoundingClientRect(),t=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+function reward(n){sfx(S.streak>=3?'combo':'ok',S.streak);setTimeout(()=>sfx('coin'),1000);if(calm())return;const b=$('chk'),x=$('xp');if(!b||!x)return;const r=b.getBoundingClientRect(),t=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   const e=document.createElement('div');e.className='flyxp';e.textContent='+'+n+' XP';e.style.left=cx+'px';e.style.top=cy+'px';document.body.appendChild(e);
   e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-150%) scale(1.35)',opacity:1,offset:.3},{transform:`translate(calc(-50% + ${t.left+t.width/2-cx}px),calc(-50% + ${t.top+t.height/2-cy}px)) scale(.45)`,opacity:.3}],{duration:1150,easing:'cubic-bezier(.55,0,.25,1)'}).onfinish=()=>e.remove();
   for(let i=0;i<26;i++){const d=document.createElement('i'),a=Math.random()*Math.PI*2,v=50+Math.random()*110;d.className='spk';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=pick(['#a78bfa','#fbbf24','#34d399','#f472b6','#60a5fa']);document.body.appendChild(d);
@@ -415,23 +443,23 @@ function intro(){try{if(sessionStorage.getItem('mq-intro'))return;sessionStorage
   const l=lvlOf(),e=document.createElement('div');e.className='intro';e.setAttribute('role','dialog');e.setAttribute('aria-label','Willkommen bei Lern-Quest');
   e.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="iin"><p class="eyebrow">${S.xp?'Willkommen zurück':'Willkommen'}</p><h1 class="ititle"><span class="fill" data-t="LERN">LERN</span><span class="fill" data-t="QUEST" style="--dl:.35s">QUEST</span></h1><p class="iline"><i></i>Level ${l} · ${rankOf(l)} · 🔥 ${S.streak}</p><button class="go">Los geht's</button></div><div class="ihint">Klicken, scrollen oder Enter</div>`;
   document.body.appendChild(e);fx(e.querySelector('canvas'));
-  const k=v=>{if(['Enter',' ','Escape'].includes(v.key)){v.preventDefault();v.stopPropagation();end()}},end=()=>{if(e.classList.contains('out'))return;e.classList.add('out');removeEventListener('keydown',k,true);setTimeout(()=>{e.remove();$('app').focus({preventScroll:true})},calm()?0:950)};
+  const k=v=>{if(['Enter',' ','Escape'].includes(v.key)){v.preventDefault();v.stopPropagation();end()}},end=()=>{if(e.classList.contains('out'))return;sfx('intro');e.classList.add('out');removeEventListener('keydown',k,true);setTimeout(()=>{e.remove();$('app').focus({preventScroll:true})},calm()?0:950)};
   e.onclick=end;e.addEventListener('wheel',end,{passive:true});e.addEventListener('touchmove',end,{passive:true});addEventListener('keydown',k,true);e.querySelector('button').focus()}
 // Vollbild-Menü: Fächer als Kapitel 01–05, Mausrad / Pfeiltasten / Wischen blättert, Klick öffnet
 const HUE={mathe:215,bwl:32,bau:12,fm:168,steuer:262};
 function menu(open){let m=$('menu');const bg=$('burger');
-  if(!open){if(m&&!m.classList.contains('out')){m.classList.add('out');setTimeout(()=>m.remove(),calm()?0:500)}bg.setAttribute('aria-expanded','false');return}
+  if(!open){if(m&&!m.classList.contains('out')){sfx('close');m.classList.add('out');setTimeout(()=>m.remove(),calm()?0:500)}bg.setAttribute('aria-expanded','false');return}
   if(m)return;const E=Object.entries(SUBJ),l=lvlOf();let i=Math.max(0,E.findIndex(([k])=>k===S.f));
   m=document.createElement('div');m.id='menu';m.className='menu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menü');
   m.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="mglow" aria-hidden="true"></div><div class="mtop"><button class="mx" aria-label="Menü schließen">✕</button><span>🎓 Lern-Quest</span></div><div class="mbig" aria-hidden="true"></div>
   <ol class="mlist">${E.map(([k,f],j)=>`<li><button data-k="${k}" data-j="${j}"><span class="mname">${f.name}</span><span class="mdesc">${f.emo} ${f.desc}</span></button></li>`).join('')}</ol>
   <div class="mpage" aria-hidden="true"><span></span><i><b></b></i></div>
   <div class="mfoot"><span>Level ${l} · ${rankOf(l)} · ${S.xp.toLocaleString('de-DE')} XP</span><span><button class="ml" data-a="subjects">Startseite</button><button class="ml" data-a="ranks">Ränge</button><button class="ml" data-a="toggleTheme">Hell / Dunkel</button></span></div>`;
-  document.body.appendChild(m);fx(m.querySelector('canvas'));bg.setAttribute('aria-expanded','true');
-  const B=[...m.querySelectorAll('.mlist button')],set=j=>{i=(j+B.length)%B.length;B.forEach((b,k)=>{const d=k-i,li=b.parentNode;li.style.setProperty('--d',d);li.className=d?Math.abs(d)===1?'near':'':'on';b.tabIndex=d?-1:0});
+  document.body.appendChild(m);sfx('open');fx(m.querySelector('canvas'));bg.setAttribute('aria-expanded','true');
+  const B=[...m.querySelectorAll('.mlist button')],set=j=>{if(m.dataset.ready)sfx('tick');i=(j+B.length)%B.length;B.forEach((b,k)=>{const d=k-i,li=b.parentNode;li.style.setProperty('--d',d);li.className=d?Math.abs(d)===1?'near':'':'on';b.tabIndex=d?-1:0});
     m.querySelector('.mbig').textContent=String(i+1).padStart(2,'0');m.querySelector('.mpage span').textContent=String(i+1).padStart(2,'0')+' / '+String(B.length).padStart(2,'0');m.querySelector('.mpage b').style.width=(i+1)/B.length*100+'%';m.style.setProperty('--hue',HUE[B[i].dataset.k]??260);
     const g=m.querySelector('.mbig');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')};
-  set(i);
+  set(i);m.dataset.ready=1;
   B.forEach(b=>b.onclick=()=>{if(+b.dataset.j!==i)return set(+b.dataset.j);S.f=b.dataset.k;save();menu(false);home()});
   m.querySelectorAll('.ml').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a!=='toggleTheme')menu(false);window[a]()});
   m.querySelector('.mx').onclick=()=>{menu(false);bg.focus()};
@@ -451,7 +479,7 @@ document.addEventListener('timeupdate',e=>{const m=e.target,k=m.getAttribute&&m.
   if(p==null||m.seeking||t<=p||t-p>2)return;   // Sprung oder Zurückspulen: nichts markieren
   const a=(M[k]||'').padEnd(D,'0').split('');let n=0;for(let i=Math.floor(p);i<Math.ceil(t)&&i<D;i++)if(a[i]!=='1'){a[i]='1';n++}
   if(!n)return;const seen=a.filter(x=>x==='1').length,h=m.nextElementSibling?.classList.contains('mxp')&&m.nextElementSibling;
-  if(seen>=D*.9){const g=mXp(m);M[k]=1;S.xp+=g;save();hud();confetti();if(h)h.innerHTML=`<b>🎉 +${g} XP</b> fürs komplette ${m.tagName==='VIDEO'?'Anschauen':'Anhören'}!`;return}
+  if(seen>=D*.9){const g=mXp(m);M[k]=1;S.xp+=g;save();hud();confetti();sfx('win');if(h)h.innerHTML=`<b>🎉 +${g} XP</b> fürs komplette ${m.tagName==='VIDEO'?'Anschauen':'Anhören'}!`;return}
   M[k]=a.join('');save();if(h)h.textContent=h.textContent.replace(/ · \d+ % geschafft$/,'')+' · '+Math.floor(seen/D*100)+' % geschafft'},true);
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);a.querySelectorAll('video,audio').forEach(mHint);a.querySelectorAll('canvas.fx').forEach(fx);a.querySelectorAll('[data-count]').forEach(countUp);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
@@ -513,10 +541,10 @@ function kkNext(){const c=KQ.q[0];if(!c)return kkEnde();const e=(S.kk||{})[c.id]
   show(`<div class="card"><div class="tag">🗂️ ${c.t}</div><div class="mut">${e?'Fach '+e[0]+' von 5':'Neue Karte'} · noch ${KQ.q.length} Karte${KQ.q.length>1?'n':''} in dieser Runde</div>
   <div class="kkf">${c.f}</div><div id="kkb" hidden><div class="sol kkb">${c.b}</div><p class="mut">Wie gut wusstest du es?</p></div>
   <div class="row" id="kkr"><button id="kkflip">Antwort zeigen</button><button class="sec" onclick="home()">Beenden</button></div></div>`);
-  $('kkflip').onclick=()=>{$('kkb').hidden=false;$('kkr').innerHTML='<button class="sec" onclick="kkRate(0)">❌ Nicht gewusst</button><button class="sec" onclick="kkRate(1)">🤔 Unsicher</button><button id="kkok" onclick="kkRate(2)">✅ Gewusst</button>';$('kkok').focus()};
+  $('kkflip').onclick=()=>{sfx('flip');$('kkb').hidden=false;$('kkr').innerHTML='<button class="sec" onclick="kkRate(0)">❌ Nicht gewusst</button><button class="sec" onclick="kkRate(1)">🤔 Unsicher</button><button id="kkok" onclick="kkRate(2)">✅ Gewusst</button>';$('kkok').focus()};
   $('kkflip').focus()}
 // Gewusst: ein Fach weiter · Unsicher: ein Fach zurück (mind. Fach 1) · Nicht gewusst: Fach 0, kommt nach 3 Karten wieder
-function kkRate(r){const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],x=r===2&&n>=1&&kkDue(c)?2:0,m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
+function kkRate(r){sfx(r===2?'ok':r===1?'tick':'bad');const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],x=r===2&&n>=1&&kkDue(c)?2:0,m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
   k[c.id]=[m,m?kkTag(KK_TAGE[m]):Date.now()];KQ.n++;
   S.xp+=x;KQ.xp=(KQ.xp||0)+x;
   if(m)KQ.ok+=r===2;else KQ.q.splice(Math.min(3,KQ.q.length),0,c);
@@ -529,7 +557,7 @@ function kkEnde(){const C=kkOf(KQ.id),k=S.kk||{},nx=Math.min(...C.filter(c=>k[c.
 let cur=null;
 function start(id){const L=livesOf(lvlOf());cur={id,boss:!id,n:0,lives:L,max:L,score:0};next()}
 function next(){
-  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;S.xp+=bonus;if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();
+  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;S.xp+=bonus;if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();sfx(win?'win':'lose');
     return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p>${bonus?`<p><b>+${bonus} XP Boss-Bonus</b>${cur.lives===cur.max?' (ohne ein Leben zu verlieren!)':''}</p>`:''}<div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
   const T=fach().topics(),t=cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
   cur.g=g;cur.t=t;cur.tries=0;cur.done=false;cur.sel=null;cur.click=null;cur.n++;
@@ -553,14 +581,14 @@ function mark(x,y){const o=$('gz').viewBox.baseVal.width/2,R=o/30-1,m=$('gzm');x
 const jokerFields=()=>cur.g.fields.map((f,i)=>[f,document.querySelector(`.fields input[data-i="${i}"]`)]).filter(([f,el])=>'a' in f&&!el.readOnly&&!close(parseNum(el.value),f.a,f.mod,f.tol));
 const jokerWrong=()=>[...document.querySelectorAll('.ch')].filter(b=>+b.dataset.i!==cur.g.correct&&!b.disabled);
 function jokerFits(){return !cur.done&&(cur.g.choices?jokerWrong().length>0:cur.g.fields?jokerFields().length>0:false)}
-function useTip(){if(!S.tip||!jokerFits())return;
+function useTip(){if(!S.tip||!jokerFits())return;sfx('tip');
   if(cur.g.choices){const w=shuffle(jokerWrong());w.slice(0,Math.max(1,Math.floor(w.length/2))).forEach(b=>{b.disabled=true;b.classList.add('gone');b.classList.remove('sel');b.setAttribute('aria-pressed','false');if(cur.sel===+b.dataset.i)cur.sel=null})}
   else{const [f,el]=jokerFields()[0];el.value=String(Math.round(f.a*1000)/1000).replace('.',',');el.readOnly=true;el.classList.add('given')}
   S.tip--;cur.tries=Math.max(cur.tries,1);save();hud();   // Treffer mit Tipp zählt wie zweiter Versuch: halbe XP
   const b=$('tip');if(S.tip>0&&jokerFits())b.textContent=`💡 Tipp (${S.tip})`;else{b.remove();$('chk').focus()}
   $('fb').className='fb ok';$('fb').textContent=cur.g.choices?'💡 Tipp: falsche Antworten sind ausgeblendet.':'💡 Tipp: ein Wert ist eingetragen.'}
 // Überspringen: neue Aufgabe auf demselben Platz (Boss: zählt nicht als Aufgabe, kostet kein Leben), Serie bleibt
-function useSkip(){if(cur.done||!S.skip)return;S.skip--;save();cur.n--;next();$('fb').className='fb ok';$('fb').textContent='⏭️ Übersprungen – hier ist eine neue Aufgabe.';if(!document.querySelector('.fields input'))$('chk').focus()}
+function useSkip(){if(cur.done||!S.skip)return;sfx('skip');S.skip--;save();cur.n--;next();$('fb').className='fb ok';$('fb').textContent='⏭️ Übersprungen – hier ist eine neue Aufgabe.';if(!document.querySelector('.fields input'))$('chk').focus()}
 function correct(g){
   if(g.fields){const v=[...document.querySelectorAll('.fields input')].map(i=>parseNum(i.value));if(v.some(isNaN))return null;
     return g.check?g.check(v):g.fields.every((f,i)=>close(v[i],f.a,f.mod,f.tol))}
@@ -573,7 +601,7 @@ function check(){
   cur.tries++;
   if(ok){S.streak++;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;S.xp+=sb;cur.score++;save();confetti();reward(gain+sb);
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
-  else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
+  else{S.streak=0;save();hud();sfx(cur.boss?'heart':'bad');$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
     if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(cur.max-1-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
     else if(cur.tries>=2){fb.innerHTML='<b>Nicht ganz.</b> Schau dir den Lösungsweg an:';finish(false)}
