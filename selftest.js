@@ -47,6 +47,15 @@ const {chromium}=require('playwright');
      tu(0);for(let t=0;t<=80;t+=.25)tu(t);if(S.xp!==x0)bad.push('Medien-XP: zu früh vergeben');
      for(let t=80;t<=90;t+=.25)tu(t);if(S.xp!==x0+10)bad.push('Medien-XP: nach 90 % keine XP');
      tu(0);for(let t=0;t<=100;t+=.25)tu(t);if(S.xp!==x0+10)bad.push('Medien-XP: doppelt vergeben');m.remove();S.m={};S.xp=x0}
+    // Level-Kurve, Boss-, Sterne- und Karteikarten-Bonus
+    {const x0=S.xp,ck=(xp,l)=>{S.xp=xp;if(lvlOf()!==l)bad.push('Level bei '+xp+' XP: '+lvlOf()+' statt '+l)};ck(0,1);ck(99,1);ck(100,2);ck(219,2);ck(220,3);ck(106920,100);
+     S.xp=0;S.f='steuer';start(null);cur.n=10;next();if(S.xp!==100)bad.push('Boss-Bonus ohne Lebensverlust kaputt: '+S.xp);
+     S.xp=0;start(null);cur.n=10;cur.lives=1;next();if(S.xp!==50)bad.push('Boss-Bonus kaputt: '+S.xp);
+     S.xp=0;start(null);cur.n=10;cur.lives=0;next();if(S.xp!==0)bad.push('Boss verloren gibt Bonus');
+     const id=fach().topics()[0].id,o=S.t[id];S.t[id]={ok:4};S.streak=0;start(id);const g=cur.g;
+     if(g.choices){cur.sel=g.correct;S.xp=0;check();if(S.xp!==10+1+25)bad.push('Sterne-Bonus kaputt: '+S.xp)}S.t[id]=o;
+     S.kk={};kk();const c=KQ.q[0];S.kk[c.id]=[2,Date.now()-1];KQ.q=[c,c];S.xp=0;kkRate(2);if(S.xp!==2)bad.push('Karteikarten-XP fehlen');
+     S.kk={};kkRate(2);if(S.xp!==2)bad.push('neue Karteikarte gibt XP');S.kk={};S.xp=x0}
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
   const [POD,NLM]=await p.evaluate(()=>[POD,NLM]);

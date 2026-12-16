@@ -171,11 +171,13 @@ const stars=n=>n>=30?'★★★':n>=15?'★★☆':n>=5?'★☆☆':'☆☆☆';
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mq-theme',t)}catch(e){}hud()}
 const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
 // ---------- Level-Belohnungen ----------
-const RANKS=[[1,'Neuling'],[2,'Lehrling'],[3,'Entdecker'],[5,'Kenner'],[8,'Profi'],[12,'Meister'],[16,'Großmeister'],[20,'Legende']];
-const lvlOf=()=>Math.floor(S.xp/100)+1, rankOf=l=>RANKS.filter(x=>x[0]<=l).pop()[1], livesOf=l=>3+(l>=5)+(l>=10), JMAX=5;
+const RANKS=[[1,'Neuling'],[2,'Lehrling'],[4,'Entdecker'],[7,'Kenner'],[10,'Profi'],[15,'Experte'],[20,'Meister'],[30,'Großmeister'],[40,'Gelehrter'],[55,'Professor'],[70,'Koryphäe'],[85,'Genie'],[100,'Legende']];
+// Level L braucht 100+20·(L−1) XP mehr als das vorige → Legende (Level 100) bei ~107.000 XP, ausgelegt auf alle 6 Semester
+const xpFor=l=>100*(l-1)+10*(l-1)*(l-2);
+const lvlOf=()=>{let l=1;while(xpFor(l+1)<=S.xp)l++;return l}, rankOf=l=>RANKS.filter(x=>x[0]<=l).pop()[1], livesOf=l=>3+(l>=5)+(l>=10), JMAX=5;
 // je ein Tipp- und Überspring-Joker für jedes noch nicht belohnte Level (auch rückwirkend für bestehende Spielstände)
 function grant(){const l=lvlOf(),jl=S.jl||1;if(l<=jl)return null;const got={};for(const k of ['tip','skip']){const add=Math.max(0,Math.min(JMAX-(S[k]||0),l-jl));S[k]=(S[k]||0)+add;got[k]=add}S.jl=l;save();return got}
-function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&o!==lv)levelUp(l,j);$('xpbar').style.width=(S.xp%100)+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
+function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&l>+o.slice(6))levelUp(l,j);$('xpbar').style.width=(S.xp-xpFor(l))/(xpFor(l+1)-xpFor(l))*100+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
 function levelUp(n,j){j=j||{};const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
   e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div><div class="gifts">${gifts.map(x=>`<span>${x}</span>`).join('')}</div>`+
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
@@ -197,7 +199,8 @@ function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||d
 
 const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
 function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
-  return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${100-S.xp%100} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div></div>`}
+  return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${xpFor(l+1)-S.xp} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div>
+<details style="margin-top:.6rem"><summary>🏅 Alle Ränge</summary><table class="h"><tr><th>Level</th><th>Rang</th><th>ab XP</th></tr>${RANKS.map(([a,n],i)=>{const b=(RANKS[i+1]||[])[0]-1,me=rankOf(l)===n;return`<tr${me?' style="font-weight:bold"':''}><td>${b?(a===b?a:a+'–'+b):a+'+'}</td><td>${n}${me?' ← du':''}</td><td>${xpFor(a).toLocaleString('de-DE')}</td></tr>`}).join('')}</table></details></div>`}
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>${rewards()}<div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
  return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="row"><button onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
 // Überblicksvideo je Fach (NotebookLM), Datei video/<fach>.mp4 – neues Fach: Zeile ergänzen
@@ -250,20 +253,21 @@ function kkNext(){const c=KQ.q[0];if(!c)return kkEnde();const e=(S.kk||{})[c.id]
   $('kkflip').onclick=()=>{$('kkb').hidden=false;$('kkr').innerHTML='<button class="sec" onclick="kkRate(0)">❌ Nicht gewusst</button><button class="sec" onclick="kkRate(1)">🤔 Unsicher</button><button id="kkok" onclick="kkRate(2)">✅ Gewusst</button>';$('kkok').focus()};
   $('kkflip').focus()}
 // Gewusst: ein Fach weiter · Unsicher: ein Fach zurück (mind. Fach 1) · Nicht gewusst: Fach 0, kommt nach 3 Karten wieder
-function kkRate(r){const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
+function kkRate(r){const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],x=r===2&&n>=1&&kkDue(c)?2:0,m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
   k[c.id]=[m,m?kkTag(KK_TAGE[m]):Date.now()];KQ.n++;
+  S.xp+=x;KQ.xp=(KQ.xp||0)+x;
   if(m)KQ.ok+=r===2;else KQ.q.splice(Math.min(3,KQ.q.length),0,c);
   save();kkNext()}
 function kkEnde(){const C=kkOf(KQ.id),k=S.kk||{},nx=Math.min(...C.filter(c=>k[c.id]).map(c=>k[c.id][1])),neu=C.filter(c=>!k[c.id]).length,box=[1,2,3,4,5].map(b=>C.filter(c=>(k[c.id]||[])[0]===b).length);
-  show(`<div class="card" style="text-align:center"><h2>🗂️ ${KQ.n?'Runde geschafft!':'Gerade ist nichts fällig'}</h2>${KQ.n?`<p>${KQ.n} Antworten · ${KQ.ok}× gewusst</p>`:''}
+  show(`<div class="card" style="text-align:center"><h2>🗂️ ${KQ.n?'Runde geschafft!':'Gerade ist nichts fällig'}</h2>${KQ.n?`<p>${KQ.n} Antworten · ${KQ.ok}× gewusst${KQ.xp?` · +${KQ.xp} XP`:''}</p>`:''}
   <p class="mut">${box.map((x,i)=>`Fach ${i+1}: <b>${x}</b>`).join(' · ')} · neu: <b>${neu}</b></p><p>Nächste fällige Karte: <b>${nx<Infinity?kkWann(nx):'–'}</b></p>
   <div class="row" style="justify-content:center">${neu?`<button onclick="kk(${KQ.id?`'${KQ.id}'`:''})">${Math.min(neu,KK_NEU)} neue Karten lernen</button>`:''}<button class="sec" onclick="home()">Themen</button></div></div>`)}
 
 let cur=null;
 function start(id){const L=livesOf(lvlOf());cur={id,boss:!id,n:0,lives:L,max:L,score:0};next()}
 function next(){
-  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0;if(cur.score>(S[recK()]||0)){S[recK()]=cur.score;save()}if(win)confetti();
-    return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p><div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
+  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;S.xp+=bonus;if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();
+    return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p>${bonus?`<p><b>+${bonus} XP Boss-Bonus</b>${cur.lives===cur.max?' (ohne ein Leben zu verlieren!)':''}</p>`:''}<div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
   const T=fach().topics(),t=cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
   cur.g=g;cur.t=t;cur.tries=0;cur.done=false;cur.sel=null;cur.click=null;cur.n++;
   let inp='';
@@ -304,8 +308,8 @@ function check(){
   const ok=correct(cur.g),fb=$('fb');
   if(ok===null){fb.className='fb bad';fb.textContent='Bitte erst alles ausfüllen (gültige Zahlen) bzw. etwas auswählen.';return}
   cur.tries++;
-  if(ok){S.streak++;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;cur.score++;save();confetti();
-    fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}`;finish(true)}
+  if(ok){S.streak++;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;S.xp+=sb;cur.score++;save();confetti();
+    fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
     if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(cur.max-1-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
