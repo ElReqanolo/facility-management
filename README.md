@@ -42,7 +42,7 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 - `podcast.js` + `podcast/` – NotebookLM-Folgen (`NLM`, Audio in `podcast/nlm/`), Lena-und-Tom-Skripte (`POD`), deren MP3s und das Vertonungsskript `tts.py`.
 - `katex/` – KaTeX 0.16.11 für die Formeln (MIT-Lizenz, siehe `katex/LICENSE`).
 
-Ein neues Fach: eigene `<fach>.js` nach diesem Muster anlegen und in `index.html` unter den anderen Fach-Dateien einbinden. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
+Ein neues Fach: eigene `<fach>.js` nach diesem Muster anlegen und in `index.html` unter den anderen Fach-Dateien einbinden. Mit `sem:2` (bis `sem:6`) im `SUBJ`-Eintrag erscheint es auf der Startseite unter dem passenden Semester; ohne Angabe gehört es zu Semester 1. Leere Semester zeigen „Kommt bald“. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
 
 **Nach jeder Änderung an einer `.js`-Datei** die Zahl hinter `?v=` bei den `<script>`-Zeilen in `index.html` um eins erhöhen. Sonst mischt der Browser die neue Seite mit alten Dateien aus dem Cache, und Fächer fehlen.
 

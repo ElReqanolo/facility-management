@@ -60,6 +60,9 @@ const {chromium}=require('playwright');
     // Menü: alle Fächer als Kapitel, Pfeil blättert, Klick auf das aktive Fach öffnet es
     {S.f='mathe';menu(true);const B=document.querySelectorAll('#menu .mlist button');if(B.length!==Object.keys(SUBJ).length)bad.push('Menü: Fächer fehlen');
      $('menu').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));document.querySelector('#menu li.on button').click();if(S.f!==Object.keys(SUBJ)[1]||$('menu').classList.contains('out')===false)bad.push('Menü: Fach öffnen kaputt')}
+    // Semester: 6 Reiter, Fächer stehen in Semester 1, leere Semester zeigen „kommt bald“
+    {subjects();if(document.querySelectorAll('.sems [role=tab]').length!==6)bad.push('Semester-Reiter fehlen');if($('sem1').querySelectorAll('.card.topic').length!==Object.keys(SUBJ).length)bad.push('Fächer fehlen in Semester 1');
+     $('semt3').click();if(!$('sem1').hidden||$('sem3').hidden||!$('sem3').querySelector('.soon')||S.sem!==3)bad.push('Semester-Wechsel kaputt');semTab(1)}
     // Fokus-Timer: Bonus-Stufen, Zeit läuft nur bei Aktivität, Tab-Verlassen bricht ab, Bonus genau einmal
     {const x0=S.xp,f0=S.fok;[[10,10],[25,50],[45,135],[60,240]].forEach(([m,x])=>{if(foXp(m)!==x)bad.push('Fokus-Bonus '+m+' Min: '+foXp(m))});
      $('fbtn').click();if(!$('frange'))bad.push('Fokus-Dialog öffnet nicht');document.querySelector('[data-m="25"]').click();$('fgo').click();
