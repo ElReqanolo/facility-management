@@ -311,18 +311,16 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.fill::after{clip-path:none}.intro.out{display:none}.menu.out{display:none}}
 /* Semester-Panels und leere Semester */
 .sempanel:not([hidden])>*{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
-.soon{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(1rem,4vw,3rem);padding:clamp(1.4rem,4vw,2.6rem);border-radius:26px;color:#fff;
-  background:radial-gradient(60% 80% at 85% 10%,#3b2fd0 0,transparent 70%),radial-gradient(50% 70% at 0 100%,#0e3b4a 0,transparent 70%),#0a0b16;min-height:260px}
-.soon::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 60%,rgba(167,139,250,.9) 75%,rgba(251,191,36,.8) 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinA 6s linear infinite;z-index:1}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spinA{to{--a:360deg}}
-.soonbig{font-size:clamp(5rem,16vw,10rem);font-weight:900;letter-spacing:-.08em;line-height:.85;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
-.soontx h3{font-size:clamp(1.5rem,4vw,2.2rem);margin:.1rem 0 .4rem;letter-spacing:-.03em}
-.soontx p{margin:0;color:rgba(255,255,255,.72);max-width:44ch}.soontx .eyebrow{color:#c4b5fd;margin-bottom:.4rem}
-.ghosts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.4rem}
-.ghosts i{height:74px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);background:linear-gradient(105deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.03) 70%);background-size:250% 100%;animation:shine 2.4s linear infinite}
-.ghosts i:nth-child(2){animation-delay:.3s}.ghosts i:nth-child(3){animation-delay:.6s}
-@media (max-width:640px){.soon{grid-template-columns:1fr}.ghosts{grid-template-columns:1fr 1fr}.ghosts i:nth-child(3){display:none}}
+.soon{padding:2.2rem 0 .5rem}
+.soon .eyebrow{margin:0 0 .4rem}
+.soon h3{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.045em;margin:0}
+.soon>p.mut{margin:.4rem 0 1.2rem;max-width:52ch}
+.ghost{display:grid;grid-template-columns:4rem 1fr;align-items:center;padding:1.6rem .2rem;border-bottom:1px dashed var(--line)}
+.ghost:first-of-type{border-top:1px solid var(--line)}
+.ghost span{font-size:1rem;font-weight:700;letter-spacing:.08em;color:var(--line)}
+.ghost i{display:block;height:1.9rem;width:min(var(--w,50%),340px);border-radius:8px;background:linear-gradient(100deg,var(--soft) 30%,var(--soft2) 50%,var(--soft) 70%);background-size:250% 100%;animation:shine 2.4s linear infinite}
+.ghost i::after{content:"";display:block;width:60%;height:2px;margin-top:2.6rem;background:var(--soft2)}
+@media (max-width:760px){.ghost{grid-template-columns:2.6rem 1fr}}
 /* Menü: Semester-Wahl */
 .msems{margin-left:auto;display:flex;align-items:center;gap:.35rem}
 .msems small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:.4rem;font-weight:700}
@@ -703,7 +701,7 @@ function homeBody(){const L=lvInfo(),tabs=(fn)=>`<div class="sems" role="tablist
 const SEMS=[1,2,3,4,5,6],curSem=()=>SEMS.includes(S.sem)?S.sem:1,semN=n=>Object.values(SUBJ).filter(f=>(f.sem||1)===n).length;
 function semTab(n){S.sem=n;save();document.querySelector('.sems')?.style.setProperty('--i',n-1);document.querySelectorAll('.sems [role=tab]').forEach(b=>{const on=b.id==='semt'+n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   document.querySelectorAll('.sempanel').forEach(p=>p.hidden=p.id!=='sem'+n)}
-const soon=n=>`<div class="soon"><div class="soonbig" aria-hidden="true">0${n}</div><div class="soontx"><p class="eyebrow">Kommt bald</p><h3>${n}. Semester</h3><p>Hier landen deine Fächer aus dem ${n}. Semester, sobald es losgeht. Bis dahin: XP sammeln im ${SEMS.find(semN)||1}. Semester, deine Level und Ränge nimmst du mit.</p></div><div class="ghosts" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+const soon=n=>`<div class="soon"><p class="eyebrow">Kommt bald</p><h3>${n}. Semester</h3><p class="mut">Hier landen deine Fächer aus dem ${n}. Semester, sobald es losgeht. Bis dahin: XP sammeln im ${SEMS.find(semN)||1}. Semester, deine Level und Ränge nimmst du mit.</p>${[46,30,38].map((w,i)=>`<div class="ghost" aria-hidden="true"><span>0${i+1}</span><i style="--w:${w}%"></i></div>`).join('')}</div>`;
 // Pfeiltasten wechseln das Semester (Tab-Muster)
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.sems [role=tab]');if(!t||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
   const n={ArrowLeft:curSem()-1,ArrowRight:curSem()+1,Home:1,End:6}[e.key];semTab(Math.min(6,Math.max(1,n)));$('semt'+curSem()).focus()});
