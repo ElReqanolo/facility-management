@@ -100,6 +100,18 @@ details[open]>.sol{animation:rise .3s ease-out}
 @keyframes lvMsg{0%{opacity:0;transform:translateY(20px) scale(.8)}100%{opacity:1;transform:none}}
 @keyframes lvSpark{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}}
 #lvl.bump{animation:bump .4s,glow .9s}
+/* Rang-Leiter */
+.rks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.5rem}
+.rk{display:flex;align-items:center;gap:.8rem;padding:.6rem .9rem;border-radius:14px;background:var(--soft);animation:rise .45s both;transition:transform .2s}
+.rk:hover{transform:translateX(4px)}
+.rke{font-size:1.5rem;width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:50%;background:var(--card);flex:none}
+.rkn{flex:1;display:flex;flex-direction:column}.rkn small{color:var(--mut)}
+.rks-s{font-weight:700;color:var(--acc)}
+.rk.done .rks-s{color:var(--ok)}
+.rk.lock{opacity:.55}.rk.lock .rke{filter:grayscale(1)}
+.rk.me{background:linear-gradient(120deg,var(--pri),#a855f7);color:#fff;box-shadow:0 8px 24px rgba(108,76,245,.35);transform:scale(1.02)}
+.rk.me small,.rk.me .rks-s{color:#fff}.rk.me .rke{animation:bump 2s ease-in-out infinite}
+.rkp{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.3);margin-top:.35rem;overflow:hidden}.rkp i{display:block;height:100%;background:var(--gold);border-radius:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf,.lvlup .spark,.lvlup .ring{display:none}}
 table.h{border-collapse:collapse;margin:.5rem 0;display:block;max-width:100%;overflow-x:auto;position:relative}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;position:relative}   /* lange Formeln scrollen in der Karte statt die Seite zu verbreitern */
@@ -172,7 +184,7 @@ const stars=n=>n>=30?'★★★':n>=15?'★★☆':n>=5?'★☆☆':'☆☆☆';
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mq-theme',t)}catch(e){}hud()}
 const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
 // ---------- Level-Belohnungen ----------
-const RANKS=[[1,'Neuling'],[2,'Lehrling'],[4,'Entdecker'],[7,'Kenner'],[10,'Profi'],[15,'Experte'],[20,'Meister'],[30,'Großmeister'],[40,'Gelehrter'],[55,'Professor'],[70,'Koryphäe'],[85,'Genie'],[100,'Legende']];
+const RANKS=[[1,'Neuling','🌱'],[2,'Lehrling','📘'],[4,'Entdecker','🧭'],[7,'Kenner','🔎'],[10,'Profi','🎯'],[15,'Experte','🧠'],[20,'Meister','🏆'],[30,'Großmeister','👑'],[40,'Gelehrter','📜'],[55,'Professor','🎓'],[70,'Koryphäe','💫'],[85,'Genie','⚡'],[100,'Legende','🌟']];
 // Level L braucht 100+20·(L−1) XP mehr als das vorige → Legende (Level 100) bei ~107.000 XP, ausgelegt auf alle 6 Semester
 const xpFor=l=>100*(l-1)+10*(l-1)*(l-2);
 const lvlOf=()=>{let l=1;while(xpFor(l+1)<=S.xp)l++;return l}, rankOf=l=>RANKS.filter(x=>x[0]<=l).pop()[1], livesOf=l=>3+(l>=5)+(l>=10), JMAX=5;
@@ -199,8 +211,10 @@ document.addEventListener('timeupdate',e=>{const m=e.target,k=m.getAttribute&&m.
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);a.querySelectorAll('video,audio').forEach(mHint);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
 const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
-const rankTable=l=>`<table class="h"><tr><th>Level</th><th>Rang</th><th>ab XP</th></tr>${RANKS.map(([a,n],i)=>{const b=(RANKS[i+1]||[])[0]-1,me=rankOf(l)===n;return`<tr${me?' style="font-weight:bold"':''}><td>${b?(a===b?a:a+'–'+b):a+'+'}</td><td>${n}${me?' ← du':''}</td><td>${xpFor(a).toLocaleString('de-DE')}</td></tr>`}).join('')}</table>`;
-function ranks(){cur=null;const l=lvlOf();show(`<div class="card theory"><div class="tag">🏅 Ränge</div><h2>Alle Ränge</h2><p>Du bist <b>Level ${l} · ${rankOf(l)}</b> mit ${S.xp.toLocaleString('de-DE')} XP. Jeder Rang gilt für die angegebenen Level und beginnt ab den genannten XP.</p>${rankTable(l)}<div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function ranks(){cur=null;const l=lvlOf(),ri=RANKS.findIndex(x=>x[0]>l),me=(ri<0?RANKS.length:ri)-1,nx=RANKS[me+1],p=nx?(l-RANKS[me][0])/(nx[0]-RANKS[me][0])*100:100;
+  show(`<div class="card theory"><div class="tag">🏅 Ränge</div><h2>Deine Rang-Leiter</h2><p>Du bist <b>${RANKS[me][2]} ${RANKS[me][1]}</b> auf Level ${l}.${nx?` Noch <b>${nx[0]-l} Level</b> bis ${nx[2]} ${nx[1]}.`:' Höchster Rang erreicht!'}</p>
+  <ol class="rks">${RANKS.map(([a,n,e],i)=>{const b=(RANKS[i+1]||[])[0]-1;return`<li class="rk ${i<me?'done':i===me?'me':'lock'}" style="animation-delay:${i*45}ms"><span class="rke" aria-hidden="true">${e}</span><span class="rkn"><b>${n}</b><small>${b?(a===b?'Level '+a:'Level '+a+'–'+b):'ab Level '+a}</small>${i===me&&nx?`<span class="rkp" role="progressbar" aria-label="Fortschritt bis ${nx[1]}" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></span>`:''}</span><span class="rks-s">${i<me?'✓':i===me?'Du':'🔒'}</span></li>`}).join('')}</ol>
+  <div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
   return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${xpFor(l+1)-S.xp} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div></div>`}
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>${rewards()}<div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
