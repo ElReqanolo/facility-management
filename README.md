@@ -2,7 +2,9 @@
 
 Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (läuft offline, KaTeX liegt in `katex/`). Startseite = Fachauswahl; XP, Level und Serie zählen fächerübergreifend.
 
-**Level-Belohnungen:** Jeder Aufstieg bringt je einen Joker (max. 5 pro Sorte): 💡 **Tipp** blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert ein (dann halbe XP); ⏭️ **Überspringen** tauscht die Aufgabe gegen eine neue, ohne Leben oder Serie zu verlieren. Ränge von Neuling (Level 1) bis Legende (Level 20), ab Level 5 und 10 je ein Extra-Leben im Boss-Kampf.
+**Level-Belohnungen:** Jeder Aufstieg bringt je einen Joker (max. 5 pro Sorte): 💡 **Tipp** blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert ein (dann halbe XP); ⏭️ **Überspringen** tauscht die Aufgabe gegen eine neue, ohne Leben oder Serie zu verlieren. Jedes Level braucht 20 XP mehr als das vorige (Level 2 = 100 XP, Level 3 = 220 XP, …); Ränge von Neuling (Level 1) über Profi (10), Meister (20) und Professor (55) bis Legende (Level 100, ~107.000 XP), ausgelegt auf alle 6 Semester, ab Level 5 und 10 je ein Extra-Leben im Boss-Kampf.
+
+**Weitere XP:** gewonnener Boss-Kampf +50 XP (ohne Lebensverlust +100), jede fällige Karteikarte, die bei einer Wiederholung „Gewusst“ ist, +2 XP (neue Karten geben keine), einmaliger Sterne-Bonus pro Thema +25 / +50 / +100 XP für ⭐ / ⭐⭐ / ⭐⭐⭐.
 
 **XP für Videos und Podcasts:** Jedes Video und jede Podcast-Folge gibt beim ersten vollständigen Anschauen/Anhören einmalig XP (2 XP pro Minute, mindestens 10). Gezählt werden nur Sekunden, die wirklich abgespielt wurden; Vorspulen zählt nicht, ab 90 % gibt es die XP. Fortschritt steht im Speicherstand (`S.m`).
 
