@@ -10,8 +10,8 @@
 <script defer src="katex/katex.min.js"></script>
 <script defer src="katex/auto-render.min.js"></script>
 <style>
-:root{color-scheme:light;--bg:#f4f1ff;--card:#fff;--ink:#22223b;--mut:#6b6b8a;--pri:#6c4cf5;--acc:#5636d6;--ok:#1a9e5c;--bad:#d6334a;--gold:#f2a900;--soft:#efecff;--soft2:#e7e2ff;--line:#cfc8f5;--solbg:#f6f4ff;--okbg:#e3f7ec;--badbg:#fde8eb;--grid:#eee;--axis:#333;--lbl:#888;--plane:#fff}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14111f;--card:#211c33;--ink:#ecebf5;--mut:#a7a3c2;--pri:#6c4cf5;--acc:#b5a6ff;--ok:#3ccf86;--bad:#ff6b80;--soft:#2e2748;--soft2:#352c57;--line:#4a4170;--solbg:#29223f;--okbg:#173527;--badbg:#3d1c25;--grid:#2f2a44;--axis:#c9c5e0;--lbl:#8e89aa;--plane:#191528}
+:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--ink:#121318;--mut:#5f616c;--pri:#5146e6;--acc:#3f35c9;--ok:#14915a;--bad:#d23148;--gold:#e8a200;--soft:#efeef8;--soft2:#e5e3f7;--line:#dcdae9;--solbg:#f6f5fc;--okbg:#e2f5ea;--badbg:#fce9ec;--grid:#ececf2;--axis:#333;--lbl:#888;--plane:#fff;--hair:rgba(18,19,24,.08);--glass:rgba(244,243,239,.72);--sh:0 1px 2px rgba(18,19,24,.04),0 12px 32px -12px rgba(30,25,90,.16);--blob1:#8b7cff;--blob2:#ffb86b;--blob3:#5fd4c4}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0c10;--card:#15161d;--ink:#f2f1ec;--mut:#9c9caa;--pri:#6c62ff;--acc:#b1abff;--ok:#3ccf86;--bad:#ff6b80;--soft:#1e1f29;--soft2:#282a38;--line:#34364a;--solbg:#1a1b25;--okbg:#122a1f;--badbg:#341820;--grid:#25263a;--axis:#c9c5e0;--lbl:#8e89aa;--plane:#111219;--hair:rgba(255,255,255,.08);--glass:rgba(11,12,16,.66);--sh:0 1px 2px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7);--blob1:#4b3fd6;--blob2:#a1572a;--blob3:#147a6e}
 body,.card,button,input{transition:background-color .25s,color .25s}
 #theme{background:rgba(0,0,0,.2);padding:.2rem .6rem;margin-left:auto;font-size:1.1rem}
 *{box-sizing:border-box}
@@ -122,6 +122,111 @@ table.fs td{text-align:left}table.fs td:first-child{color:var(--mut)}
 .pkq{padding:.6rem 0;border-top:1px solid var(--grid)}.pkq summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:.4rem}.pkb.sel{background:var(--pri);color:#fff}
 .hearts{font-size:1.3rem}
 .kkf{font-size:1.2rem;font-weight:600;margin:.6rem 0}.kkb{font-size:1.08rem}
+/* ===== Design: ruhige Editorial-Optik, Glas-Kopfzeile, Scroll-Animationen ===== */
+html{scroll-behavior:smooth}
+body{font-family:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;letter-spacing:-.005em;min-height:100vh;overflow-x:hidden}
+::selection{background:var(--pri);color:#fff}
+/* Hintergrund: langsam treibende Farbwolken + feines Korn */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;opacity:.55;filter:blur(70px) saturate(1.2);
+  background:radial-gradient(28vmax 28vmax at 18% 12%,var(--blob1),transparent 70%),radial-gradient(24vmax 24vmax at 85% 20%,var(--blob2),transparent 70%),radial-gradient(30vmax 30vmax at 60% 95%,var(--blob3),transparent 70%);
+  animation:drift 28s ease-in-out infinite alternate}
+:root[data-theme=dark] body::before{opacity:.35}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.04}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(4vmax,-3vmax,0) rotate(8deg)}100%{transform:translate3d(-3vmax,2vmax,0) rotate(-6deg)}}
+
+/* Kopfzeile aus Glas */
+header{background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--hair);padding:.7rem clamp(1rem,4vw,2.5rem);gap:.6rem}
+header h1{font-size:1.05rem;letter-spacing:-.02em;margin-right:auto}
+header h1 button{padding:.3rem .2rem;font-weight:800}
+header h1 button:hover{box-shadow:none;transform:none;color:var(--pri)}
+.stat,button.stat{background:var(--card);color:var(--ink);border:1px solid var(--hair);padding:.28rem .8rem;font-size:.86rem;font-weight:650;box-shadow:none}
+button.stat:hover{border-color:var(--pri);color:var(--pri)}
+#theme{background:var(--card);border:1px solid var(--hair);border-radius:99px;width:2.3rem;height:2.3rem;padding:0;margin-left:0;display:grid;place-items:center}
+#theme:hover{transform:rotate(20deg)}
+.bar{flex:0 1 220px;min-width:90px;height:8px;background:var(--soft2)}
+.bar>i{background:linear-gradient(90deg,var(--pri),#a78bfa,var(--gold));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .8s cubic-bezier(.2,.8,.2,1);border-radius:inherit}
+@keyframes shine{to{background-position:-200% 0}}
+@media (max-width:640px){header{padding:.55rem .8rem;gap:.45rem}header h1{flex:1 0 60%;font-size:1rem}#theme{order:1}.bar{order:2;flex:1 0 100%;height:6px}.stat,button.stat{font-size:.8rem;padding:.2rem .65rem}#lvl,#xp,#streak{order:3}}
+
+main{max-width:1080px;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 4rem}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.03em;line-height:1.15;margin:.3rem 0 .8rem}
+h3{letter-spacing:-.015em}
+
+/* Hero */
+.hero{padding:clamp(1.5rem,6vw,4.5rem) 0 clamp(1.2rem,3vw,2rem)}
+.hero.sm{padding:clamp(1rem,4vw,2.5rem) 0 1rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .8rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 22%,transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--pri) 0%,transparent)}}
+.display{font-size:clamp(2.4rem,8.5vw,5.6rem);line-height:.98;letter-spacing:-.055em;font-weight:850;margin:0;text-wrap:balance}
+.hero.sm .display{font-size:clamp(2rem,6.5vw,4rem)}
+.display em{font-style:normal;background:linear-gradient(100deg,var(--pri) 10%,#c084fc 50%,var(--gold) 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.lead{font-size:clamp(1.02rem,1.8vw,1.2rem);color:var(--mut);max-width:38ch;margin:1.1rem 0 0}
+.hero>*{animation:up .9s cubic-bezier(.16,1,.3,1) both}.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+.sect{display:flex;align-items:center;gap:1rem;margin:2.4rem 0 1rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sect::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Karten */
+.card{position:relative;border:1px solid var(--hair);border-radius:22px;padding:clamp(1.1rem,2.4vw,1.6rem);box-shadow:var(--sh);isolation:isolate}
+.grid{gap:clamp(.8rem,2vw,1.25rem);grid-template-columns:repeat(auto-fill,minmax(250px,1fr));counter-reset:n}
+.card.topic{counter-increment:n;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,border-color .3s,background-color .25s}
+.card.topic::before{content:counter(n,decimal-leading-zero);position:absolute;top:1.1rem;right:1.3rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--mut);font-variant-numeric:tabular-nums}
+.card.topic>.row{margin-top:auto;padding-top:.9rem}
+/* Lichtkegel folgt dem Mauszeiger */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--pri) 12%,transparent),transparent 60%)}
+.card:hover::after{opacity:1}
+.card.topic:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--pri) 35%,transparent);box-shadow:0 24px 50px -22px color-mix(in srgb,var(--pri) 45%,transparent)}
+.topic .emo{width:3.4rem;height:3.4rem;display:grid;place-items:center;font-size:1.8rem;border-radius:16px;background:var(--soft);margin-bottom:.6rem;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.card.topic:hover .emo{transform:scale(1.08) rotate(-6deg)}
+.topic h3{font-size:1.18rem;margin:.1rem 0 .25rem}
+.prog{height:5px;border-radius:99px;background:var(--soft2);overflow:hidden;margin-top:.7rem}
+.prog>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pri),#c084fc);transform-origin:left;animation:grow 1.2s .3s cubic-bezier(.16,1,.3,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.tag{background:transparent;border:1px solid var(--line);color:var(--acc);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .75rem}
+
+/* Boss-Kampf: dunkle Karte mit wandernder Lichtkante */
+.card.boss{background:radial-gradient(120% 140% at 100% 0,#3b2fd0 0,#17133a 55%,#0c0b1a 100%);color:#fff;border:0;overflow:hidden}
+.card.boss::before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(167,139,250,.55) 80%,rgba(232,162,0,.5) 88%,transparent 95%);animation:spin 7s linear infinite}
+.card.boss::after{opacity:1;inset:1px;border-radius:21px;background:radial-gradient(120% 140% at 100% 0,#3b2fd0 0,#17133a 55%,#0c0b1a 100%)}
+.card.boss h3{font-size:1.5rem;letter-spacing:-.03em}
+.card.boss button.sec{background:#fff;color:#17133a}
+.card.boss button.sec:hover{background:var(--gold);color:#17133a}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* Knöpfe: Pillen, dunkel gefüllt, mit Pfeil */
+button{border-radius:99px;padding:.62rem 1.15rem;background:var(--ink);color:var(--bg);font-weight:650;letter-spacing:-.005em;transition:background-color .3s,color .3s,transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}
+button:hover{background:var(--pri);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--pri) 70%,transparent)}
+button.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button.sec:hover{background:var(--soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--pri)}
+button.sec[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+button.go::after{content:"→";display:inline-block;margin-left:.45rem;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+button.go:hover::after{transform:translateX(4px)}
+.card.topic:hover button.go{background:var(--pri);color:#fff}
+
+/* Aufgaben */
+.q{margin:.4rem 0 1rem}
+.choices button{background:var(--card);color:var(--ink);border-radius:16px;padding:.85rem 1rem;box-shadow:inset 0 0 0 1px var(--line);font-weight:550}
+.choices button:hover{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pri)}
+.choices button.sel{background:var(--pri);color:#fff;box-shadow:0 10px 24px -12px var(--pri)}
+.fields input{border-radius:12px;border:1.5px solid var(--line)}
+.fb,.sol{border-radius:16px}
+.sol{border-left:0;box-shadow:inset 3px 0 0 var(--pri)}
+.fb.ok{border-left:0;box-shadow:inset 3px 0 0 var(--ok)}.fb.bad{border-left:0;box-shadow:inset 3px 0 0 var(--bad)}
+video,audio{border-radius:14px}
+details>summary{cursor:pointer;font-weight:600}
+table.h td,table.h th{border-color:var(--line)}
+
+/* Einblenden beim Scrollen (nur wo der Browser es kann, sonst wie bisher beim Laden) */
+@supports (animation-timeline:view()){
+  .grid>.card,#app>.card{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  .grid>.card:nth-child(3n+2){animation-range:entry 4% cover 26%}.grid>.card:nth-child(3n){animation-range:entry 8% cover 30%}
+  #app>.card:first-child{animation:up .8s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(48px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body::before{animation:none}}
 </style>
 </head>
 <body>
@@ -217,8 +322,8 @@ function ranks(){cur=null;const l=lvlOf(),ri=RANKS.findIndex(x=>x[0]>l),me=(ri<0
   <div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
   return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${xpFor(l+1)-S.xp} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div></div>`}
-function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>${rewards()}<div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
- return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="row"><button onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
+function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<section class="hero"><p class="eyebrow">Lern-Quest · Klausurvorbereitung</p><h2 class="display">Lernen, das <em>hängen bleibt.</em></h2><p class="lead">Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p></section>${rewards()}<h3 class="sect"><span>Deine Fächer</span></h3><div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length,pc=Math.round(T.reduce((n,t)=>n+Math.min(30,(S.t[t.id]||{}).ok||0),0)/(30*T.length)*100);
+ return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="prog" role="progressbar" aria-label="Fortschritt ${f.name}" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="row"><button class="go" onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
 // Überblicksvideo je Fach (NotebookLM), Datei video/<fach>.mp4 – neues Fach: Zeile ergänzen
 const VIDEO={bwl:'BWL-Klausur-Crashkurs',bau:'Baukonstruktion: Klausur-Überblick',fm:'FM: Ultimativer Klausur-Guide',steuer:'Klausur-Guide Steuerlehre',
   // Themenvideos (Themen-ID -> Titel), Datei video/<themen-id>.mp4, erscheinen oben in der Erklärung
@@ -226,13 +331,13 @@ const VIDEO={bwl:'BWL-Klausur-Crashkurs',bau:'Baukonstruktion: Klausur-Überblic
   b_grund:'BWL-Crashkurs: Grundlagen',b_kenn:'Wie der Leverage-Effekt funktioniert',b_recht:'Rechtsformen meistern',b_zus:'Zusammenarbeit von Unternehmen',b_org:'Organisation',b_rw:'Rechnungswesen-Crashkurs',b_fin:'Finanzierung & Investition',b_mgmt:'Management & Ziele',b_ana:'Strategische Analyse',b_strat:'Strategien & BCG-Matrix',
   bau_plan:'Architekt, HOAI & Planungsrecht',bau_lbo:'Gebäudeklassen-Playbook',bau_wand:'Gründung & Mauerwerk',bau_beton:'Stahlbeton & Decken',bau_aw:'Wandaufbau, Dämmstoffe & Türen',bau_waerme:'Wärmeschutz & U-Wert',bau_feuchte:'Feuchte, Wärmebrücken & Schimmel',bau_schall:'Schall & Akustik',bau_treppe:'Treppen & Rampen',bau_dach:'Dächer',bau_plaene:'Pläne verstehen',bau_huelle:'Gebäudehülle',
   f_def:'FM: Ultimativer Spickzettel',f_beruf:'FM: Berufsbild & Einsatzbereiche',f_modell:'FM-Modell nach DIN EN 15221',f_hist:'Vom Gebäudedienst zum FM-Prozess',f_gm:'FM vs. Gebäudemanagement',f_lm:'RealFM-Leistungsmodell',f_fun:'RealFM-Funktionsmodell',f_din:'DIN 32736 & EN 15221'};
-function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';show(`<h2 class="sr">${F.name}: Themen</h2><div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</div><p>Wähle ein Thema – lies zuerst die <b>Erklärung</b> (wie die Aufgaben gehen und warum), dann sammle XP beim <b>Üben</b>. <b>Spickzettel</b> und <b>Formeln</b> sind zum Nachschlagen. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
-<div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, ${livesOf(lvlOf())} Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
+function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';show(`<section class="hero sm"><p class="eyebrow">Fach · ${T.length} Themen</p><h2 class="display">${F.name}</h2></section><div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</div><p>Wähle ein Thema – lies zuerst die <b>Erklärung</b> (wie die Aufgaben gehen und warum), dann sammle XP beim <b>Üben</b>. <b>Spickzettel</b> und <b>Formeln</b> sind zum Nachschlagen. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
+<div class="card boss" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, ${livesOf(lvlOf())} Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
 ${VIDEO[S.f]?`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎬 Überblicksvideo: ${VIDEO[S.f]}</h3><div class="mut">Das ganze Fach in etwa zehn Minuten – gut als Einstieg oder zum Wiederholen kurz vor der Klausur.</div><video id="vid" controls preload="metadata" playsinline src="video/${S.f}.mp4" style="width:100%;margin-top:.6rem;border-radius:8px"></video></div>`:''}
 ${NLM[S.f]?`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎧 Podcast zum ganzen Fach</h3><div class="mut">Wiederholung über alle Themen mit den typischen Klausurfallen. Die Folgen zu einzelnen Themen findest du am jeweiligen Thema.</div>${NLM[S.f].map(([f,n])=>`<p style="margin:.6rem 0 .2rem"><b>${n}</b></p><audio controls preload="none" src="podcast/nlm/${f}.m4a" style="width:100%"></audio>`).join('')}</div>`:''}
 ${(k=>`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🗂️ Karteikarten</h3><b>${k.due}</b> fällig · <b>${k.neu}</b> neu · ${k.all} Karten insgesamt<div class="mut">Was du nicht weißt, kommt in derselben Runde wieder. Was du kannst, wandert ein Fach weiter und kommt erst nach 1, 3, 7, 14 und zuletzt 30 Tagen wieder.</div><div class="row"><button onclick="kk()">Karteikarten lernen</button></div></div>`)(kkStat(T))}
 ${F.card||''}
-<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button>${VIDEO[t.id]?`<button class="sec" onclick="lern('${t.id}')">🎬 Video</button>`:''}${POD[t.id]||NLM[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
+<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="prog" aria-hidden="true"><i style="width:${Math.min(100,st.ok/30*100)}%"></i></div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button>${VIDEO[t.id]?`<button class="sec" onclick="lern('${t.id}')">🎬 Video</button>`:''}${POD[t.id]||NLM[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
 <p class="mut">${F.hint||''}</p>`)}
 function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
@@ -334,7 +439,8 @@ function check(){
 }
 function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='<b>Lösungsweg:</b><br>'+cur.g.sol;tex(s);hud();$('chk').textContent='Weiter ➜';if($('solb'))$('solb').remove();for(const x of ['tip','skp'])if($(x))$(x).remove();$('chk').focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a')){e.preventDefault();check()}});
-addEventListener('load',subjects);   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
+addEventListener('load',subjects);
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});   // Lichtkegel auf Karten   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
 </script>
 <script src="mathe.js?v=6"></script>
 <script src="bwl.js?v=5"></script>
