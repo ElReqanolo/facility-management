@@ -31,6 +31,7 @@ main:focus{outline:none}
 .topic h3{margin:.2rem 0}
 .stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
 .mut{color:var(--mut);font-size:.9rem}
+.mxp{margin-top:.3rem}
 button{font:inherit;border:0;border-radius:10px;padding:.55rem 1rem;cursor:pointer;background:var(--pri);color:#fff;font-weight:600}
 button.sec{background:var(--soft2);color:var(--acc)}button.sec[aria-pressed=true]{background:var(--acc);color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -180,7 +181,19 @@ function levelUp(n,j){j=j||{};const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Ti
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
   document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
-function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
+// ---------- XP für Videos & Podcasts ----------
+// Einmal pro Datei, erst wenn 90 % der Sekunden wirklich abgespielt wurden. Vorspulen zählt nicht: nur kleine Fortschritte beim Abspielen werden markiert.
+// S.m[src] = Zeichenkette mit '1' je gehörter Sekunde, nach der Belohnung = 1
+const mXp=m=>Math.max(10,Math.round(m.duration/30));   // 2 XP pro Minute
+function mHint(m){const k=m.getAttribute('src'),v=(S.m||{})[k];m.insertAdjacentHTML('afterend',`<div class="mut mxp" role="status">${v===1?'✅ XP für dieses Medium schon erhalten':'⭐ XP beim ersten vollständigen '+(m.tagName==='VIDEO'?'Anschauen':'Anhören')+' (Vorspulen zählt nicht)'+(v?' · '+Math.floor((v.split('1').length-1)/v.length*100)+' % geschafft':'')}</div>`)}
+document.addEventListener('timeupdate',e=>{const m=e.target,k=m.getAttribute&&m.getAttribute('src'),D=Math.ceil(m.duration),M=S.m=S.m||{};
+  if(!k||M[k]===1||!isFinite(D)||!D)return;const t=m.currentTime,p=m._t;m._t=t;
+  if(p==null||m.seeking||t<=p||t-p>2)return;   // Sprung oder Zurückspulen: nichts markieren
+  const a=(M[k]||'').padEnd(D,'0').split('');let n=0;for(let i=Math.floor(p);i<Math.ceil(t)&&i<D;i++)if(a[i]!=='1'){a[i]='1';n++}
+  if(!n)return;const seen=a.filter(x=>x==='1').length,h=m.nextElementSibling?.classList.contains('mxp')&&m.nextElementSibling;
+  if(seen>=D*.9){const g=mXp(m);M[k]=1;S.xp+=g;save();hud();confetti();if(h)h.innerHTML=`<b>🎉 +${g} XP</b> fürs komplette ${m.tagName==='VIDEO'?'Anschauen':'Anhören'}!`;return}
+  M[k]=a.join('');save();if(h)h.textContent=h.textContent.replace(/ · \d+ % geschafft$/,'')+' · '+Math.floor(seen/D*100)+' % geschafft'},true);
+function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);a.querySelectorAll('video,audio').forEach(mHint);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
 const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
 function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
