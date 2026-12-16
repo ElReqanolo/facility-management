@@ -452,6 +452,72 @@ body.focusing header::after{content:"";position:absolute;left:0;bottom:-1px;heig
 .home .rowA .go{background:none;color:var(--ink);box-shadow:none;padding:.5rem;font-size:0}.home .rowA .go::after{font-size:1.6rem;margin:0}
 .home .hudA .rwhelp{grid-column:1/-1}
 @media (max-width:760px){.home .sems{gap:1rem;overflow-x:auto}.home .sems button b::before{content:"Sem. "}.home .rowA{grid-template-columns:2.6rem 1fr auto}.home .rnum{grid-row:auto}.home .rowA .go{grid-column:auto;grid-row:auto}.home .hudAc{grid-column:1/-1}}
+/* ===== Ruhiges Design für alle Unterseiten (wie die Startseiten-Liste) ===== */
+/* Fachseite */
+.crumbs{display:flex;flex-wrap:wrap;gap:.2rem;margin:-.2rem 0 0}
+.acts{border-top:1px solid var(--line)}
+.act{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1rem;padding:1.3rem .2rem;border-bottom:1px solid var(--line);cursor:pointer}
+.act .ae{font-size:1.6rem;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.act:hover .ae{transform:scale(1.15) rotate(-8deg)}
+.act h3{margin:0;font-size:1.35rem;letter-spacing:-.03em;transition:transform .5s cubic-bezier(.16,1,.3,1)}.act:hover h3{transform:translateX(6px)}
+.act p{margin:.2rem 0 0}
+.fnote{margin-top:1.6rem}
+.fnote .card{background:none;border:0;box-shadow:inset 2px 0 0 var(--line);border-radius:0;padding:.2rem 0 .2rem 1.2rem;margin:0!important}
+.fnote .card::after,.fnote .card::before{display:none}
+.trow{display:grid;grid-template-columns:4rem 1fr auto;align-items:start;gap:0 1rem;padding:1.5rem .2rem;border-bottom:1px solid var(--line)}
+.trow:first-child{border-top:1px solid var(--line)}
+.trow .rnum{font-size:1rem;font-weight:700;letter-spacing:.08em;-webkit-text-stroke:0;color:var(--mut);padding-top:.5rem;line-height:1.2}
+.trow h3{margin:0;font-size:clamp(1.3rem,2.8vw,1.8rem);letter-spacing:-.04em;line-height:1.15}
+.trow .rmeta{display:block;margin:.35rem 0 0;font-size:.82rem;color:var(--mut)}.trow .stars{font-size:.9rem;letter-spacing:1px}
+.trow .rbar{display:block;height:2px;background:var(--line);margin-top:.6rem;max-width:340px}.trow .rbar i{display:block;height:100%;background:var(--ink)}
+.tlinks{display:flex;flex-wrap:wrap;gap:0 .1rem;margin:.6rem 0 0 -.6rem}
+.tlinks button.sec{font-size:.85rem;padding:.35rem .6rem}
+.trow>.go{margin-top:.2rem}
+.media{padding:1.3rem 0;border-bottom:1px solid var(--line)}.media:first-of-type{border-top:1px solid var(--line)}
+.media h3{margin:0;font-size:1.25rem;letter-spacing:-.02em}.media>p{margin:.2rem 0 .8rem}
+.media video{width:100%;max-width:720px;border-radius:10px;display:block}
+.ep{padding:.6rem 0}.ep b{display:block;margin-bottom:.35rem;font-size:.95rem}.ep audio,.page audio{width:100%}
+@media (max-width:640px){.trow{grid-template-columns:2.6rem 1fr}.trow>.go{grid-column:2;justify-self:start;margin-top:.8rem}.act{grid-template-columns:2.4rem 1fr}.act>.go{grid-column:2;justify-self:start}}
+
+/* Inhaltsseiten (Erklärung, Spickzettel, Üben, Karteikarten, Ergebnisse): ohne Kartenrahmen */
+#app>.card{background:none;border:0;box-shadow:none;border-radius:0;padding:clamp(1rem,3vw,2rem) 0}
+#app>.card::after,#app>.card::before{display:none}
+#app>.card>.tag{border:0;padding:0;margin:0 0 .3rem;background:none;color:var(--mut);font-size:.78rem;letter-spacing:.14em;display:inline-flex;align-items:center;gap:.5rem}
+#app>.card>.tag::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--pri)}
+#app>.card>h2{font-size:clamp(2rem,5.5vw,3.4rem);letter-spacing:-.05em;line-height:1.02;margin:.2rem 0 1.2rem}
+.theory h3{color:var(--ink);font-size:1.3rem;letter-spacing:-.02em;margin:1.8rem 0 .4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.theory h3:first-of-type{border-top:0;padding-top:0}
+.theory video{border-radius:10px}
+#app>.card>.row:last-child{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+/* Knöpfe: Hauptaktion als dunkle Pille, Nebenaktionen als ruhiger Text */
+button.sec{background:none;box-shadow:none;color:var(--mut);padding:.55rem .8rem}
+button.sec:hover{background:none;box-shadow:none;color:var(--ink);transform:none;text-decoration:underline;text-underline-offset:4px}
+button.sec[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+/* Üben / Boss-Kampf */
+.q{font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.45;margin:.2rem 0 1.4rem}
+.choices{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+.choices button{background:none;color:var(--ink);border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);padding:1rem .3rem 1rem 2.2rem;font-weight:500;position:relative;transition:color .25s,padding .35s cubic-bezier(.16,1,.3,1)}
+.choices button::before{content:"";position:absolute;left:.4rem;top:50%;width:.9rem;height:.9rem;margin-top:-.45rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .25s}
+.choices button:hover{background:none;color:var(--ink);box-shadow:none;transform:none;padding-left:2.6rem}
+.choices button:hover::before{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.choices button.sel{background:none;color:var(--ink);font-weight:700;box-shadow:none;animation:none}
+.choices button.sel::before{box-shadow:inset 0 0 0 5px var(--pri)}
+.fields input{border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;padding:.4rem .2rem}
+.fields input:focus{box-shadow:none;border-color:var(--ink)}
+.fb{border-radius:0;background:none!important;padding:.6rem 0 .6rem 1rem}
+.fb.ok{box-shadow:inset 2px 0 0 var(--ok)}.fb.bad{box-shadow:inset 2px 0 0 var(--bad)}
+.sol{border-radius:0;background:none;box-shadow:inset 2px 0 0 var(--line);padding:.6rem 0 .6rem 1rem;margin-top:1.2rem}
+#qc.win{animation:none}
+.hearts{letter-spacing:2px;margin-bottom:.6rem}
+/* Karteikarten */
+.kkf{font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;line-height:1.3;margin:.8rem 0 1.2rem;font-weight:700}
+/* Rang-Leiter */
+.rks{gap:0;border-top:1px solid var(--line)}
+.rk{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:.9rem .3rem}
+.rk:hover{transform:none}
+.rke{background:none;width:2rem}
+.rk.me{background:none;color:var(--ink);box-shadow:inset 3px 0 0 var(--pri);transform:none;padding-left:1rem}
+.rk.me small{color:var(--mut)}.rk.me .rks-s{color:var(--pri)}.rk.me .rke{animation:none}
+.rkp{background:var(--line);height:2px}.rkp i{background:var(--ink)}
 </style>
 </head>
 <body>
@@ -712,14 +778,20 @@ const VIDEO={bwl:'BWL-Klausur-Crashkurs',bau:'Baukonstruktion: Klausur-Überblic
   b_grund:'BWL-Crashkurs: Grundlagen',b_kenn:'Wie der Leverage-Effekt funktioniert',b_recht:'Rechtsformen meistern',b_zus:'Zusammenarbeit von Unternehmen',b_org:'Organisation',b_rw:'Rechnungswesen-Crashkurs',b_fin:'Finanzierung & Investition',b_mgmt:'Management & Ziele',b_ana:'Strategische Analyse',b_strat:'Strategien & BCG-Matrix',
   bau_plan:'Architekt, HOAI & Planungsrecht',bau_lbo:'Gebäudeklassen-Playbook',bau_wand:'Gründung & Mauerwerk',bau_beton:'Stahlbeton & Decken',bau_aw:'Wandaufbau, Dämmstoffe & Türen',bau_waerme:'Wärmeschutz & U-Wert',bau_feuchte:'Feuchte, Wärmebrücken & Schimmel',bau_schall:'Schall & Akustik',bau_treppe:'Treppen & Rampen',bau_dach:'Dächer',bau_plaene:'Pläne verstehen',bau_huelle:'Gebäudehülle',
   f_def:'FM: Ultimativer Spickzettel',f_beruf:'FM: Berufsbild & Einsatzbereiche',f_modell:'FM-Modell nach DIN EN 15221',f_hist:'Vom Gebäudedienst zum FM-Prozess',f_gm:'FM vs. Gebäudemanagement',f_lm:'RealFM-Leistungsmodell',f_fun:'RealFM-Funktionsmodell',f_din:'DIN 32736 & EN 15221'};
-function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';show(`<section class="hero sm"><p class="eyebrow">Fach · ${T.length} Themen</p><h2 class="display">${F.name}</h2></section><div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</div><p>Wähle ein Thema – lies zuerst die <b>Erklärung</b> (wie die Aufgaben gehen und warum), dann sammle XP beim <b>Üben</b>. <b>Spickzettel</b> und <b>Formeln</b> sind zum Nachschlagen. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
-<div class="card boss" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, ${livesOf(lvlOf())} Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
-${VIDEO[S.f]?`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎬 Überblicksvideo: ${VIDEO[S.f]}</h3><div class="mut">Das ganze Fach in etwa zehn Minuten – gut als Einstieg oder zum Wiederholen kurz vor der Klausur.</div><video id="vid" controls preload="metadata" playsinline src="video/${S.f}.mp4" style="width:100%;margin-top:.6rem;border-radius:8px"></video></div>`:''}
-${NLM[S.f]?`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎧 Podcast zum ganzen Fach</h3><div class="mut">Wiederholung über alle Themen mit den typischen Klausurfallen. Die Folgen zu einzelnen Themen findest du am jeweiligen Thema.</div>${NLM[S.f].map(([f,n])=>`<p style="margin:.6rem 0 .2rem"><b>${n}</b></p><audio controls preload="none" src="podcast/nlm/${f}.m4a" style="width:100%"></audio>`).join('')}</div>`:''}
-${(k=>`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🗂️ Karteikarten</h3><b>${k.due}</b> fällig · <b>${k.neu}</b> neu · ${k.all} Karten insgesamt<div class="mut">Was du nicht weißt, kommt in derselben Runde wieder. Was du kannst, wandert ein Fach weiter und kommt erst nach 1, 3, 7, 14 und zuletzt 30 Tagen wieder.</div><div class="row"><button onclick="kk()">Karteikarten lernen</button></div></div>`)(kkStat(T))}
-${F.card||''}
-<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="prog" aria-hidden="true"><i style="width:${Math.min(100,st.ok/30*100)}%"></i></div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button>${VIDEO[t.id]?`<button class="sec" onclick="lern('${t.id}')">🎬 Video</button>`:''}${POD[t.id]||NLM[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
-<p class="mut">${F.hint||''}</p>`)}
+function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics(),k=kkStat(T),two=n=>String(n).padStart(2,'0');$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';
+  show(`<div class="page"><section class="hero sm"><p class="eyebrow">${F.sem||1}. Semester · ${T.length} Themen</p><h2 class="display">${F.name}</h2><p class="lead">Lies zuerst die <b>Erklärung</b>, dann sammle XP beim <b>Üben</b>. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p></section>
+<nav class="crumbs"><button class="sec" onclick="subjects()">← Alle Fächer</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</nav>
+<h3 class="sect"><span>Training</span></h3>
+<div class="acts"><div class="act" onclick="start(null)"><span class="ae" aria-hidden="true">👾</span><div><h3>Boss-Kampf</h3><p class="mut">10 gemischte Aufgaben · ${livesOf(lvlOf())} Leben · Rekord <b>${S[recK()]||0}</b></p></div><button class="go" onclick="event.stopPropagation();start(null)">Kampf starten</button></div>
+<div class="act" onclick="kk()"><span class="ae" aria-hidden="true">🗂️</span><div><h3>Karteikarten</h3><p class="mut"><b>${k.due}</b> fällig · <b>${k.neu}</b> neu · ${k.all} Karten. Was du weißt, kommt nach 1, 3, 7, 14 und 30 Tagen wieder.</p></div><button class="go" onclick="event.stopPropagation();kk()">Lernen</button></div></div>
+${F.card?`<div class="fnote">${F.card}</div>`:''}
+<h3 class="sect"><span>Themen</span></h3>
+<div class="subs">${T.map((t,i)=>{const st=S.t[t.id]||{ok:0};return`<div class="trow"><span class="rnum" aria-hidden="true">${two(i+1)}</span><div class="tmain"><h3>${t.emo} ${t.name}</h3><p class="rmeta"><span class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</span> ${st.ok} richtig gelöst</p><span class="rbar" aria-hidden="true"><i style="width:${Math.min(100,st.ok/30*100)}%"></i></span>
+  <div class="tlinks"><button class="sec" onclick="lern('${t.id}')">📖 Erklärung</button>${VIDEO[t.id]?`<button class="sec" onclick="lern('${t.id}')">🎬 Video</button>`:''}${POD[t.id]||NLM[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div><button class="go" onclick="start('${t.id}')">Üben</button></div>`}).join('')}</div>
+${VIDEO[S.f]||NLM[S.f]?`<h3 class="sect"><span>Hören & Sehen</span></h3>`:''}
+${VIDEO[S.f]?`<div class="media"><h3>🎬 Überblicksvideo: ${VIDEO[S.f]}</h3><p class="mut">Das ganze Fach in etwa zehn Minuten – gut als Einstieg oder zum Wiederholen kurz vor der Klausur.</p><video id="vid" controls preload="metadata" playsinline src="video/${S.f}.mp4"></video></div>`:''}
+${NLM[S.f]?`<div class="media"><h3>🎧 Podcast zum ganzen Fach</h3><p class="mut">Wiederholung über alle Themen mit den typischen Klausurfallen. Folgen zu einzelnen Themen findest du am jeweiligen Thema.</p>${NLM[S.f].map(([f,n])=>`<div class="ep"><b>${n}</b><audio controls preload="none" src="podcast/nlm/${f}.m4a"></audio></div>`).join('')}</div>`:''}
+<p class="mut">${F.hint||''}</p></div>`)}
 function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${VIDEO[id]?`<h3>🎬 Video: ${VIDEO[id]}</h3><video id="tvid" controls preload="metadata" playsinline src="video/${id}.mp4" style="width:100%;border-radius:8px"></video>`:''}${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
