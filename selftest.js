@@ -63,6 +63,9 @@ const {chromium}=require('playwright');
     // Semester: 6 Reiter, Fächer stehen in Semester 1, leere Semester zeigen „kommt bald“
     {subjects();if(document.querySelectorAll('.sems [role=tab]').length!==6)bad.push('Semester-Reiter fehlen');if($('sem1').querySelectorAll('.card.topic').length!==Object.keys(SUBJ).length)bad.push('Fächer fehlen in Semester 1');
      $('semt3').click();if(!$('sem1').hidden||$('sem3').hidden||!$('sem3').querySelector('.soon')||S.sem!==3)bad.push('Semester-Wechsel kaputt');semTab(1)}
+    // Menü kennt die Semester: leeres Semester zeigt „Kommt bald“, zurück zu Semester 1 zeigt die Fächer
+    {S.f='mathe';menu(true);document.querySelector('.msem[data-n="4"]').click();if(!document.querySelector('#menu .soonitem')||S.sem!==4)bad.push('Menü: leeres Semester kaputt');
+     document.querySelector('.msem[data-n="1"]').click();if(document.querySelectorAll('#menu .mlist button').length!==semN(1))bad.push('Menü: Semester-Wechsel kaputt');$('menu').remove();semTab(1)}
     // Fokus-Timer: Bonus-Stufen, Zeit läuft nur bei Aktivität, Tab-Verlassen bricht ab, Bonus genau einmal
     {const x0=S.xp,f0=S.fok;[[10,10],[25,50],[45,135],[60,240]].forEach(([m,x])=>{if(foXp(m)!==x)bad.push('Fokus-Bonus '+m+' Min: '+foXp(m))});
      $('fbtn').click();if(!$('frange'))bad.push('Fokus-Dialog öffnet nicht');document.querySelector('[data-m="25"]').click();$('fgo').click();

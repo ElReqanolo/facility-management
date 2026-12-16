@@ -334,6 +334,19 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ghosts i{height:74px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);background:linear-gradient(105deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.03) 70%);background-size:250% 100%;animation:shine 2.4s linear infinite}
 .ghosts i:nth-child(2){animation-delay:.3s}.ghosts i:nth-child(3){animation-delay:.6s}
 @media (max-width:640px){.soon{grid-template-columns:1fr}.ghosts{grid-template-columns:1fr 1fr}.ghosts i:nth-child(3){display:none}}
+/* Menü: Semester-Wahl */
+.msems{margin-left:auto;display:flex;align-items:center;gap:.35rem}
+.msems small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:.4rem;font-weight:700}
+.msem{width:2.2rem;height:2.2rem;padding:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.msem.empty{background:transparent;color:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.25)}
+.msem:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px)}
+.msem[aria-pressed=true]{background:#fff;color:#07080f;box-shadow:0 0 0 4px hsla(var(--hue),80%,60%,.45),0 8px 22px -6px hsla(var(--hue),80%,60%,.8);border-color:transparent}
+.msemlbl{position:absolute;left:clamp(1.2rem,8vw,7rem);top:clamp(4.6rem,13vh,7rem);margin:0;color:rgba(255,255,255,.6);z-index:2}
+.msemlbl::before{background:hsl(var(--hue),80%,65%)}
+.menu.isSoon .mbig{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.12)}
+.menu.isSoon .mpage{visibility:hidden}
+.soonitem .mname{background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.35) 60%,#fff 80%,rgba(255,255,255,.35));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@media (max-width:640px){.mtop{flex-wrap:wrap;row-gap:.6rem}.msems{margin-left:0;width:100%;justify-content:space-between}.msems small{display:none}.msem{width:2.4rem;height:2.4rem}.msemlbl{top:7.4rem}}
 /* ===== Fokus-Timer ===== */
 #fbtn{background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:99px;min-width:2.3rem;height:2.3rem;padding:0;display:grid;place-items:center;font-size:1rem}
 #fbtn:hover{transform:scale(1.1)}
@@ -509,24 +522,35 @@ function intro(){try{if(sessionStorage.getItem('mq-intro'))return;sessionStorage
 const HUE={mathe:215,bwl:32,bau:12,fm:168,steuer:262};
 function menu(open){let m=$('menu');const bg=$('burger');
   if(!open){if(m&&!m.classList.contains('out')){m.classList.add('out');setTimeout(()=>m.remove(),calm()?0:500)}bg.setAttribute('aria-expanded','false');return}
-  if(m)return;const E=Object.entries(SUBJ),l=lvlOf();let i=Math.max(0,E.findIndex(([k])=>k===S.f));
+  if(m&&!m.classList.contains('out'))return;m?.remove();const l=lvlOf(),two=n=>String(n).padStart(2,'0');let i=0,B=[];
   m=document.createElement('div');m.id='menu';m.className='menu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menü');
-  m.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="mglow" aria-hidden="true"></div><div class="mtop"><button class="mx" aria-label="Menü schließen">✕</button><span>🎓 Lern-Quest</span></div><div class="mbig" aria-hidden="true"></div>
-  <ol class="mlist">${E.map(([k,f],j)=>`<li><button data-k="${k}" data-j="${j}"><span class="mname">${f.name}</span><span class="mdesc">${f.emo} ${f.desc}</span></button></li>`).join('')}</ol>
+  m.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="mglow" aria-hidden="true"></div><div class="mtop"><button class="mx" aria-label="Menü schließen">✕</button><span>🎓 Lern-Quest</span>
+  <div class="msems" role="group" aria-label="Semester wählen"><small aria-hidden="true">Semester</small>${SEMS.map(n=>`<button class="msem${semN(n)?'':' empty'}" data-n="${n}" aria-pressed="false" aria-label="${n}. Semester${semN(n)?'':', kommt bald'}">${n}</button>`).join('')}</div></div>
+  <div class="mbig" aria-hidden="true"></div><p class="msemlbl eyebrow" aria-live="polite"></p><ol class="mlist"></ol>
   <div class="mpage" aria-hidden="true"><span></span><i><b></b></i></div>
   <div class="mfoot"><span>Level ${l} · ${rankOf(l)} · ${S.xp.toLocaleString('de-DE')} XP</span><span><button class="ml" data-a="subjects">Startseite</button><button class="ml" data-a="ranks">Ränge</button><button class="ml" data-a="toggleTheme">Hell / Dunkel</button></span></div>`;
   document.body.appendChild(m);fx(m.querySelector('canvas'));bg.setAttribute('aria-expanded','true');
-  const B=[...m.querySelectorAll('.mlist button')],set=j=>{i=(j+B.length)%B.length;B.forEach((b,k)=>{const d=k-i,li=b.parentNode;li.style.setProperty('--d',d);li.className=d?Math.abs(d)===1?'near':'':'on';b.tabIndex=d?-1:0});
-    m.querySelector('.mbig').textContent=String(i+1).padStart(2,'0');m.querySelector('.mpage span').textContent=String(i+1).padStart(2,'0')+' / '+String(B.length).padStart(2,'0');m.querySelector('.mpage b').style.width=(i+1)/B.length*100+'%';m.style.setProperty('--hue',HUE[B[i].dataset.k]??260);
+  const set=j=>{i=(j+B.length)%B.length;B.forEach((b,k)=>{const d=k-i,li=b.parentNode;li.style.setProperty('--d',d);li.classList.toggle('on',!d);li.classList.toggle('near',Math.abs(d)===1);b.tabIndex=d?-1:0});
+    const soon=B[i].dataset.soon;m.querySelector('.mbig').textContent=two(soon||i+1);m.querySelector('.mpage span').textContent=two(i+1)+' / '+two(B.length);m.querySelector('.mpage b').style.width=(i+1)/B.length*100+'%';m.style.setProperty('--hue',HUE[B[i].dataset.k]??260);
     const g=m.querySelector('.mbig');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')};
-  set(i);m.dataset.ready=1;
-  B.forEach(b=>b.onclick=()=>{if(+b.dataset.j!==i)return set(+b.dataset.j);S.f=b.dataset.k;save();menu(false);home()});
+  // Semester n zeigen: seine Fächer als Kapitel, leeres Semester als „Kommt bald“
+  const fill=n=>{n=Math.min(6,Math.max(1,n));S.sem=n;save();const E=Object.entries(SUBJ).filter(([,f])=>(f.sem||1)===n);
+    m.querySelectorAll('.msem').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));m.querySelector('.msemlbl').textContent=n+'. Semester · '+(E.length?E.length+' Fächer':'noch leer');m.classList.toggle('isSoon',!E.length);
+    m.querySelector('.mlist').innerHTML=E.length?E.map(([k,f],j)=>`<li><button data-k="${k}" data-j="${j}"><span class="mname">${f.name}</span><span class="mdesc">${f.emo} ${f.desc}</span></button></li>`).join('')
+      :`<li class="soonitem"><button data-j="0" data-soon="${n}"><span class="mname">Kommt bald</span><span class="mdesc">🔒 Im ${n}. Semester gibt es noch keine Fächer. Sobald es losgeht, stehen sie hier. Deine Level und Ränge nimmst du mit.</span></button></li>`;
+    B=[...m.querySelectorAll('.mlist button')];
+    B.forEach(b=>b.onclick=()=>{if(+b.dataset.j!==i)return set(+b.dataset.j);menu(false);if(b.dataset.soon){subjects();semTab(n);document.querySelector('.sems').scrollIntoView({behavior:'smooth'});return}S.f=b.dataset.k;save();home()});
+    set(Math.max(0,E.findIndex(([k])=>k===S.f)))};
+  fill(SUBJ[S.f]?SUBJ[S.f].sem||1:curSem());
+  m.querySelectorAll('.msem').forEach(b=>b.onclick=()=>{fill(+b.dataset.n);b.focus()});
   m.querySelectorAll('.ml').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a!=='toggleTheme')menu(false);window[a]()});
   m.querySelector('.mx').onclick=()=>{menu(false);bg.focus()};
   let lock=0;m.addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-lock<500||Math.abs(e.deltaY)<6)return;lock=Date.now();set(i+Math.sign(e.deltaY));B[i].focus({preventScroll:true})},{passive:false});
-  let ty=null;m.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>40){set(i+Math.sign(d));B[i].focus({preventScroll:true})}});
+  let ty=null,tx=null;m.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});m.addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX;ty=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(d)){fill(S.sem+Math.sign(dx));B[i].focus({preventScroll:true})}else if(Math.abs(d)>40){set(i+Math.sign(d));B[i].focus({preventScroll:true})}});   // wischen: hoch/runter = Fach, links/rechts = Semester
   m.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);bg.focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();set(i+(e.key==='ArrowDown'?1:-1));B[i].focus({preventScroll:true})}
-    else if(e.key==='Tab'){const F=[m.querySelector('.mx'),B[i],...m.querySelectorAll('.ml')],x=F.indexOf(document.activeElement);e.preventDefault();F[(x+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});   // Fokus bleibt im Menü
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const f=document.activeElement.classList.contains('msem');fill(S.sem+(e.key==='ArrowRight'?1:-1));(f?m.querySelector(`.msem[data-n="${S.sem}"]`):B[i]).focus({preventScroll:true})}
+    else if(e.key==='Tab'){const F=[m.querySelector('.mx'),...m.querySelectorAll('.msem'),B[i],...m.querySelectorAll('.ml')],x=F.indexOf(document.activeElement);e.preventDefault();F[(x+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});   // Fokus bleibt im Menü
   requestAnimationFrame(()=>B[i].focus({preventScroll:true}))}
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 // ---------- Fokus-Timer ----------
