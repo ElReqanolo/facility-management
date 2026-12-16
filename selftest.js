@@ -56,6 +56,7 @@ const {chromium}=require('playwright');
      if(g.choices){cur.sel=g.correct;S.xp=0;check();if(S.xp!==10+1+25)bad.push('Sterne-Bonus kaputt: '+S.xp)}S.t[id]=o;
      S.kk={};kk();const c=KQ.q[0];S.kk[c.id]=[2,Date.now()-1];KQ.q=[c,c];S.xp=0;kkRate(2);if(S.xp!==2)bad.push('Karteikarten-XP fehlen');
      S.kk={};kkRate(2);if(S.xp!==2)bad.push('neue Karteikarte gibt XP');S.kk={};S.xp=x0}
+    {S.xp=2500;$('rank').click();if(document.querySelectorAll('#app tr').length!==RANKS.length+1||!/Profi ← du/.test($('app').textContent))bad.push('Rang-Übersicht per Klick kaputt');S.xp=0}
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
   const [POD,NLM]=await p.evaluate(()=>[POD,NLM]);

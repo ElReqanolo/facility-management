@@ -33,6 +33,7 @@ main:focus{outline:none}
 .mut{color:var(--mut);font-size:.9rem}
 .mxp{margin-top:.3rem}
 button{font:inherit;border:0;border-radius:10px;padding:.55rem 1rem;cursor:pointer;background:var(--pri);color:#fff;font-weight:600}
+button.stat{background:rgba(0,0,0,.2);border-radius:99px;padding:.15rem .7rem}
 button.sec{background:var(--soft2);color:var(--acc)}button.sec[aria-pressed=true]{background:var(--acc);color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
@@ -114,7 +115,7 @@ table.fs td{text-align:left}table.fs td:first-child{color:var(--mut)}
 <body>
 <header>
   <h1><button id="brand" onclick="subjects()" title="Zur Fächerauswahl">🎓 Lern-Quest</button></h1>
-  <span class="stat" id="lvl"></span><span class="stat rank" id="rank"></span>
+  <button class="stat" id="lvl" onclick="ranks()" title="Alle Ränge anzeigen"></button><button class="stat rank" id="rank" onclick="ranks()" title="Alle Ränge anzeigen"></button>
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
   <span class="stat" id="xp"></span>
   <span class="stat" id="streak" title="Serie richtiger Antworten"></span>
@@ -198,9 +199,11 @@ document.addEventListener('timeupdate',e=>{const m=e.target,k=m.getAttribute&&m.
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);a.querySelectorAll('video,audio').forEach(mHint);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
 const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
+const rankTable=l=>`<table class="h"><tr><th>Level</th><th>Rang</th><th>ab XP</th></tr>${RANKS.map(([a,n],i)=>{const b=(RANKS[i+1]||[])[0]-1,me=rankOf(l)===n;return`<tr${me?' style="font-weight:bold"':''}><td>${b?(a===b?a:a+'–'+b):a+'+'}</td><td>${n}${me?' ← du':''}</td><td>${xpFor(a).toLocaleString('de-DE')}</td></tr>`}).join('')}</table>`;
+function ranks(){cur=null;const l=lvlOf();show(`<div class="card theory"><div class="tag">🏅 Ränge</div><h2>Alle Ränge</h2><p>Du bist <b>Level ${l} · ${rankOf(l)}</b> mit ${S.xp.toLocaleString('de-DE')} XP. Jeder Rang gilt für die angegebenen Level und beginnt ab den genannten XP.</p>${rankTable(l)}<div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
   return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>💡 <b>${S.tip||0}</b> Tipp-Joker</span><span>⏭️ <b>${S.skip||0}</b> Überspring-Joker</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${xpFor(l+1)-S.xp} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt je einen Joker (max. ${JMAX} pro Sorte): <b>💡 Tipp</b> blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dann halbe XP). <b>⏭️ Überspringen</b> tauscht die Aufgabe gegen eine neue – ohne Leben oder Serie zu verlieren.${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div>
-<details style="margin-top:.6rem"><summary>🏅 Alle Ränge</summary><table class="h"><tr><th>Level</th><th>Rang</th><th>ab XP</th></tr>${RANKS.map(([a,n],i)=>{const b=(RANKS[i+1]||[])[0]-1,me=rankOf(l)===n;return`<tr${me?' style="font-weight:bold"':''}><td>${b?(a===b?a:a+'–'+b):a+'+'}</td><td>${n}${me?' ← du':''}</td><td>${xpFor(a).toLocaleString('de-DE')}</td></tr>`}).join('')}</table></details></div>`}
+<details style="margin-top:.6rem"><summary>🏅 Alle Ränge</summary>${rankTable(l)}</details></div>`}
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>${rewards()}<div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
  return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="row"><button onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
 // Überblicksvideo je Fach (NotebookLM), Datei video/<fach>.mp4 – neues Fach: Zeile ergänzen
