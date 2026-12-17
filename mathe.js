@@ -80,7 +80,7 @@ winkel:()=>{let a,b;do{a=rvnz(4);b=rvnz(4)}while(isZero(cross(a,b)));const c=dot
 ortho:()=>{let u,v,i,a;do{u=rvnz(4);i=ri(0,2);v=rv(4);if(!u[i])continue;const rest=dot(u,v)-u[i]*v[i];a=-rest/u[i]}while(!u[i]||!Number.isInteger(a)||Math.abs(a)>12);
   const vt=v.map((x,j)=>j===i?'a':fmt(x));
   return{q:`Bestimme $a$ so, dass $${V(u)}$ und $\\begin{pmatrix}${vt.join('\\\\')}\\end{pmatrix}$ orthogonal sind.`,fields:[{l:'a',a}],
-  sol:`Orthogonal ⇔ Skalarprodukt $=0$: $${u.map((x,j)=>par(x)+'\\cdot'+(j===i?'a':par(v[j]))).join('+')}=0$ ⇒ $a=${a}$`}},
+  sol:`Orthogonal ⇔ Skalarprodukt $=0$: $${u.map((x,j)=>par(x)+'\\cdot '+(j===i?'a':par(v[j]))).join('+')}=0$ ⇒ $a=${a}$`}},
 
 kreuz:()=>{const a=rvnz(4),b=rvnz(4),c=cross(a,b);
   return{q:`Berechne das Vektorprodukt $${V(a)}\\times${V(b)}$.`,fields:c.map((x,i)=>({l:'c_'+(i+1),a:x})),
@@ -130,7 +130,7 @@ kQuad:()=>{const a=ri(-4,4),b=ri(1,5),p=-2*a,q=a*a+b*b;
 kPolar:()=>{let a,b;do{a=ri(-4,4);b=ri(-4,4)}while(!a&&!b);const r=Math.hypot(a,b),phi=md(Math.atan2(b,a)*180/Math.PI,360);
   return{q:`Bringe $z=${cx(a,b)}$ in Polarform $z=r\\,e^{i\\varphi}$. Gib $r$ und $\\varphi$ in Grad an.`,fields:[{l:'r',a:r},{l:'\\varphi\\ (°)',a:phi,mod:360}],
   sol:`$r=|z|=\\sqrt{${par(a)}^2+${par(b)}^2}=\\sqrt{${a*a+b*b}}\\approx${fmt(r)}$<br>$\\varphi=\\arctan\\frac{${b}}{${a}}$${a<0?' $+180°$ (weil $a<0$!)':''} $\\approx${fmt(phi)}°$<br><span class="mut">Achtung: arctan liefert nur Winkel in $(-90°,90°)$ → Quadrant prüfen!</span>`}},
-kEuler:()=>{const r=ri(1,4),d=pick(Object.keys(COS).map(Number)),a=r*Math.cos(rad(d)),b=r*Math.sin(rad(d));
+kEuler:()=>{const nz=x=>Math.abs(x)<1e-9?0:x,r=ri(1,4),d=pick(Object.keys(COS).map(Number)),a=nz(r*Math.cos(rad(d))),b=nz(r*Math.sin(rad(d)));
   return{q:`Schreibe $z=${r===1?'':r}\\,e^{i\\,${piTex(d)}}$ in der Form $a+bi$.<br><span class="mut">Wurzeln als sqrt(3) oder Dezimalzahl.</span>`,fields:[{l:'a',a},{l:'b',a:b}],
   sol:`Euler: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$<br>$z=${r}\\left(\\cos ${piTex(d)}+i\\sin ${piTex(d)}\\right)=${r}\\left(${cosT(d)}+i\\cdot\\left(${sinT(d)}\\right)\\right)\\approx${cx(Math.round(a*100)/100,Math.round(b*100)/100)}$`}},
 kWurzel:()=>{const n=pick([2,3,3,4]),m=pick([1,2]),R=m**n,phi=pick(n===4?[0,90,180,270]:[0,45,90,135,180,225,270,315]),k=ri(0,n-1);

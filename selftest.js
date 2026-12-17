@@ -96,8 +96,13 @@ const {chromium}=require('playwright');
        if(!g||!g.textContent.includes(T[0].name)||!/5\/5/.test(g.textContent))bad.push('Prüfung: perfektes Thema fehlt');
        if(!w||!w.textContent.includes(T[1].name)||!w.querySelector(`button[onclick="start('${B}')"]`))bad.push('Prüfung: schwaches Thema ohne Üben-Link')}
      if(S.px[S.f].p!==50)bad.push('Prüfung: Ergebnis nicht gespeichert');
+     // Fragen-Rückblick: jede Frage mit eigener und richtiger Antwort, Filter „Nur falsche“
+     {const r=document.querySelector('.rb');if(!r||r.querySelectorAll('.rq').length!==10||r.querySelectorAll('.rq.bad').length!==5)bad.push('Prüfung: Fragen-Rückblick fehlt');
+      else{if(!r.querySelector('.rq.bad .ra.yes')||!r.querySelector('.rq.bad .sol').textContent.trim())bad.push('Rückblick: richtige Antwort oder Lösungsweg fehlt');if(r.querySelector('.katex-error')||/undefined|NaN/.test(r.textContent))bad.push('Rückblick: Anzeige kaputt');
+       r.querySelectorAll('[aria-pressed]')[1].click();if([...r.querySelectorAll('.rq')].filter(x=>x.offsetParent).length!==5)bad.push('Rückblick: Filter „Nur falsche“ kaputt')}}
      start(null);cur.log=[{id:A,ok:true},{id:B,ok:false}];cur.n=10;next();if(!document.querySelector('.ausw .arow.weak'))bad.push('Boss: keine Themen-Auswertung');
      start(null);for(let i=0;i<3&&!(cur.n>=10||cur.lives<=0);i++){const id=cur.t.id;ans(i!==1);if(cur.log[i].id!==id||cur.log[i].ok!==(i!==1))bad.push('Boss: Thema nicht mitgespeichert');check()}
+     while($('chk')&&$('qc')){ans(false);check()}if(!document.querySelector('.rb .rq.bad'))bad.push('Boss: Fragen-Rückblick fehlt');
      S.f=f0;S.xp=x0;S.px=JSON.parse(px)}
     if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
