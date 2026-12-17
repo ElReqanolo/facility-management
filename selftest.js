@@ -29,6 +29,10 @@ const {chromium}=require('playwright');
     // Längste Serie: Klick auf die Serie oben zeigt sie, zweiter Klick schließt
     {const b=S.best;S.streak=0;S.best=7;$('streak').click();const p=$('spop');if(!p||!/7/.test(p.textContent)||$('streak').getAttribute('aria-expanded')!=='true')bad.push('Längste Serie wird nicht angezeigt');
      $('streak').click();if($('spop'))bad.push('Fenster Längste Serie schließt nicht');S.best=b}
+    // XP pro Fach: Gutschrift landet im aktuellen Fach, Klick auf XP zeigt die Liste
+    {const x=S.xp,f=S.f,xf=JSON.stringify(xpByFach()),k=Object.keys(SUBJ)[1];S.f=k;const v=S.xf[k]||0;addXP(5);if(S.xf[k]!==v+5||S.xp!==x+5)bad.push('XP pro Fach zählt falsch');
+     $('xp').click();const p=$('spop');if(!p||!p.querySelector('.xpf')||!p.textContent.includes(SUBJ[k].short||SUBJ[k].name))bad.push('XP pro Fach wird nicht angezeigt');
+     $('streak').click();if(!$('spop')||$('spop').querySelector('.xpf'))bad.push('Wechsel XP → Serie kaputt');$('streak').click();S.xp=x;S.f=f;S.xf=JSON.parse(xf)}
     // Karteikarten: jedes Thema hat Karten, IDs eindeutig, Leitner-Fächer wandern richtig
     for(const t of ALL){const C=kkCards(t);if(!C.length)bad.push('keine Karteikarten: '+t.id);if(new Set(C.map(c=>c.id)).size!==C.length)bad.push('Karten-ID doppelt: '+t.id);
       for(const c of C){d.innerHTML=c.f+'<hr>'+c.b;tex(d);const e=d.querySelector('.katex-error');if(e)bad.push('Karteikarte '+t.id+': '+e.title)}}
