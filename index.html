@@ -316,6 +316,13 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .spk{position:fixed;z-index:39;width:8px;height:8px;border-radius:2px;pointer-events:none}
 #qc.win{animation:win .9s ease-out}
 @keyframes win{0%{box-shadow:0 0 0 0 rgba(20,145,90,.55),var(--sh)}100%{box-shadow:0 0 0 22px rgba(20,145,90,0),var(--sh)}}
+.spop{position:fixed;z-index:30;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:11rem;padding:.75rem 1.1rem;background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.22);text-align:center;animation:spop .18s ease-out}
+.spop small{font-weight:700;letter-spacing:.04em;opacity:.75}.spop b{font-size:2.2rem;line-height:1.1;font-weight:900}.spop .now{margin-top:.35rem;font-size:.85rem;font-weight:650;opacity:.8}
+#spop .xpf{list-style:none;margin:.45rem 0 0;padding:0;width:100%;min-width:13rem;display:grid;gap:.4rem;text-align:left}
+.xpf li{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;font-size:.88rem}.xpf b{font-size:.88rem;line-height:inherit;font-weight:750}
+.xpf i{grid-column:1/-1;height:4px;min-width:2px;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--gold))}
+@keyframes spop{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.spop{animation:none}}
 .combo{--h:40;position:fixed;z-index:38;left:50%;top:22%;transform:translateX(-50%);pointer-events:none;text-align:center;animation:combo 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
 .combo small{display:block;font-size:1rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:hsl(var(--h),95%,55%)}
 .combo b{display:block;white-space:nowrap;font-size:clamp(1.8rem,7vw,3.2rem);font-weight:900;letter-spacing:-.04em;color:#fff;background:rgba(10,11,22,.9);padding:.2rem 1.2rem .35rem;border-radius:99px;box-shadow:0 0 0 3px hsl(var(--h),95%,55%),0 0 50px hsla(var(--h),95%,55%,.7),0 20px 40px -10px rgba(0,0,0,.5)}
@@ -543,8 +550,8 @@ button.sec[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 
   <h1><button id="brand" onclick="subjects()" title="Zur Fächerauswahl">🎓 Lern-Quest</button></h1>
   <button class="stat" id="lvl" onclick="ranks()" title="Alle Ränge anzeigen"></button><button class="stat rank" id="rank" onclick="ranks()" title="Alle Ränge anzeigen"></button>
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
-  <span class="stat" id="xp"></span>
-  <span class="stat" id="streak" title="Serie richtiger Antworten"></span>
+  <button class="stat" id="xp" onclick="xpInfo()" title="Klicken: XP pro Fach" aria-expanded="false" aria-controls="spop"></button>
+  <button class="stat" id="streak" onclick="streakInfo()" title="Serie richtiger Antworten – klicken für deine längste Serie" aria-expanded="false" aria-controls="spop"></button>
   <button id="fbtn" onclick="focusUi(true)" aria-label="Fokus-Timer" title="Fokus-Timer: Bonus-XP fürs Durchziehen">⏱️</button>
   <button id="snd" onclick="toggleSound()" aria-pressed="true" aria-label="Töne an/aus"></button>
   <button id="theme" onclick="toggleTheme()" aria-label="Dunkelmodus umschalten"></button>
@@ -591,7 +598,8 @@ function gaussSvg(id,R=5){const s=30,W=(2*R+2)*s,o=W/2;let g='';
 
 // ---------- Zustand ----------
 let saved={};try{saved=JSON.parse(localStorage.getItem('mq'))||{}}catch(e){}   // kaputter/gesperrter Speicher → frisch starten
-const S=Object.assign({xp:0,streak:0,boss:0,t:{},f:''},saved);
+const S=Object.assign({xp:0,streak:0,best:0,boss:0,t:{},f:''},saved);
+S.best=Math.max(S.best||0,S.streak||0);   // längste Serie; alte Spielstände starten mit der aktuellen Serie
 const save=()=>{try{localStorage.setItem('mq',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const tex=el=>{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
@@ -607,6 +615,23 @@ const lvlOf=()=>{let l=1;while(xpFor(l+1)<=S.xp)l++;return l}, rankOf=l=>RANKS.f
 // je ein Tipp- und Überspring-Joker für jedes noch nicht belohnte Level (auch rückwirkend für bestehende Spielstände)
 function grant(){const l=lvlOf(),jl=S.jl||1;if(l<=jl)return null;const got={};for(const k of ['tip','skip']){const add=Math.max(0,Math.min(JMAX-(S[k]||0),l-jl));S[k]=(S[k]||0)+add;got[k]=add}S.jl=l;save();return got}
 function hud(){sndIcon();$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&l>+o.slice(6))levelUp(l,j);$('xpbar').style.width=(S.xp-xpFor(l))/(xpFor(l+1)-xpFor(l))*100+'%';countXP();bump('streak','🔥 '+S.streak)}
+// Klick auf die Serie oben: kleines Fenster mit der längsten Serie
+// Kleines Fenster unter einem Knopf der Kopfzeile (Serie, XP); zweiter Klick, Klick daneben oder Escape schließt
+function pop(id,html){const b=$(id),o=$('spop'),same=o&&o.dataset.for===id;if(o)o.close();if(same)return;
+  const e=document.createElement('div');e.className='spop';e.id='spop';e.dataset.for=id;e.setAttribute('role','status');e.innerHTML=html;
+  document.body.appendChild(e);const r=b.getBoundingClientRect();e.style.top=r.bottom+8+'px';e.style.left=Math.max(8,Math.min(r.left+r.width/2-e.offsetWidth/2,innerWidth-e.offsetWidth-8))+'px';b.setAttribute('aria-expanded','true');
+  const off=v=>{if(v.type==='keydown'?v.key==='Escape':!e.contains(v.target)&&!b.contains(v.target))e.close()};
+  e.close=()=>{e.remove();b.setAttribute('aria-expanded','false');removeEventListener('pointerdown',off,true);removeEventListener('keydown',off,true);removeEventListener('resize',e.close)};
+  addEventListener('pointerdown',off,true);addEventListener('keydown',off,true);addEventListener('resize',e.close)}
+// Klick auf die Serie oben: längste Serie
+const streakInfo=()=>pop('streak',`<small>🏆 Längste Serie</small><b>${S.best}</b><span>${S.best===1?'richtige Antwort':'richtige Antworten'} in Folge</span><span class="now">Aktuell: 🔥 ${S.streak}${S.streak&&S.streak>=S.best?' · Rekord!':''}</span>`);
+// XP pro Fach (S.xf). Alte Spielstände: vorhandene XP einmalig nach richtigen Aufgaben je Fach aufteilen
+function xpByFach(){if(!S.xf){const ok={};let all=0;for(const k in SUBJ){ok[k]=SUBJ[k].topics().reduce((a,t)=>a+(S.t[t.id]?.ok||0),0);all+=ok[k]}
+    S.xf={};if(all){let rest=S.xp;const K=Object.keys(ok).filter(k=>ok[k]).sort((a,b)=>ok[b]-ok[a]);K.forEach((k,i)=>{const v=i<K.length-1?Math.round(S.xp*ok[k]/all):rest;S.xf[k]=v;rest-=v})}else if(S.xp)S.xf['']=S.xp;save()}
+  return S.xf}
+function addXP(n){xpByFach();const k=SUBJ[S.f]?S.f:'';S.xf[k]=(S.xf[k]||0)+n;S.xp+=n}
+function xpInfo(){const X=xpByFach(),R=Object.keys(SUBJ).map(k=>[SUBJ[k].emo+' '+(SUBJ[k].short||SUBJ[k].name),X[k]||0]);if(X[''])R.push(['✨ Ohne Fach',X['']]);R.sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...R.map(r=>r[1]));
+  pop('xp',`<small>⭐ XP pro Fach</small><ul class="xpf">${R.map(([n,v])=>`<li><span>${n}</span><b>${v.toLocaleString('de-DE')}</b><i style="width:${v/m*100}%"></i></li>`).join('')}</ul><span class="now">Gesamt: ${S.xp.toLocaleString('de-DE')} XP</span>`)}
 function levelUp(n,j){j=j||{};sfx('level');const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
   e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div><div class="gifts">${gifts.map(x=>`<span>${x}</span>`).join('')}</div>`+
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
@@ -716,7 +741,7 @@ document.addEventListener('timeupdate',e=>{if(!e.target.paused)foAct()},true);
 // Töne nur bei Belohnung (Sieg) bzw. Fokus verloren, wie im Rest der Seite
 // ok: Bonus gutschreiben und feiern · why: Grund fürs Scheitern anzeigen · beides leer: still abgebrochen
 function foEnd(ok,why){if(!FO)return;clearInterval(FO.iv);const m=FO.min,g=ok?foXp(m):0;FO=null;document.body.classList.remove('focusing');
-  if(ok){S.xp+=g;S.fok=(S.fok||0)+1;save();hud();confetti();sfx('win')}else if(why)sfx('lose');
+  if(ok){addXP(g);S.fok=(S.fok||0)+1;save();hud();confetti();sfx('win')}else if(why)sfx('lose');
   foPaint();if(ok||why)focusUi(true,{ok,g,m,why});else focusUi(false,1)}
 function foPaint(){const b=$('fbtn'),p=FO?1-FO.left/(FO.min*60e3):0;document.body.style.setProperty('--fp',p);
   if(!FO){b.className='';b.textContent='⏱️';b.setAttribute('aria-label','Fokus-Timer');return}
@@ -754,7 +779,7 @@ document.addEventListener('timeupdate',e=>{const m=e.target,k=m.getAttribute&&m.
   if(p==null||m.seeking||t<=p||t-p>2)return;   // Sprung oder Zurückspulen: nichts markieren
   const a=(M[k]||'').padEnd(D,'0').split('');let n=0;for(let i=Math.floor(p);i<Math.ceil(t)&&i<D;i++)if(a[i]!=='1'){a[i]='1';n++}
   if(!n)return;const seen=a.filter(x=>x==='1').length,h=m.nextElementSibling?.classList.contains('mxp')&&m.nextElementSibling;
-  if(seen>=D*.9){const g=mXp(m);M[k]=1;S.xp+=g;save();hud();confetti();sfx('win');if(h)h.innerHTML=`<b>🎉 +${g} XP</b> fürs komplette ${m.tagName==='VIDEO'?'Anschauen':'Anhören'}!`;return}
+  if(seen>=D*.9){const g=mXp(m);M[k]=1;addXP(g);save();hud();confetti();sfx('win');if(h)h.innerHTML=`<b>🎉 +${g} XP</b> fürs komplette ${m.tagName==='VIDEO'?'Anschauen':'Anhören'}!`;return}
   M[k]=a.join('');save();if(h)h.textContent=h.textContent.replace(/ · \d+ % geschafft$/,'')+' · '+Math.floor(seen/D*100)+' % geschafft'},true);
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);a.querySelectorAll('video,audio').forEach(mHint);a.querySelectorAll('canvas.fx').forEach(fx);a.querySelectorAll('[data-count]').forEach(countUp);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
@@ -849,7 +874,7 @@ function kkNext(){const c=KQ.q[0];if(!c)return kkEnde();const e=(S.kk||{})[c.id]
 // Gewusst: ein Fach weiter · Unsicher: ein Fach zurück (mind. Fach 1) · Nicht gewusst: Fach 0, kommt nach 3 Karten wieder
 function kkRate(r){foAct();const c=KQ.q.shift(),k=S.kk=S.kk||{},n=(k[c.id]||[0])[0],x=r===2&&n>=1&&kkDue(c)?2:0,m=r===2?Math.min(n+1,5):r===1?Math.max(1,n-1):0;
   k[c.id]=[m,m?kkTag(KK_TAGE[m]):Date.now()];KQ.n++;
-  S.xp+=x;KQ.xp=(KQ.xp||0)+x;
+  addXP(x);KQ.xp=(KQ.xp||0)+x;
   if(m)KQ.ok+=r===2;else KQ.q.splice(Math.min(3,KQ.q.length),0,c);
   save();kkNext()}
 function kkEnde(){const C=kkOf(KQ.id),k=S.kk||{},nx=Math.min(...C.filter(c=>k[c.id]).map(c=>k[c.id][1])),neu=C.filter(c=>!k[c.id]).length,box=[1,2,3,4,5].map(b=>C.filter(c=>(k[c.id]||[])[0]===b).length);
@@ -872,7 +897,7 @@ ${last?`<p class="mut">Letzte Prüfung: <b>${last.p} %</b> am ${new Date(last.d)
   box().forEach(b=>b.onchange=upd);$('pall').onclick=()=>{box().forEach(b=>b.checked=true);upd()};$('pnone').onclick=()=>{box().forEach(b=>b.checked=false);upd()};
   $('pgo').onclick=()=>pStart(box().filter(b=>b.checked).map(b=>b.value),n);upd()}
 function pStart(ids,n){if(!ids.length)return;S.pq=S.pq||{};S.pq[S.f]={ids,n};save();cur={id:null,exam:true,plan:pPlan(ids,n),n:0,score:0,log:[]};next()}
-function pEnde(){const N=cur.plan.length,p=Math.round(cur.score/N*100),ok=p>=50,bonus=p===100?100:ok?50:0;S.xp+=bonus;S.px=S.px||{};S.px[S.f]={p,d:Date.now()};save();if(ok)confetti();sfx(ok?'win':'lose');
+function pEnde(){const N=cur.plan.length,p=Math.round(cur.score/N*100),ok=p>=50,bonus=p===100?100:ok?50:0;addXP(bonus);S.px=S.px||{};S.px[S.f]={p,d:Date.now()};save();if(ok)confetti();sfx(ok?'win':'lose');
   const weak=themen(cur.log).filter(r=>r.p<60).map(r=>r.t.id);
   show(`<div class="card" style="text-align:center"><div class="tag">📝 Prüfung beendet</div><p class="pbig">${p} %</p><h2>${p===100?'🏆 Alles richtig!':ok?'✅ Bestanden':'📚 Noch nicht bestanden'}</h2><p>${cur.score} von ${N} Aufgaben richtig${ok?'':' · bestanden ab 50 %'}</p>${bonus?`<p><b>+${bonus} XP Prüfungs-Bonus</b></p>`:''}
   <div class="row" style="justify-content:center">${weak.length?`<button onclick="pStart(${JSON.stringify(weak).replace(/"/g,"'")},10)">Schwache Themen nochmal prüfen</button>`:''}<button class="${weak.length?'sec':''}" onclick="pruefung()">Neue Prüfung</button><button class="sec" onclick="home()">Themen</button></div>${auswertung(cur.log)}</div>`)}
@@ -887,7 +912,7 @@ function auswertung(log,boss){const R=themen(log);if(!R.length)return'';const P=
 let cur=null;
 function start(id){const L=livesOf(lvlOf());cur={id,boss:!id,n:0,lives:L,max:L,score:0,log:id?null:[]};next()}
 function next(){
-  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;S.xp+=bonus;if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();sfx(win?'win':'lose');
+  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;addXP(bonus);if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();sfx(win?'win':'lose');
     return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p>${bonus?`<p><b>+${bonus} XP Boss-Bonus</b>${cur.lives===cur.max?' (ohne ein Leben zu verlieren!)':''}</p>`:''}<div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="pruefung()">📝 Prüfungsmodus</button><button class="sec" onclick="home()">Themen</button></div>${auswertung(cur.log,true)}</div>`)}
   if(cur.exam&&cur.n>=cur.plan.length)return pEnde();
   const T=fach().topics(),t=cur.exam?T.find(x=>x.id===cur.plan[cur.n]):cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
@@ -930,7 +955,7 @@ function check(){
   const ok=correct(cur.g),fb=$('fb');
   if(ok===null){fb.className='fb bad';fb.textContent='Bitte erst alles ausfüllen (gültige Zahlen) bzw. etwas auswählen.';return}
   cur.tries++;foAct();
-  if(ok){S.streak++;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;S.xp+=sb;cur.score++;if(cur.log)cur.log.push({id:cur.t.id,ok:true});save();confetti();reward(gain+sb);
+  if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);addXP(gain);const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;addXP(sb);cur.score++;if(cur.log)cur.log.push({id:cur.t.id,ok:true});save();confetti();reward(gain+sb);
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
