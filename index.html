@@ -300,6 +300,10 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .spk{position:fixed;z-index:39;width:8px;height:8px;border-radius:2px;pointer-events:none}
 #qc.win{animation:win .9s ease-out}
 @keyframes win{0%{box-shadow:0 0 0 0 rgba(20,145,90,.55),var(--sh)}100%{box-shadow:0 0 0 22px rgba(20,145,90,0),var(--sh)}}
+.spop{position:fixed;z-index:30;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:11rem;padding:.75rem 1.1rem;background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.22);text-align:center;animation:spop .18s ease-out}
+.spop small{font-weight:700;letter-spacing:.04em;opacity:.75}.spop b{font-size:2.2rem;line-height:1.1;font-weight:900}.spop .now{margin-top:.35rem;font-size:.85rem;font-weight:650;opacity:.8}
+@keyframes spop{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.spop{animation:none}}
 .combo{--h:40;position:fixed;z-index:38;left:50%;top:22%;transform:translateX(-50%);pointer-events:none;text-align:center;animation:combo 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
 .combo small{display:block;font-size:1rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:hsl(var(--h),95%,55%)}
 .combo b{display:block;white-space:nowrap;font-size:clamp(1.8rem,7vw,3.2rem);font-weight:900;letter-spacing:-.04em;color:#fff;background:rgba(10,11,22,.9);padding:.2rem 1.2rem .35rem;border-radius:99px;box-shadow:0 0 0 3px hsl(var(--h),95%,55%),0 0 50px hsla(var(--h),95%,55%,.7),0 20px 40px -10px rgba(0,0,0,.5)}
@@ -528,7 +532,7 @@ button.sec[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 
   <button class="stat" id="lvl" onclick="ranks()" title="Alle Ränge anzeigen"></button><button class="stat rank" id="rank" onclick="ranks()" title="Alle Ränge anzeigen"></button>
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
   <span class="stat" id="xp"></span>
-  <span class="stat" id="streak" title="Serie richtiger Antworten"></span>
+  <button class="stat" id="streak" onclick="streakInfo()" title="Serie richtiger Antworten – klicken für deine längste Serie" aria-expanded="false" aria-controls="spop"></button>
   <button id="fbtn" onclick="focusUi(true)" aria-label="Fokus-Timer" title="Fokus-Timer: Bonus-XP fürs Durchziehen">⏱️</button>
   <button id="snd" onclick="toggleSound()" aria-pressed="true" aria-label="Töne an/aus"></button>
   <button id="theme" onclick="toggleTheme()" aria-label="Dunkelmodus umschalten"></button>
@@ -575,7 +579,8 @@ function gaussSvg(id,R=5){const s=30,W=(2*R+2)*s,o=W/2;let g='';
 
 // ---------- Zustand ----------
 let saved={};try{saved=JSON.parse(localStorage.getItem('mq'))||{}}catch(e){}   // kaputter/gesperrter Speicher → frisch starten
-const S=Object.assign({xp:0,streak:0,boss:0,t:{},f:''},saved);
+const S=Object.assign({xp:0,streak:0,best:0,boss:0,t:{},f:''},saved);
+S.best=Math.max(S.best||0,S.streak||0);   // längste Serie; alte Spielstände starten mit der aktuellen Serie
 const save=()=>{try{localStorage.setItem('mq',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const tex=el=>{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
@@ -591,6 +596,14 @@ const lvlOf=()=>{let l=1;while(xpFor(l+1)<=S.xp)l++;return l}, rankOf=l=>RANKS.f
 // je ein Tipp- und Überspring-Joker für jedes noch nicht belohnte Level (auch rückwirkend für bestehende Spielstände)
 function grant(){const l=lvlOf(),jl=S.jl||1;if(l<=jl)return null;const got={};for(const k of ['tip','skip']){const add=Math.max(0,Math.min(JMAX-(S[k]||0),l-jl));S[k]=(S[k]||0)+add;got[k]=add}S.jl=l;save();return got}
 function hud(){sndIcon();$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&l>+o.slice(6))levelUp(l,j);$('xpbar').style.width=(S.xp-xpFor(l))/(xpFor(l+1)-xpFor(l))*100+'%';countXP();bump('streak','🔥 '+S.streak)}
+// Klick auf die Serie oben: kleines Fenster mit der längsten Serie
+function streakInfo(){const b=$('streak'),o=$('spop');if(o){o.close();return}
+  const e=document.createElement('div');e.className='spop';e.id='spop';e.setAttribute('role','status');
+  e.innerHTML=`<small>🏆 Längste Serie</small><b>${S.best}</b><span>${S.best===1?'richtige Antwort':'richtige Antworten'} in Folge</span><span class="now">Aktuell: 🔥 ${S.streak}${S.streak&&S.streak>=S.best?' · Rekord!':''}</span>`;
+  document.body.appendChild(e);const r=b.getBoundingClientRect();e.style.top=r.bottom+8+'px';e.style.left=Math.max(8,Math.min(r.left+r.width/2-e.offsetWidth/2,innerWidth-e.offsetWidth-8))+'px';b.setAttribute('aria-expanded','true');
+  const off=v=>{if(v.type==='keydown'?v.key==='Escape':!e.contains(v.target)&&!b.contains(v.target))e.close()};
+  e.close=()=>{e.remove();b.setAttribute('aria-expanded','false');removeEventListener('pointerdown',off,true);removeEventListener('keydown',off,true);removeEventListener('resize',e.close)};
+  addEventListener('pointerdown',off,true);addEventListener('keydown',off,true);addEventListener('resize',e.close)}
 function levelUp(n,j){j=j||{};sfx('level');const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
   e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div><div class="gifts">${gifts.map(x=>`<span>${x}</span>`).join('')}</div>`+
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
@@ -885,7 +898,7 @@ function check(){
   const ok=correct(cur.g),fb=$('fb');
   if(ok===null){fb.className='fb bad';fb.textContent='Bitte erst alles ausfüllen (gültige Zahlen) bzw. etwas auswählen.';return}
   cur.tries++;foAct();
-  if(ok){S.streak++;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;S.xp+=sb;cur.score++;save();confetti();reward(gain+sb);
+  if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);S.xp+=gain;const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;S.xp+=sb;cur.score++;save();confetti();reward(gain+sb);
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
