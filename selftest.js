@@ -84,6 +84,21 @@ const {chromium}=require('playwright');
      focusUi(false);foStart(25);Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});foTick();FO.hid-=31e3;delete document.hidden;foTick();
      if(FO||S.xp!==x0+50||!/verloren/.test($('focus').textContent))bad.push('Tab verlassen bricht Fokus nicht ab');
      $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
+    // Prüfungsmodus: Themen gleichmäßig verteilt, ein Versuch, Auswertung pro Thema mit Link zum Üben; Boss-Kampf zeigt sie auch
+    {const f0=S.f,x0=S.xp,px=JSON.stringify(S.px||{});S.f=Object.keys(SUBJ)[0];const T=fach().topics(),A=T[0].id,B=T[1].id;
+     const ans=ok=>{const g=cur.g;if(g.choices)cur.sel=ok?g.correct:(g.correct+1)%g.choices.length;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];el.value=String(ok&&'a' in f?f.a:987654.321).replace('.',',')});else cur.click=ok?g.click:[g.click[0]+1,g.click[1]];check()};
+     pruefung();if(document.querySelectorAll('.pts input').length!==T.length||!document.querySelectorAll('.pts input:checked').length)bad.push('Prüfung: Themenauswahl fehlt');
+     $('pnone').click();if(!$('pgo').disabled)bad.push('Prüfung: ohne Thema startbar');
+     pStart([A,B],10);const c={};cur.plan.forEach(id=>c[id]=(c[id]||0)+1);if(c[A]!==5||c[B]!==5)bad.push('Prüfung: Verteilung ungleich '+JSON.stringify(c));
+     if($('tip')||$('skp')||$('solb'))bad.push('Prüfung: Joker oder Lösung sichtbar');
+     for(let i=0;i<10;i++){const a=cur.t.id===A;ans(a);if(!cur.done)bad.push('Prüfung: zweiter Versuch möglich');check()}
+     if(!document.querySelector('.ausw'))bad.push('Prüfung: keine Auswertung');else{const g=document.querySelector('.arow.good'),w=document.querySelector('.arow.weak');
+       if(!g||!g.textContent.includes(T[0].name)||!/5\/5/.test(g.textContent))bad.push('Prüfung: perfektes Thema fehlt');
+       if(!w||!w.textContent.includes(T[1].name)||!w.querySelector(`button[onclick="start('${B}')"]`))bad.push('Prüfung: schwaches Thema ohne Üben-Link')}
+     if(S.px[S.f].p!==50)bad.push('Prüfung: Ergebnis nicht gespeichert');
+     start(null);cur.log=[{id:A,ok:true},{id:B,ok:false}];cur.n=10;next();if(!document.querySelector('.ausw .arow.weak'))bad.push('Boss: keine Themen-Auswertung');
+     start(null);for(let i=0;i<3&&!(cur.n>=10||cur.lives<=0);i++){const id=cur.t.id;ans(i!==1);if(cur.log[i].id!==id||cur.log[i].ok!==(i!==1))bad.push('Boss: Thema nicht mitgespeichert');check()}
+     S.f=f0;S.xp=x0;S.px=JSON.parse(px)}
     if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
   const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');

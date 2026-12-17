@@ -112,6 +112,22 @@ details[open]>.sol{animation:rise .3s ease-out}
 .rk.me{background:linear-gradient(120deg,var(--pri),#a855f7);color:#fff;box-shadow:0 8px 24px rgba(108,76,245,.35);transform:scale(1.02)}
 .rk.me small,.rk.me .rks-s{color:#fff}.rk.me .rke{animation:bump 2s ease-in-out infinite}
 .rkp{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.3);margin-top:.35rem;overflow:hidden}.rkp i{display:block;height:100%;background:var(--gold);border-radius:inherit}
+/* Prüfungsmodus und Themen-Auswertung */
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.35rem 1rem;margin:.6rem 0}
+.pts label{display:flex;gap:.5rem;align-items:center;padding:.45rem .6rem;border-radius:12px;background:var(--soft);cursor:pointer}
+.pts input{width:1.1rem;height:1.1rem;accent-color:var(--pri)}
+.pbig{font-size:clamp(3rem,10vw,4.5rem);font-weight:900;letter-spacing:-.05em;line-height:1;margin:.4rem 0}
+.ausw{text-align:left;margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1rem}
+.ausw h3{margin:.2rem 0 .6rem}
+.asum{display:grid;gap:.5rem;margin:.4rem 0 1rem}
+.asum p{margin:0;padding:.6rem .8rem;border-radius:12px}
+.asum .ap{background:var(--okbg)}.asum .aw{background:var(--badbg)}
+.arow{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.arow b{font-size:1.02rem}.arow .ap{font-weight:800;font-variant-numeric:tabular-nums}
+.arow .abar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.arow .abar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
+.arow.mid .abar i{background:var(--gold)}.arow.weak .abar i{background:var(--bad)}
+.arow .tlinks{grid-column:1/-1;margin-top:.1rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf,.lvlup .spark,.lvlup .ring{display:none}}
 table.h{border-collapse:collapse;margin:.5rem 0;display:block;max-width:100%;overflow-x:auto;position:relative}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;position:relative}   /* lange Formeln scrollen in der Karte statt die Seite zu verbreitern */
@@ -811,6 +827,7 @@ function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topi
 <nav class="crumbs"><button class="sec" onclick="subjects()">← Alle Fächer</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</nav>
 <h3 class="sect"><span>Training</span></h3>
 <div class="acts"><div class="act" onclick="start(null)"><span class="ae" aria-hidden="true">👾</span><div><h3>Boss-Kampf</h3><p class="mut">10 gemischte Aufgaben · ${livesOf(lvlOf())} Leben · Rekord <b>${S[recK()]||0}</b></p></div><button class="go" onclick="event.stopPropagation();start(null)">Kampf starten</button></div>
+<div class="act" onclick="pruefung()"><span class="ae" aria-hidden="true">📝</span><div><h3>Prüfungsmodus</h3><p class="mut">Gemischte Aufgaben aus allen Themen, ein Versuch pro Aufgabe, am Ende eine Auswertung pro Thema${((S.px||{})[S.f])?` · zuletzt <b>${S.px[S.f].p} %</b>`:''}.</p></div><button class="go" onclick="event.stopPropagation();pruefung()">Prüfung starten</button></div>
 <div class="act" onclick="kk()"><span class="ae" aria-hidden="true">🗂️</span><div><h3>Karteikarten</h3><p class="mut"><b>${k.due}</b> fällig · <b>${k.neu}</b> neu · ${k.all} Karten. Was du weißt, kommt nach 1, 3, 7, 14 und 30 Tagen wieder.</p></div><button class="go" onclick="event.stopPropagation();kk()">Lernen</button></div></div>
 ${F.card?`<div class="fnote">${F.card}</div>`:''}
 <h3 class="sect"><span>Themen</span></h3>
@@ -865,20 +882,48 @@ function kkEnde(){const C=kkOf(KQ.id),k=S.kk||{},nx=Math.min(...C.filter(c=>k[c.
   <p class="mut">${box.map((x,i)=>`Fach ${i+1}: <b>${x}</b>`).join(' · ')} · neu: <b>${neu}</b></p><p>Nächste fällige Karte: <b>${nx<Infinity?kkWann(nx):'–'}</b></p>
   <div class="row" style="justify-content:center">${neu?`<button onclick="kk(${KQ.id?`'${KQ.id}'`:''})">${Math.min(neu,KK_NEU)} neue Karten lernen</button>`:''}<button class="sec" onclick="home()">Themen</button></div></div>`)}
 
+// ---------- Prüfungsmodus & Themen-Auswertung ----------
+// Prüfung: Aufgaben gleichmäßig über die gewählten Themen verteilt, ein Versuch, keine Joker. cur.log hält je Antwort das Thema (auch im Boss-Kampf).
+function pPlan(ids,n){let a=[];while(a.length<n)a=a.concat(shuffle(ids));return shuffle(a.slice(0,n))}
+function pruefung(){cur=null;const T=fach().topics(),q=(S.pq||{})[S.f]||{},sel=new Set((q.ids||T.map(t=>t.id)).filter(id=>T.some(t=>t.id===id))),last=(S.px||{})[S.f];let n=q.n||20;
+  show(`<div class="card theory">${back()}<div class="tag">📝 Prüfungsmodus</div><h2>Probeprüfung</h2><p>Gemischte Aufgaben aus den gewählten Themen, gleichmäßig verteilt. Wie in der Klausur gibt es <b>einen Versuch pro Aufgabe</b>, keine Joker und kein „Lösung zeigen“. Den Lösungsweg siehst du nach jeder Antwort. Am Ende bekommst du eine <b>Auswertung pro Thema</b> mit Empfehlungen, was du gezielt weiterlernen solltest.</p>
+${last?`<p class="mut">Letzte Prüfung: <b>${last.p} %</b> am ${new Date(last.d).toLocaleDateString('de-DE')}</p>`:''}
+<h3>Wie viele Aufgaben?</h3><div class="row" id="pn">${[10,20,30].map(k=>`<button class="sec" data-n="${k}" aria-pressed="${k===n}">${k} Aufgaben</button>`).join('')}</div>
+<h3>Welche Themen?</h3><div class="row"><button class="sec" id="pall">Alle</button><button class="sec" id="pnone">Keine</button></div>
+<div class="pts">${T.map(t=>`<label><input type="checkbox" value="${t.id}"${sel.has(t.id)?' checked':''}> ${t.emo} ${t.name}</label>`).join('')}</div>
+<div class="row"><button class="go" id="pgo">Prüfung starten</button><span class="mut" id="pinfo" role="status"></span></div></div>`);
+  const box=()=>[...document.querySelectorAll('.pts input')],upd=()=>{const k=box().filter(b=>b.checked).length;$('pgo').disabled=!k;$('pinfo').textContent=k?`${k} Themen · etwa ${Math.max(1,Math.round(n/k*10)/10).toLocaleString('de-DE')} Aufgaben pro Thema`:'Wähle mindestens ein Thema.'};
+  document.querySelectorAll('#pn button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('#pn button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+  box().forEach(b=>b.onchange=upd);$('pall').onclick=()=>{box().forEach(b=>b.checked=true);upd()};$('pnone').onclick=()=>{box().forEach(b=>b.checked=false);upd()};
+  $('pgo').onclick=()=>pStart(box().filter(b=>b.checked).map(b=>b.value),n);upd()}
+function pStart(ids,n){if(!ids.length)return;S.pq=S.pq||{};S.pq[S.f]={ids,n};save();cur={id:null,exam:true,plan:pPlan(ids,n),n:0,score:0,log:[]};next()}
+function pEnde(){const N=cur.plan.length,p=Math.round(cur.score/N*100),ok=p>=50,bonus=p===100?100:ok?50:0;addXP(bonus);S.px=S.px||{};S.px[S.f]={p,d:Date.now()};save();if(ok)confetti();sfx(ok?'win':'lose');
+  const weak=themen(cur.log).filter(r=>r.p<60).map(r=>r.t.id);
+  show(`<div class="card" style="text-align:center"><div class="tag">📝 Prüfung beendet</div><p class="pbig">${p} %</p><h2>${p===100?'🏆 Alles richtig!':ok?'✅ Bestanden':'📚 Noch nicht bestanden'}</h2><p>${cur.score} von ${N} Aufgaben richtig${ok?'':' · bestanden ab 50 %'}</p>${bonus?`<p><b>+${bonus} XP Prüfungs-Bonus</b></p>`:''}
+  <div class="row" style="justify-content:center">${weak.length?`<button onclick="pStart(${JSON.stringify(weak).replace(/"/g,"'")},10)">Schwache Themen nochmal prüfen</button>`:''}<button class="${weak.length?'sec':''}" onclick="pruefung()">Neue Prüfung</button><button class="sec" onclick="home()">Themen</button></div>${auswertung(cur.log)}</div>`)}
+// Ergebnis je Thema, schwächstes zuerst
+function themen(log){const by={};for(const x of log||[]){const b=by[x.id]=by[x.id]||{ok:0,n:0};b.n++;if(x.ok)b.ok++}
+  return fach().topics().filter(t=>by[t.id]).map(t=>({t,...by[t.id],p:Math.round(by[t.id].ok/by[t.id].n*100)})).sort((a,b)=>a.p-b.p||b.n-a.n)}
+function auswertung(log,boss){const R=themen(log);if(!R.length)return'';const P=R.filter(r=>r.p===100),W=R.filter(r=>r.p<60),nm=r=>r.t.emo+' '+r.t.name;
+  return`<section class="ausw" aria-label="Auswertung nach Themen"><h3>Auswertung nach Themen</h3><div class="asum">${P.length?`<p class="ap">⭐ <b>Perfekt:</b> ${P.map(nm).join(', ')}</p>`:''}${W.length?`<p class="aw">📌 <b>Gezielt weiterlernen:</b> ${W.map(nm).join(', ')}</p>`:''}${!W.length&&!P.length?'<p class="ap">👍 Überall solide. Für ⭐ fehlen nur noch einzelne Aufgaben.</p>':''}</div>
+  ${R.map(r=>{const c=r.p===100?'good':r.p>=60?'mid':'weak';return`<div class="arow ${c}"><b>${nm(r)}</b><span class="ap">${r.ok}/${r.n} · ${r.p} %</span><span class="abar" role="img" aria-label="${r.p} Prozent richtig"><i style="width:${Math.max(r.p,2)}%"></i></span>
+  <span class="mut" style="grid-column:1/-1">${c==='good'?'⭐ Perfekt, sitzt.':c==='mid'?'👍 Gut, aber noch nicht ganz sicher.':'📌 Hier lohnt sich Weiterlernen.'}</span>${c==='good'?'':`<div class="tlinks"><button class="sec" onclick="start('${r.t.id}')">✏️ Thema üben</button><button class="sec" onclick="lern('${r.t.id}')">📖 Erklärung</button><button class="sec" onclick="kk('${r.t.id}')">🗂️ Karten</button></div>`}</div>`}).join('')}
+  ${boss?'<p class="mut">Im Boss-Kampf gibt es pro Thema nur wenige Aufgaben. Ein genaueres Bild liefert der 📝 Prüfungsmodus.</p>':''}</section>`}
 let cur=null;
-function start(id){const L=livesOf(lvlOf());cur={id,boss:!id,n:0,lives:L,max:L,score:0};next()}
+function start(id){const L=livesOf(lvlOf());cur={id,boss:!id,n:0,lives:L,max:L,score:0,log:id?null:[]};next()}
 function next(){
   if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;addXP(bonus);if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();sfx(win?'win':'lose');
-    return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p>${bonus?`<p><b>+${bonus} XP Boss-Bonus</b>${cur.lives===cur.max?' (ohne ein Leben zu verlieren!)':''}</p>`:''}<div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
-  const T=fach().topics(),t=cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
+    return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p>${bonus?`<p><b>+${bonus} XP Boss-Bonus</b>${cur.lives===cur.max?' (ohne ein Leben zu verlieren!)':''}</p>`:''}<div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="pruefung()">📝 Prüfungsmodus</button><button class="sec" onclick="home()">Themen</button></div>${auswertung(cur.log,true)}</div>`)}
+  if(cur.exam&&cur.n>=cur.plan.length)return pEnde();
+  const T=fach().topics(),t=cur.exam?T.find(x=>x.id===cur.plan[cur.n]):cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
   cur.g=g;cur.t=t;cur.tries=0;cur.done=false;cur.sel=null;cur.click=null;cur.n++;
   let inp='';
   if(g.fields)inp=`<div class="fields">${g.fields.map((f,i)=>`<label>$${f.l}=$ <input data-i="${i}" autocomplete="off" aria-label="${f.l.replace(/[\\${}]/g,'')}"></label>`).join('')}</div>`;
   else if(g.choices)inp=`<div class="choices">${g.choices.map((c,i)=>`<button class="ch" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>`;
   else inp=gaussSvg('gz')+'<div class="mut" id="gzs" aria-live="polite"></div>';
-  show(`<div class="card" id="qc">${back()}<div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(cur.max-cur.lives)}</div>`:''}
+  show(`<div class="card" id="qc">${back()}<div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:cur.exam?` · Prüfung ${cur.n}/${cur.plan.length}`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(cur.max-cur.lives)}</div>`:''}
   <div class="q">${g.q}</div>${inp}
-  <div class="row"><button id="chk">Prüfen</button>${cur.boss?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${S.tip>0&&(g.choices||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="tip">💡 Tipp (${S.tip})</button>`:''}${S.skip>0?`<button class="sec" id="skp">⏭️ Überspringen (${S.skip})</button>`:''}</div>
+  <div class="row"><button id="chk">Prüfen</button>${cur.boss||cur.exam?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${!cur.exam&&S.tip>0&&(g.choices||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="tip">💡 Tipp (${S.tip})</button>`:''}${!cur.exam&&S.skip>0?`<button class="sec" id="skp">⏭️ Überspringen (${S.skip})</button>`:''}</div>
   <div class="fb" id="fb" role="status"></div><div id="sol"></div></div>`);
   document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ch').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');cur.sel=+b.dataset.i});
   const svg=$('gz');if(svg)svg.onclick=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),o=svg.viewBox.baseVal.width/2;
@@ -910,11 +955,13 @@ function check(){
   const ok=correct(cur.g),fb=$('fb');
   if(ok===null){fb.className='fb bad';fb.textContent='Bitte erst alles ausfüllen (gültige Zahlen) bzw. etwas auswählen.';return}
   cur.tries++;foAct();
-  if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);addXP(gain);const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;addXP(sb);cur.score++;save();confetti();reward(gain+sb);
+  if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);addXP(gain);const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;addXP(sb);cur.score++;if(cur.log)cur.log.push({id:cur.t.id,ok:true});save();confetti();reward(gain+sb);
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
-    if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(cur.max-1-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
+    if(cur.log)cur.log.push({id:cur.t.id,ok:false});
+    if(cur.exam){fb.innerHTML='<b>Leider falsch.</b> Schau dir den Lösungsweg an:';finish(false)}
+    else if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(cur.max-1-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
     else if(cur.tries>=2){fb.innerHTML='<b>Nicht ganz.</b> Schau dir den Lösungsweg an:';finish(false)}
     else fb.innerHTML='<b>Noch nicht richtig.</b> Versuch es nochmal oder lass dir die Lösung zeigen.'}
 }
