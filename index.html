@@ -455,6 +455,7 @@ body.focusing header::after{content:"";position:absolute;left:0;bottom:-1px;heig
 /* ===== Ruhiges Design für alle Unterseiten (wie die Startseiten-Liste) ===== */
 /* Fachseite */
 .crumbs{display:flex;flex-wrap:wrap;gap:.2rem;margin:-.2rem 0 0}
+.crumbs.back{margin:-.4rem 0 .4rem -.8rem}
 .acts{border-top:1px solid var(--line)}
 .act{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1rem;padding:1.3rem .2rem;border-bottom:1px solid var(--line);cursor:pointer}
 .act .ae{font-size:1.6rem;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.act:hover .ae{transform:scale(1.15) rotate(-8deg)}
@@ -741,9 +742,11 @@ document.addEventListener('timeupdate',e=>{const m=e.target,k=m.getAttribute&&m.
   M[k]=a.join('');save();if(h)h.textContent=h.textContent.replace(/ · \d+ % geschafft$/,'')+' · '+Math.floor(seen/D*100)+' % geschafft'},true);
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);a.querySelectorAll('video,audio').forEach(mHint);a.querySelectorAll('canvas.fx').forEach(fx);a.querySelectorAll('[data-count]').forEach(countUp);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
-const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
+const fach=()=>SUBJ[S.f]||SUBJ.mathe,
+  back=()=>`<nav class="crumbs back"><button class="sec" onclick="home()">← ${SUBJ[S.f]?fach().name:'Zurück'}</button></nav>`,   // oben in jeder Unterseite: zurück zur Fachseite
+  recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
 function ranks(){cur=null;const l=lvlOf(),ri=RANKS.findIndex(x=>x[0]>l),me=(ri<0?RANKS.length:ri)-1,nx=RANKS[me+1],p=nx?(l-RANKS[me][0])/(nx[0]-RANKS[me][0])*100:100;
-  show(`<div class="card theory"><div class="tag">🏅 Ränge</div><h2>Deine Rang-Leiter</h2><p>Du bist <b>${RANKS[me][2]} ${RANKS[me][1]}</b> auf Level ${l}.${nx?` Noch <b>${nx[0]-l} Level</b> bis ${nx[2]} ${nx[1]}.`:' Höchster Rang erreicht!'}</p>
+  show(`<div class="card theory">${back()}<div class="tag">🏅 Ränge</div><h2>Deine Rang-Leiter</h2><p>Du bist <b>${RANKS[me][2]} ${RANKS[me][1]}</b> auf Level ${l}.${nx?` Noch <b>${nx[0]-l} Level</b> bis ${nx[2]} ${nx[1]}.`:' Höchster Rang erreicht!'}</p>
   <ol class="rks">${RANKS.map(([a,n,e],i)=>{const b=(RANKS[i+1]||[])[0]-1;return`<li class="rk ${i<me?'done':i===me?'me':'lock'}" style="animation-delay:${i*45}ms"><span class="rke" aria-hidden="true">${e}</span><span class="rkn"><b>${n}</b><small>${b?(a===b?'Level '+a:'Level '+a+'–'+b):'ab Level '+a}</small>${i===me&&nx?`<span class="rkp" role="progressbar" aria-label="Fortschritt bis ${nx[1]}" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></span>`:''}</span><span class="rks-s">${i<me?'✓':i===me?'Du':'🔒'}</span></li>`}).join('')}</ol>
   <div class="row"><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';const l=lvlOf();show(`<section class="hero dark"><canvas class="fx" aria-hidden="true"></canvas><div class="hin"><p class="eyebrow">Lern-Quest · Klausurvorbereitung</p><h2 class="display"><span class="fill" data-t="Lernen, das">Lernen, das</span><br><span class="fill" data-t="hängen bleibt." style="--dl:.25s">hängen bleibt.</span></h2><p class="lead">Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>
@@ -792,15 +795,15 @@ ${VIDEO[S.f]||NLM[S.f]?`<h3 class="sect"><span>Hören & Sehen</span></h3>`:''}
 ${VIDEO[S.f]?`<div class="media"><h3>🎬 Überblicksvideo: ${VIDEO[S.f]}</h3><p class="mut">Das ganze Fach in etwa zehn Minuten – gut als Einstieg oder zum Wiederholen kurz vor der Klausur.</p><video id="vid" controls preload="metadata" playsinline src="video/${S.f}.mp4"></video></div>`:''}
 ${NLM[S.f]?`<div class="media"><h3>🎧 Podcast zum ganzen Fach</h3><p class="mut">Wiederholung über alle Themen mit den typischen Klausurfallen. Folgen zu einzelnen Themen findest du am jeweiligen Thema.</p>${NLM[S.f].map(([f,n])=>`<div class="ep"><b>${n}</b><audio controls preload="none" src="podcast/nlm/${f}.m4a"></audio></div>`).join('')}</div>`:''}
 <p class="mut">${F.hint||''}</p></div>`)}
-function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory">${back()}<div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
-function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${VIDEO[id]?`<h3>🎬 Video: ${VIDEO[id]}</h3><video id="tvid" controls preload="metadata" playsinline src="video/${id}.mp4" style="width:100%;border-radius:8px"></video>`:''}${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory">${back()}<div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${VIDEO[id]?`<h3>🎬 Video: ${VIDEO[id]}</h3><video id="tvid" controls preload="metadata" playsinline src="video/${id}.mp4" style="width:100%;border-radius:8px"></video>`:''}${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function pod(id){const T=fach().topics(),i=T.findIndex(x=>x.id===id),t=T[i],nx=T.slice(i+1).find(x=>POD[x.id]||NLM[x.id]),E=NLM[id];
-  show(`<div class="card theory"><div class="tag">🎧 Podcast${E?'':' · Lena erklärt, Tom fragt'}</div><h2>${t.emo} ${t.name}</h2>${E?E.map(([f,n])=>`<p style="margin:.6rem 0 .2rem"><b>${n}</b></p><audio controls preload="metadata" src="podcast/nlm/${f}.m4a" style="width:100%"></audio>`).join(''):`<audio controls preload="metadata" src="podcast/${id}.mp3" style="width:100%"></audio>`}
+  show(`<div class="card theory">${back()}<div class="tag">🎧 Podcast${E?'':' · Lena erklärt, Tom fragt'}</div><h2>${t.emo} ${t.name}</h2>${E?E.map(([f,n])=>`<p style="margin:.6rem 0 .2rem"><b>${n}</b></p><audio controls preload="metadata" src="podcast/nlm/${f}.m4a" style="width:100%"></audio>`).join(''):`<audio controls preload="metadata" src="podcast/${id}.mp3" style="width:100%"></audio>`}
   <div class="row" role="group" aria-label="Tempo">${[1,1.25,1.5,1.75].map(v=>`<button class="sec" aria-pressed="${v===1}" onclick="document.querySelectorAll('audio').forEach(a=>a.playbackRate=${v});this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${de(v)}×</button>`).join('')}</div>
   ${E?'':`<details><summary>Skript mitlesen</summary>${POD[id].split('\n').map(l=>`<p><b>${l.startsWith('LENA')?'Lena':'Tom'}:</b> ${l.slice(l.indexOf(': ')+2)}</p>`).join('')}</details>`}
   <div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="lern('${id}')">📖 Erklärung</button>${nx?`<button class="sec" onclick="pod('${nx.id}')">Nächste Folge ▶</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
-function formeln(id){const T=fach().topics().filter(t=>t.formeln&&(!id||t.id===id));show(`<div class="card theory"><div class="tag">📋 Formelsammlung</div><h2>${id?T[0].name:fach().name}</h2>${T.map(t=>(id?'':`<h3>${t.emo} ${t.name}</h3>`)+t.formeln).join('')}<div class="row">${id?`<button onclick="start('${id}')">Jetzt üben</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function formeln(id){const T=fach().topics().filter(t=>t.formeln&&(!id||t.id===id));show(`<div class="card theory">${back()}<div class="tag">📋 Formelsammlung</div><h2>${id?T[0].name:fach().name}</h2>${T.map(t=>(id?'':`<h3>${t.emo} ${t.name}</h3>`)+t.formeln).join('')}<div class="row">${id?`<button onclick="start('${id}')">Jetzt üben</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 // ---------- Karteikarten (Leitner-System) ----------
 // Fach 0 = neu bzw. nicht gewusst (kommt in derselben Runde wieder), Fach 1–5 = so viele Tage Pause bis zur nächsten Abfrage
@@ -821,9 +824,9 @@ let KQ=null;
 function kk(id){cur=null;const C=kkOf(id),k=S.kk||{};
   KQ={id,n:0,ok:0,q:[...shuffle(C.filter(kkDue)).sort((a,b)=>k[a.id][0]-k[b.id][0]),...C.filter(c=>!k[c.id]).slice(0,KK_NEU)]};kkNext()}
 function kkNext(){const c=KQ.q[0];if(!c)return kkEnde();const e=(S.kk||{})[c.id];
-  show(`<div class="card"><div class="tag">🗂️ ${c.t}</div><div class="mut">${e?'Fach '+e[0]+' von 5':'Neue Karte'} · noch ${KQ.q.length} Karte${KQ.q.length>1?'n':''} in dieser Runde</div>
+  show(`<div class="card">${back()}<div class="tag">🗂️ ${c.t}</div><div class="mut">${e?'Fach '+e[0]+' von 5':'Neue Karte'} · noch ${KQ.q.length} Karte${KQ.q.length>1?'n':''} in dieser Runde</div>
   <div class="kkf">${c.f}</div><div id="kkb" hidden><div class="sol kkb">${c.b}</div><p class="mut">Wie gut wusstest du es?</p></div>
-  <div class="row" id="kkr"><button id="kkflip">Antwort zeigen</button><button class="sec" onclick="home()">Beenden</button></div></div>`);
+  <div class="row" id="kkr"><button id="kkflip">Antwort zeigen</button></div></div>`);
   $('kkflip').onclick=()=>{$('kkb').hidden=false;$('kkr').innerHTML='<button class="sec" onclick="kkRate(0)">❌ Nicht gewusst</button><button class="sec" onclick="kkRate(1)">🤔 Unsicher</button><button id="kkok" onclick="kkRate(2)">✅ Gewusst</button>';$('kkok').focus()};
   $('kkflip').focus()}
 // Gewusst: ein Fach weiter · Unsicher: ein Fach zurück (mind. Fach 1) · Nicht gewusst: Fach 0, kommt nach 3 Karten wieder
@@ -848,9 +851,9 @@ function next(){
   if(g.fields)inp=`<div class="fields">${g.fields.map((f,i)=>`<label>$${f.l}=$ <input data-i="${i}" autocomplete="off" aria-label="${f.l.replace(/[\\${}]/g,'')}"></label>`).join('')}</div>`;
   else if(g.choices)inp=`<div class="choices">${g.choices.map((c,i)=>`<button class="ch" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>`;
   else inp=gaussSvg('gz')+'<div class="mut" id="gzs" aria-live="polite"></div>';
-  show(`<div class="card" id="qc"><div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(cur.max-cur.lives)}</div>`:''}
+  show(`<div class="card" id="qc">${back()}<div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(cur.max-cur.lives)}</div>`:''}
   <div class="q">${g.q}</div>${inp}
-  <div class="row"><button id="chk">Prüfen</button>${cur.boss?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${S.tip>0&&(g.choices||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="tip">💡 Tipp (${S.tip})</button>`:''}${S.skip>0?`<button class="sec" id="skp">⏭️ Überspringen (${S.skip})</button>`:''}<button class="sec" onclick="home()">Themen</button></div>
+  <div class="row"><button id="chk">Prüfen</button>${cur.boss?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${S.tip>0&&(g.choices||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="tip">💡 Tipp (${S.tip})</button>`:''}${S.skip>0?`<button class="sec" id="skp">⏭️ Überspringen (${S.skip})</button>`:''}</div>
   <div class="fb" id="fb" role="status"></div><div id="sol"></div></div>`);
   document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ch').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');cur.sel=+b.dataset.i});
   const svg=$('gz');if(svg)svg.onclick=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),o=svg.viewBox.baseVal.width/2;
