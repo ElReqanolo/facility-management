@@ -130,7 +130,7 @@ kQuad:()=>{const a=ri(-4,4),b=ri(1,5),p=-2*a,q=a*a+b*b;
 kPolar:()=>{let a,b;do{a=ri(-4,4);b=ri(-4,4)}while(!a&&!b);const r=Math.hypot(a,b),phi=md(Math.atan2(b,a)*180/Math.PI,360);
   return{q:`Bringe $z=${cx(a,b)}$ in Polarform $z=r\\,e^{i\\varphi}$. Gib $r$ und $\\varphi$ in Grad an.`,fields:[{l:'r',a:r},{l:'\\varphi\\ (°)',a:phi,mod:360}],
   sol:`$r=|z|=\\sqrt{${par(a)}^2+${par(b)}^2}=\\sqrt{${a*a+b*b}}\\approx${fmt(r)}$<br>$\\varphi=\\arctan\\frac{${b}}{${a}}$${a<0?' $+180°$ (weil $a<0$!)':''} $\\approx${fmt(phi)}°$<br><span class="mut">Achtung: arctan liefert nur Winkel in $(-90°,90°)$ → Quadrant prüfen!</span>`}},
-kEuler:()=>{const r=ri(1,4),d=pick(Object.keys(COS).map(Number)),a=r*Math.cos(rad(d)),b=r*Math.sin(rad(d));
+kEuler:()=>{const nz=x=>Math.abs(x)<1e-9?0:x,r=ri(1,4),d=pick(Object.keys(COS).map(Number)),a=nz(r*Math.cos(rad(d))),b=nz(r*Math.sin(rad(d)));
   return{q:`Schreibe $z=${r===1?'':r}\\,e^{i\\,${piTex(d)}}$ in der Form $a+bi$.<br><span class="mut">Wurzeln als sqrt(3) oder Dezimalzahl.</span>`,fields:[{l:'a',a},{l:'b',a:b}],
   sol:`Euler: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$<br>$z=${r}\\left(\\cos ${piTex(d)}+i\\sin ${piTex(d)}\\right)=${r}\\left(${cosT(d)}+i\\cdot\\left(${sinT(d)}\\right)\\right)\\approx${cx(Math.round(a*100)/100,Math.round(b*100)/100)}$`}},
 kWurzel:()=>{const n=pick([2,3,3,4]),m=pick([1,2]),R=m**n,phi=pick(n===4?[0,90,180,270]:[0,45,90,135,180,225,270,315]),k=ri(0,n-1);
