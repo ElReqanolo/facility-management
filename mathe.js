@@ -80,7 +80,7 @@ winkel:()=>{let a,b;do{a=rvnz(4);b=rvnz(4)}while(isZero(cross(a,b)));const c=dot
 ortho:()=>{let u,v,i,a;do{u=rvnz(4);i=ri(0,2);v=rv(4);if(!u[i])continue;const rest=dot(u,v)-u[i]*v[i];a=-rest/u[i]}while(!u[i]||!Number.isInteger(a)||Math.abs(a)>12);
   const vt=v.map((x,j)=>j===i?'a':fmt(x));
   return{q:`Bestimme $a$ so, dass $${V(u)}$ und $\\begin{pmatrix}${vt.join('\\\\')}\\end{pmatrix}$ orthogonal sind.`,fields:[{l:'a',a}],
-  sol:`Orthogonal ⇔ Skalarprodukt $=0$: $${u.map((x,j)=>par(x)+'\\cdot'+(j===i?'a':par(v[j]))).join('+')}=0$ ⇒ $a=${a}$`}},
+  sol:`Orthogonal ⇔ Skalarprodukt $=0$: $${u.map((x,j)=>par(x)+'\\cdot '+(j===i?'a':par(v[j]))).join('+')}=0$ ⇒ $a=${a}$`}},
 
 kreuz:()=>{const a=rvnz(4),b=rvnz(4),c=cross(a,b);
   return{q:`Berechne das Vektorprodukt $${V(a)}\\times${V(b)}$.`,fields:c.map((x,i)=>({l:'c_'+(i+1),a:x})),
