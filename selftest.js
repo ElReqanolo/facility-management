@@ -61,6 +61,12 @@ const {chromium}=require('playwright');
      S.xp=0;start(null);cur.n=10;cur.lives=0;next();if(S.xp!==0)bad.push('Boss verloren gibt Bonus');
      const id=fach().topics()[0].id,o=S.t[id];S.t[id]={ok:4};S.streak=0;start(id);const g=cur.g;
      if(g.choices){cur.sel=g.correct;S.xp=0;check();if(S.xp!==10+1+25)bad.push('Sterne-Bonus kaputt: '+S.xp)}S.t[id]=o;
+     // Ton: jede richtige Antwort klingt, Serien-Meilensteine (5, 10, …) und Level-up haben einen eigenen Ton
+     {const T=[],o=window.sfx,s0=S.streak,id=fach().topics()[0].id,t0=S.t[id],ok=()=>{const g=cur.g;if(g.choices)cur.sel=g.correct;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];if('a' in f)el.value=String(f.a).replace('.',',')});else cur.click=g.click;check()};
+      window.sfx=k=>T.push(k);S.xp=xpFor(50);S.streak=0;hud();document.querySelector(".lvlup")?.remove();T.length=0;for(let i=0;i<10;i++){start(id);ok()}
+      if(T.join()!=='ok,ok,ok,ok,streak,ok,ok,ok,ok,streak')bad.push('Richtig-Ton falsch: '+T.join());
+      T.length=0;S.xp=xpFor(lvlOf()+1)-1;hud();start(id);ok();if(T.join()!=='level')bad.push('Level-up-Ton falsch: '+T.join());
+      document.querySelector('.lvlup')?.remove();window.sfx=o;S.streak=s0;S.t[id]=t0;S.xp=x0;hud()}
      S.kk={};kk();const c=KQ.q[0];S.kk[c.id]=[2,Date.now()-1];KQ.q=[c,c];S.xp=0;kkRate(2);if(S.xp!==2)bad.push('Karteikarten-XP fehlen');
      S.kk={};kkRate(2);if(S.xp!==2)bad.push('neue Karteikarte gibt XP');S.kk={};S.xp=x0}
     {S.xp=2500;$('rank').click();if(document.querySelectorAll('.rk').length!==RANKS.length||!/Profi/.test(document.querySelector('.rk.me').textContent))bad.push('Rang-Übersicht per Klick kaputt');S.xp=0}
