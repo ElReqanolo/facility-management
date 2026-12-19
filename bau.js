@@ -423,3 +423,42 @@ bau_huelle:`
 <h3>🧠 Geschosshöhen</h3>Lichte Höhe von Aufenthaltsräumen mind. <b>2,30 m</b> (LBO BW). Im Bürobau wächst die Geschosshöhe mit der Technik: wenig Installation 3,00–3,10 m · Installation 3,40 m · Lüftung 3,70 m · Großraum mit Kanälen 4,20 m. Grund ist der Platz für die abgehängte Decke.
 <h3>⚠️ Typische Fehler</h3><ul><li>Nur die 4 Wände als Hüllfläche gezählt.</li><li>„Großes A/V = gut“ – es ist umgekehrt: <b>klein</b> ist gut.</li></ul>`,
 }).forEach(([id,h])=>BAU_TOPICS.find(t=>t.id===id).lern=h);
+
+// ---------- Begriffe zum Eintippen (auch als Zuordnen/Ankreuzen): [Beschreibung, Begriff, weitere richtige Schreibweisen …] ----------
+const BAU_BEGR={
+ bau_plan:[['HOAI-Leistungsphase 1','Grundlagenermittlung'],['HOAI-Leistungsphase 3 (15 %)','Entwurfsplanung'],['HOAI-Leistungsphase 5, mit 25 % die zweitgrößte','Ausführungsplanung'],
+  ['HOAI-Leistungsphase 8, mit 32 % die größte','Objektüberwachung','Bauüberwachung'],['Linie im Bebauungsplan, an die gebaut werden muss','Baulinie'],
+  ['Linie im Bebauungsplan, die nicht überschritten werden darf','Baugrenze'],['Bauleitplan der Gemeinde mit den Bauflächen W, M, G, S','Flächennutzungsplan','FNP'],
+  ['Plan mit den Baugebieten WR, WA, MI, GE …','Bebauungsplan','B-Plan'],['Grundfläche geteilt durch Grundstücksfläche','Grundflächenzahl','GRZ'],['Geschossfläche aller Vollgeschosse geteilt durch Grundstücksfläche','Geschossflächenzahl','GFZ']],
+ bau_lbo:[['Gebäude über 22 m – immer ein Sonderbau','Hochhaus'],['Gebäudeklasse für freistehende Gebäude ≤ 7 m mit ≤ 2 Nutzungseinheiten (zusammen ≤ 400 m²)','GK 1','Gebäudeklasse 1','1'],
+  ['Gebäudeklasse wie GK 1, aber nicht freistehend','GK 2','Gebäudeklasse 2','2'],['Gebäudeklasse für Gebäude ≤ 13 m mit Nutzungseinheiten je ≤ 400 m²','GK 4','Gebäudeklasse 4','4'],
+  ['Feuerwehrgerät, von dem die 22-m-Grenze kommt (ca. 23 m)','Drehleiter'],['Feuerwehrgerät, von dem die 7-m-Grenze kommt (ca. 8 m)','Steckleiter'],
+  ['Gebäude mit besonderer Art oder Nutzung, z. B. Krankenhaus, Schule, Versammlungsstätte','Sonderbau','Sonderbauten']],
+ bau_wand:[['Gründung, die Lasten über Pfähle oder Senkkästen tief in den Boden leitet','Tiefgründung'],['Fundament unter Wänden','Streifenfundament'],
+  ['Fundament unter einer Stütze','Einzelfundament','Punktfundament'],['Frostfreie Gründungstiefe unter GOK','80 cm','0,8 m','80'],
+  ['Steinformat 240/115/71','Normalformat','NF'],['Steinformat 240/115/52','Dünnformat','DF'],['Grundmaß im Mauerwerksbau: 12,5 cm','Achtelmeter'],
+  ['Bauteil, das eine Öffnung gerade überbrückt','Sturz']],
+ bau_beton:[['Gemisch aus Gesteinskörnung, Wasser und Zement','Beton'],['Verbundstoff: Beton nimmt Druck, Stahl nimmt Zug auf','Stahlbeton'],
+  ['Folge zu geringer Betondeckung an der Bewehrung','Korrosion'],['Bauteil, das die Betondeckung der Bewehrung sichert','Abstandhalter'],
+  ['Decke aus reiner Stahlbetonplatte','Plattendecke'],['Decke aus Platte plus Balken bzw. Unterzügen','Plattenbalkendecke'],['Decke mit Installationsraum darüber für Lüftung und Leitungen','abgehängte Decke']],
+ bau_aw:[['Transportprozess durch die Wand aufgrund von Konzentrationsunterschieden','Diffusion'],['Dämmstoff EPS, umgangssprachlich','Styropor'],['Dämmstoff XPS, umgangssprachlich','Styrodur'],
+  ['Kurzform für Wärmedämmverbundsystem','WDVS'],['Äußere Mauerschale bei zweischaliger Wand','Verblender','Verblendmauerwerk','Vormauerschale'],
+  ['Nichttragende Innenwand aus Metallständerwerk und Gipskarton','Trockenbau','Trockenbauwand','Ständerwand'],['Mineralischer Dämmstoff aus aufgeschäumtem Glas','Schaumglas']],
+ bau_waerme:[['Wärmeübertragung durch Strömung in Gasen oder Flüssigkeiten','Konvektion'],['Wärmeübertragung von Molekül zu Molekül in festen Stoffen','Wärmeleitung','Leitung'],
+  ['Wärmeübertragung durch elektromagnetische Wellen, auch im Vakuum','Strahlung','Wärmestrahlung'],['Kennwert λ in W/(mK)','Wärmeleitfähigkeit'],
+  ['R = d/λ heißt …','Wärmedurchlasswiderstand'],['U = 1/R_T heißt …','Wärmedurchgangskoeffizient','U-Wert'],['Geringstmöglicher Wärmedurchlasswiderstand, bei dem die Nutzbarkeit noch gegeben ist','Mindestwärmeschutz']],
+ bau_feuchte:[['Thermische Schwachstelle mit erhöhtem Wärmeverlust, z. B. Außenecke','Wärmebrücke'],['Wärmebrücke, bei der eine kleine Innenfläche einer größeren Außenfläche gegenübersteht','geometrische Wärmebrücke','geometrisch'],
+  ['Wärmebrücke durch unterschiedliche Baustoffe, z. B. durchlaufende Balkonplatte','stoffliche Wärmebrücke','stofflich'],['Nachweisverfahren für den Feuchteschutz: kondensiert es, wo, wie viel?','Glaser-Verfahren','Glaserverfahren'],
+  ['Wasser, das bei Taupunktunterschreitung im Bauteil ausfällt','Tauwasser','Kondensat'],['Salzablagerungen an der Oberfläche durch gelöste Salze','Ausblühungen','Ausblühung'],['Temperatur, bei der Wasserdampf kondensiert','Taupunkt','Taupunkttemperatur']],
+ bau_schall:[['Mechanische Schwingungen eines elastischen Mediums im Hörbereich','Schall'],['Pegel bei ca. 130 dB','Schmerzschwelle'],['Pegel bei 0 dB','Hörschwelle'],
+  ['Vermögen eines Bauteils, Schall zu dämmen (R in dB)','Schalldämmmaß','Schalldämm-Maß'],['R′ inklusive Nebenwege heißt …','Bau-Schalldämm-Maß','Bauschalldämmmaß'],['Einheit des Schalldruckpegels','Dezibel','dB']],
+ bau_treppe:[['Schrittmaßregel 2s + a = …','63 cm','63'],['Treppe, die als Rettungsweg vorgeschrieben ist','notwendige Treppe'],['Maximale Neigung einer barrierefreien Rampe','6 %','6'],
+  ['Geländerhöhe bei Absturzhöhe bis 12 m','90 cm','90'],['Treppenform mit Stufen um eine Mittelsäule','Spindeltreppe'],['Absatz zwischen zwei Treppenläufen','Podest','Zwischenpodest']],
+ bau_dach:[['Obere waagerechte Kante des Steildachs','First'],['Untere Dachkante mit der Rinne','Traufe'],['Seitlicher Dachrand am Giebel','Ortgang'],
+  ['Einspringende Kante zwischen zwei Dachflächen','Kehle'],['Geneigte Außenkante, z. B. am Walmdach','Grat'],['Flachdach mit Dämmung über der Abdichtung','Umkehrdach'],
+  ['Unbelüftetes Flachdach mit Dampfsperre unter der Dämmung','Warmdach'],['Belüftetes Flachdach mit Luftschicht über der Dämmung','Kaltdach']],
+ bau_plaene:[['Waagerechter Schnitt ca. 1 m über dem Fußboden','Grundriss'],['Darstellung mit Maßen und Höhen in drei Ansichten','Dreitafelprojektion'],
+  ['Schraffur im Zickzack','Wärmedämmung','Dämmung'],['Höhenkote als schwarzes Dreieck','Rohbaumaß','Rohbau'],['Höhenkote als leeres Dreieck','Fertigmaß'],['Abkürzung BRH','Brüstungshöhe']],
+ bau_huelle:[['Wärmeübertragende Hüllfläche geteilt durch beheiztes Volumen','A/V-Verhältnis','A/V'],['Bauteil mit dem größten Anteil an den Energieverlusten im Bestand (25 %)','Außenwände','Außenwand'],
+  ['Mindestens lichte Höhe von Aufenthaltsräumen nach LBO BW','2,30 m','2,3 m','2,30','2,3'],['Raum über der abgehängten Decke für Leitungen','Installationsraum']]};
+begriffe(BAU_BEGR,BAU_TOPICS);

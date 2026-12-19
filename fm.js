@@ -2,7 +2,7 @@
 // nutzt de, tn, mc, mcq, QB, G, SUBJ aus index.html
 
 // Zuordnungsaufgabe: {Kategorie:[Beispiele]} → Beispiel ziehen, Kategorie wählen
-function cls(map,q,sol){const ks=Object.keys(map),k=pick(ks),it=pick(map[k]);return mc(q(it),k,ks.filter(x=>x!==k),sol?sol(k,it):`Richtig: <b>${k}</b>`)}
+function cls(map,q,sol){const ks=Object.keys(map),k=pick(ks),it=pick(map[k]);return withAlt(mc(q(it),k,ks.filter(x=>x!==k),sol?sol(k,it):`Richtig: <b>${k}</b>`),{match:()=>zuo(map,q('…')+'<br><span class="mut">Ordne jede Zeile richtig zu.</span>')})}
 
 const LM_SEQ=['Rahmenvereinbarung','Implementierung','Detailvereinbarung','Arbeitsvorbereitung','Leistungsfreigabe','Leistungserbringung','Leistungskontrolle','Leistungsdokumentation','Leistungsabnahme','Leistungsverwaltung','Leistungsverbesserung'];
 const LM_PH={
@@ -315,3 +315,55 @@ Achtung, Fallen: <b>Flächenmanagement</b> ist B (infrastrukturell), <b>DV-Diens
 <li>Für <b>Vermieter/Eigentümer</b>: Nebenkostenabrechnung, Mieterbetreuung, Leerstand, Verwaltung → <b>eigentumsorientiert</b>.</li></ul>
 <h3>🧠 Zahlen</h3>DIN 32736: 10 technische, <b>19</b> infrastrukturelle, 7 kaufmännische Services.`,
 }).forEach(([id,h])=>FM_TOPICS.find(t=>t.id===id).lern=h);
+
+// ---------- Begriffe zum Eintippen (auch als Zuordnen/Ankreuzen): [Beschreibung, Begriff, weitere richtige Schreibweisen …] ----------
+const FM_BEGR={
+ f_def:[['Norm, nach der FM Menschen, Orte und Prozesse in der gebauten Umgebung integriert, um Lebensqualität und Produktivität des Kerngeschäfts zu verbessern','ISO 41001'],
+  ['GEFMA-Richtlinie, nach der FM „aufeinander abgestimmte Tätigkeiten zum Leiten und Lenken von Facility Prozessen“ ist','GEFMA 650-2'],
+  ['Fremdvergabe einer Leistung an einen Dritten, wenn er sie bei gleichem Niveau günstiger oder bei gleichen Kosten besser erbringt','Outsourcing'],
+  ['Die wertschöpfenden Hauptprozesse eines Unternehmens, die FM unterstützt','Kerngeschäft','Kernprozesse','Kerngeschäftsprozesse'],
+  ['Gegenstand des FM neben den Serviceprozessen','Infrastruktursysteme','Infrastruktursystem']],
+ f_beruf:[['Verantwortungsebene meist der Geschäftsleitung: unternehmensweite Prozessverantwortung, Standards, Betreiberverantwortung','strategische Ebene','strategisch'],
+  ['Verantwortungsebene, die plant, organisiert, steuert und kontrolliert, aber nicht selbst ausführt','taktische Ebene','taktisch'],
+  ['Verantwortungsebene, auf der die Facility Services erbracht werden (Reinigung, Winterdienst, Catering …)','operative Ebene','operativ'],
+  ['Rolle im Interaktionsmodell, die die Leistung beschafft','Auftraggebende','Auftraggeber'],
+  ['Rolle im Interaktionsmodell, die die Leistung bezieht – alle anwesenden Personen','Nutzende','Nutzer'],
+  ['Arbeitsform, bei der Mitarbeitende je nach Tätigkeit den passenden Arbeitsplatz wählen','Activity-Based Working']],
+ f_modell:[['Planungsrichtung im FM-Modell von der Strategie über die Taktik zur operativen Ausführung','top-down'],
+  ['Richtung der Serviceplanung, bei der Daten zu Zustand und Nutzerwünschen von unten zurückkommen','bottom-up'],
+  ['Der wertschöpfende der beiden Hauptteile im FM-Modell nach DIN EN 15221','Kerngeschäftsprozess','Kerngeschäft'],
+  ['Der unterstützende der beiden Hauptteile im FM-Modell nach DIN EN 15221','FM-Prozess'],
+  ['Ebene, die Projekte, Vereinbarungen und Dienstleister führt sowie Richtlinien und Budgets vermittelt','Taktik','taktische Ebene']],
+ f_hist:[['Phase I nach GEFMA 650-2: der Auftraggeber fordert nur einzelne Dienste','Gebäudedienste','Gebäudedienst'],
+  ['Phase II nach GEFMA 650-2: der Auftraggeber fordert Resultate','Gebäudemanagement'],
+  ['Phase III nach GEFMA 650-2: der Auftraggeber fordert Problemlösungen','Facility Management','FM'],
+  ['Ergebnis des Facility Prozesses, z. B. Funktionsfähigkeit und Verfügbarkeit','Facility Produkt'],
+  ['Prozesse plus Management ergeben ein …','FM-System'],
+  ['Managementmodell, aus dem die Entwicklung zum FM abgeleitet wird','St. Galler Managementmodell','St. Galler Modell'],
+  ['GEFMA-Richtlinie mit dem FM-spezifischen Qualitätsmanagement','GEFMA 700']],
+ f_gm:[['Bündel aus TGM, IGM und KGM auf dem Fundament Flächenmanagement','Gebäudemanagement','GM'],
+  ['Unterschied 1 zwischen FM und GM: FM überspannt alle Lebenszyklusphasen','Zeithorizont'],
+  ['Unterschied 2 zwischen FM und GM: FM beinhaltet normative und strategische Führung','Organisationshorizont'],
+  ['Prinzip: Nutzen ist fest vorgegeben, die Kosten sollen möglichst gering sein','Minimalprinzip'],
+  ['Prinzip: Kosten sind fest vorgegeben, der Nutzen soll möglichst groß sein','Maximalprinzip'],
+  ['Die Basis, auf der TGM, IGM und KGM stehen','Flächenmanagement']],
+ f_lm:[['Modell, das beschreibt, WAS zu tun ist','Leistungsmodell'],
+  ['Modell, das beschreibt, WER welche Verantwortung trägt','Funktionsmodell'],
+  ['Phase des Leistungsmodells mit den Fragen „Was, wie viel, wann?“','Input-Phase','Input'],
+  ['Phase des Leistungsmodells, in der reflektiert, optimiert, intensiviert oder abbestellt wird','Output-Phase','Output'],
+  ['Schleife von der Leistungskontrolle zurück zur Leistungserbringung','Leistungskorrekturschleife'],
+  ['Erster Schritt der Leistungserbringungsphase','Rahmenvereinbarung'],
+  ['Letzter Schritt der Leistungserbringungsphase','Leistungsverbesserung']],
+ f_fun:[['Funktion mit Organisationsverantwortung, die die Ressourcenverfügbarkeit sicherstellt','FRM','Facility Resource Management'],
+  ['Funktion mit Leistungsverantwortung (Dienstleistungssteuerung), die die Bedarfserfüllung sicherstellt','FPM','Facility Performance Management'],
+  ['Funktion mit Objektverantwortung, die die Betreiberpflichten wahrnimmt','FOM','Facility Object Management','Objektmanagement'],
+  ['Funktion mit Auftragsverantwortung – die erste Managementebene','FSM','Facility Services Management'],
+  ['Ausführungsebene, keine Managementebene','FS','Facility Services'],
+  ['Pflicht, die nach dem Funktionsmodell beim FOM liegt','Betreiberpflichten','Betreiberpflicht']],
+ f_din:[['Gruppe A der DIN 32736','Technische Facility Services','Technische FS','technisch'],
+  ['Gruppe B der DIN 32736','Infrastrukturelle Facility Services','Infrastrukturelle FS','infrastrukturell'],
+  ['Gruppe C der DIN 32736','Kaufmännische Facility Services','Kaufmännische FS','kaufmännisch'],
+  ['DIN 32736, Gruppe B: Hausmeister-, Reinigungs- und Winterdienste gehören zu den … Facility Services','infrastrukturellen','infrastrukturell','Infrastrukturelle Facility Services'],
+  ['DIN 32736, Gruppe C: Vertragsmanagement und Objektbuchhaltung gehören zu den … Facility Services','kaufmännischen','kaufmännisch','Kaufmännische Facility Services'],
+  ['DIN 32736, Gruppe A: Warten, Inspizieren und Instandsetzen gehören zu den … Facility Services','technischen','technisch','Technische Facility Services']]};
+begriffe(FM_BEGR,FM_TOPICS);
