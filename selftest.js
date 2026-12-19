@@ -84,7 +84,7 @@ const {chromium}=require('playwright');
      const id=fach().topics()[0].id,o=S.t[id];S.t[id]={ok:4};S.streak=0;start(id);const g=cur.g;
      if(g.choices){cur.sel=g.correct;S.xp=0;check();if(S.xp!==10+1+25)bad.push('Sterne-Bonus kaputt: '+S.xp)}S.t[id]=o;
      // Ton: jede richtige Antwort klingt, Serien-Meilensteine (5, 10, …) und Level-up haben einen eigenen Ton
-     {const T=[],o=window.sfx,s0=S.streak,id=fach().topics()[0].id,t0=S.t[id],ok=()=>{const g=cur.g;if(g.choices)cur.sel=g.correct;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];if('a' in f)el.value=String(f.a).replace('.',',')});else cur.click=g.click;check()};
+     {const T=[],o=window.sfx,s0=S.streak,id=fach().topics()[0].id,t0=S.t[id],ok=()=>{const g=cur.g;if(g.text)$('tin').value=g.text.show;else if(g.match)cur.mt=g.match.a.slice();else if(g.choices)cur.sel=g.correct;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];if('a' in f)el.value=String(f.a).replace('.',',')});else cur.click=g.click;check()};
       window.sfx=k=>T.push(k);S.xp=xpFor(50);S.streak=0;hud();document.querySelector(".lvlup")?.remove();T.length=0;for(let i=0;i<10;i++){start(id);ok()}
       if(T.join()!=='ok,ok,ok,ok,streak,ok,ok,ok,ok,streak')bad.push('Richtig-Ton falsch: '+T.join());
       T.length=0;S.xp=xpFor(lvlOf()+1)-1;hud();start(id);ok();if(T.join()!=='level')bad.push('Level-up-Ton falsch: '+T.join());
