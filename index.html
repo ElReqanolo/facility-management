@@ -555,6 +555,23 @@ button.sec[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 
 .rk.me{background:none;color:var(--ink);box-shadow:inset 3px 0 0 var(--pri);transform:none;padding-left:1rem}
 .rk.me small{color:var(--mut)}.rk.me .rks-s{color:var(--pri)}.rk.me .rke{animation:none}
 .rkp{background:var(--line);height:2px}.rkp i{background:var(--ink)}
+/* Begriff eintippen & Zuordnen */
+.tin input{width:min(100%,26rem);font:inherit;font-size:1.05rem;padding:.55rem .2rem;border:0;border-bottom:2px solid var(--line);background:none;color:var(--ink)}
+.tin input:focus{border-color:var(--ink)}
+.mt{border-top:1px solid var(--line)}
+.mleg{margin:.7rem 0;padding:0;list-style:none;display:grid;gap:.3rem}.mleg b{display:inline-block;width:1.7rem;color:var(--acc)}
+.mrow{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--line);transition:padding .25s,box-shadow .25s}
+.mq{flex:1 1 15rem}
+.mopt{display:flex;flex-wrap:wrap;gap:.35rem}
+button.mo{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);padding:.42rem .85rem;font-weight:550;min-width:2.6rem}
+button.mo:hover{background:var(--soft);color:var(--ink);transform:none;box-shadow:inset 0 0 0 1.5px var(--pri)}
+button.mo.sel{background:var(--pri);color:#fff;box-shadow:none}
+button.mo:disabled{cursor:default;transform:none}
+.mrow.good,.mrow.bad{padding-left:.8rem}.mrow.good{box-shadow:inset 2px 0 0 var(--ok)}.mrow.bad{box-shadow:inset 2px 0 0 var(--bad)}
+button.mo.right{box-shadow:inset 0 0 0 2px var(--ok)}
+.mrow.bad button.mo.sel{background:var(--bad)}
+.mrow.given button.mo.sel{background:var(--gold);color:#121318}
+.arten{margin-top:1.4rem;font-size:.92rem}.arten summary{cursor:pointer;color:var(--mut)}.arten .pts{margin:.7rem 0 .3rem}
 </style>
 </head>
 <body>
@@ -584,10 +601,69 @@ const tn=(x,d=2)=>de(x,d).replace(/,/g,'{,}');
 const DECK={};
 function mcq(k){
   if(!DECK[k]||!DECK[k].length)DECK[k]=shuffle(QB[k].map((_,i)=>i));
-  const [q,r,w,ex]=QB[k][DECK[k].pop()],ch=shuffle([r,...w]);
-  return{q,choices:ch,correct:ch.indexOf(r),sol:`Richtig: <b>${r}</b>${ex?'<br>'+ex:''}`};
+  const [q,r,w,ex]=QB[k][DECK[k].pop()],ch=shuffle([r,...w]),sol=`Richtig: <b>${r}</b>${ex?'<br>'+ex:''}`;
+  return withAlt({q,choices:ch,correct:ch.indexOf(r),sol},{text:txtOK(q,r,w)&&(()=>txt(q,r,w,sol)),match:qbPool(k).length>=3&&(()=>qbMatch(k))});
 }
 function mc(q,r,w,sol){const ch=shuffle([r,...w]);return{q,choices:ch,correct:ch.indexOf(r),sol}}
+// ---------- Aufgabenarten ----------
+// mc = ankreuzen · text = Begriff eintippen · match = zuordnen · rechnen = Zahlen eintippen · klick = Punkt anklicken
+// Ein Generator liefert eine Aufgabe; g.alt kann dieselbe Frage als andere Art anbieten ({text:()=>…, match:()=>…}).
+const ARTEN={mc:'☑️ Ankreuzen',text:'⌨️ Begriff eintippen',match:'🔗 Zuordnen',rechnen:'🔢 Rechnen',klick:'🎯 Punkt anklicken'};
+const artOf=g=>g.text?'text':g.match?'match':g.fields?'rechnen':g.choices?'mc':'klick';
+const plain=s=>String(s).replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim();
+// Vergleichsform: klein, ohne Akzente, ohne Artikel vorn, nur Buchstaben und Ziffern
+const norm=s=>plain(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/^(der|die|das|ein|eine|einen|den|dem)\s+/,'').replace(/[^a-z0-9]/g,'');
+function lev(a,b){if(a===b)return 0;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const tolOf=s=>s.length<5?0:s.length<9?1:2;   // erlaubte Tippfehler
+// Antwortvarianten: „A / B“, „A bzw. B“, „A (B)“ → jede Schreibweise zählt
+function variants(r){const v=new Set([plain(r)]);plain(r).split(/\s+\/\s+|\s+bzw\.\s+/).forEach(x=>{v.add(x);const m=x.match(/^(.*?)\s*\((.*)\)\s*$/);if(m){v.add(m[1]);v.add(m[2])}});
+  return [...v].map(x=>x.replace(/[„“”"']/g,'').trim()).filter(x=>norm(x).length>=2)}
+// Prüft eine getippte Antwort: 1 = exakt, 2 = mit kleinem Tippfehler, 0 = falsch, null = leer
+function txtCheck(inp,t){const x=norm(inp);if(!x)return null;const A=t.a.map(norm);if(A.includes(x))return 1;
+  const W=t.w.flatMap(variants),Wn=W.map(norm),dW=Math.min(99,...Wn.map(w=>lev(x,w)));if(Wn.includes(x))return 0;
+  for(const a of A){const d=lev(x,a);if(d<=tolOf(a)&&d<dW)return 2}
+  // einzelnes Schlüsselwort der Antwort reicht, wenn es in keiner falschen Antwort vorkommt („Funktionale“ für „Funktionale Organisation“)
+  const ww=new Set(W.flatMap(w=>w.split(/[\s\-–\/]+/)).map(norm));
+  for(const a of t.a)for(const w of a.split(/[\s\-–\/]+/).map(norm))if(w.length>=6&&!ww.has(w)&&lev(x,w)<=tolOf(w))return 2;
+  return 0}
+const NEG=/(^|[^a-zäöüß])(nicht|kein|keine|keinen|keiner|falsch|nie)([^a-zäöüß]|$)/i,STMT=/welche aussage|trifft (nicht )?zu|stimmt|richtig\?|was gilt/i;
+// Taugt eine Ankreuzfrage zum Eintippen? Kurzer Begriff, keine Verneinung, keine Aussagen-Auswahl
+const txtOK=(q,r,w)=>{const p=plain(r);return !w.some(x=>norm(x)===norm(r))&&p.length<=32&&p.split(/\s+/).length<=3&&!/[,;:]/.test(p)&&/[a-zäöüß]{3}/i.test(p)&&!NEG.test(plain(q))&&!STMT.test(plain(q))};
+function txt(q,r,w,sol){return{q,text:{a:variants(r),show:plain(r),w:w.map(plain)},sol}}
+// Zuordnen aus {Kategorie:[Beispiele]}: bis zu 4 Kategorien, 4 Beispiele aus mindestens 2 davon
+function zuo(map,q){const ks=Object.keys(map).filter(k=>map[k].length);if(ks.length<2)return null;const C=shuffle(ks).slice(0,4).sort((x,y)=>ks.indexOf(x)-ks.indexOf(y)),cnt={};
+  for(const k of ks)for(const it of map[k])cnt[it]=(cnt[it]||0)+1;   // Beispiele in mehreren Kategorien wären mehrdeutig
+  const pool=C.flatMap((k,j)=>map[k].filter(it=>cnt[it]===1).map(it=>[it,j]));if(new Set(pool.map(p=>p[1])).size<2)return null;
+  let it;for(let i=0;i<20;i++){it=shuffle(pool).slice(0,Math.min(4,pool.length));if(new Set(it.map(p=>p[1])).size>=2)break}
+  return{q:q||'Ordne jeden Begriff der richtigen Kategorie zu.',match:{l:it.map(p=>p[0]),r:C,a:it.map(p=>p[1])},sol:it.map(p=>`${p[0]} → <b>${C[p[1]]}</b>`).join('<br>')}}
+// Zuordnen aus einer Fragenbank: 3–4 Fragen mit verschiedenen Antworten, jede Antwort einer Frage zuordnen
+const QBM={};
+function qbPool(k){return QBM[k]??=QB[k].filter(([q,r])=>plain(r).length<=48&&!NEG.test(plain(q))&&!STMT.test(plain(q)))}
+function qbMatch(k){const P=shuffle(qbPool(k)),it=[],seen=new Set();for(const x of P){const n=norm(x[1]);if(!seen.has(n)){seen.add(n);it.push(x)}if(it.length===4)break}
+  if(it.length<3)return null;const r=shuffle(it.map(x=>x[1]));
+  return{q:'Welche Antwort gehört zu welcher Frage? Ordne zu.',match:{l:it.map(x=>x[0]),r,a:it.map(x=>r.indexOf(x[1]))},sol:it.map(([q,r,,ex])=>`${q} → <b>${r}</b>${ex?`<br><span class="mut">${ex}</span>`:''}`).join('<br><br>')}}
+const withAlt=(g,alt)=>{for(const k in alt)if(!alt[k])delete alt[k];if(Object.keys(alt).length)g.alt=alt;return g};
+// Welche Arten kann ein Thema liefern? (Stichprobe, pro Thema gemerkt)
+const ARTC={};
+function artenVon(t){if(ARTC[t.id])return ARTC[t.id];const s=new Set();for(const x of t.gens)for(let i=0;i<4;i++){const g=G[x]();s.add(artOf(g));for(const a in g.alt||{})s.add(a)}
+  return ARTC[t.id]=Object.keys(ARTEN).filter(a=>s.has(a))}
+const artAn=a=>!(S.ax||[]).includes(a);
+// Begriffe je Thema: {Themen-ID:[[Beschreibung, Begriff, weitere richtige Schreibweisen …], …]}
+// → Aufgabe „Begriff eintippen“; dieselbe Frage gibt es auch zum Ankreuzen und als Zuordnen mehrerer Begriffe
+function begriffe(B,T){for(const t of T){const L=B[t.id];if(!L||L.length<4)continue;const k='bg_'+t.id,num=s=>/\d/.test(s);
+  G[k]=()=>{const [d,w,...v]=pick(L),o=[...new Set(L.map(x=>x[1]).filter(x=>norm(x)!==norm(w)))],q=`${d}<div class="mut">Welcher Begriff ist gemeint?</div>`,sol=`Gesucht: <b>${w}</b>${v.length?` <span class="mut">(auch richtig: ${v.join(', ')})</span>`:''}`,same=o.filter(x=>num(x)===num(w));
+    return withAlt({q,text:{a:[...variants(w),...v],show:w,w:o},sol},{mc:same.length>=2&&(()=>mc(q,w,shuffle(same).slice(0,3),sol)),
+      match:()=>{const seen=new Set(),it=shuffle(L).filter(x=>!seen.has(norm(x[1]))&&seen.add(norm(x[1]))).slice(0,4),r=shuffle(it.map(x=>x[1]));
+        return{q:'Welcher Begriff passt zu welcher Beschreibung? Ordne zu.',match:{l:it.map(x=>x[0]),r,a:it.map(x=>r.indexOf(x[1]))},sol:it.map(x=>`${x[0]} → <b>${x[1]}</b>`).join('<br>')}}})};
+  t.gens.push(k,k)}}
+// Neue Aufgabe für Thema t. Beim normalen Üben nur die eingeschalteten Arten, im Boss-Kampf und in der Prüfung alle.
+// Erst die Art wählen (Ankreuzen halb so oft wie die anderen), dann eine passende Aufgabe suchen.
+function gen(t,alle){const K=artenVon(t).filter(a=>alle||artAn(a)),W=K.map(a=>a==='mc'?.5:1);let z=Math.random()*W.reduce((s,w)=>s+w,0),want=K[K.length-1];
+  for(let i=0;i<K.length;i++)if((z-=W[i])<0){want=K[i];break}
+  for(let i=0;want&&i<60;i++){const g=G[pick(t.gens)]();if(artOf(g)===want)return g;if(g.alt&&g.alt[want]){const h=g.alt[want]();if(h)return h}}
+  for(let i=0;i<60;i++){const g=G[pick(t.gens)](),o=[artOf(g),...Object.keys(g.alt||{})].filter(a=>alle||artAn(a));
+    if(o.length){const a=pick(o),h=a===artOf(g)?g:g.alt[a]();if(h)return h}}
+  return null}
 // Formelsammlung eines Themas: FS([Bezeichnung, Formel], …)
 const FS=(...r)=>`<table class="h fs">${r.map(([n,f])=>`<tr><td>${n}</td><td>${f}</td></tr>`).join('')}</table>`;
 const md=(x,m)=>((x%m)+m)%m;
@@ -943,6 +1019,8 @@ function logQ(ok){const g=cur.g,t=cur.t,e={id:t.id,ok,q:g.q,sol:g.sol};
   if(g.fields){const v=[...document.querySelectorAll('.fields input')].map(i=>i.value.trim());
     e.dein=g.fields.map((f,i)=>`$${f.l}=$ ${escH(v[i]||'–')}`).join(' · ');
     e.richtig=g.check||g.fields.some(f=>!('a' in f))?'siehe Lösungsweg (mehrere Lösungen möglich)':g.fields.map(f=>`$${f.l}=$ ${zahl(f.a)}`).join(' · ')}
+  else if(g.text){e.dein=escH($('tin').value.trim()||'–');e.richtig=escH(g.text.show)}
+  else if(g.match){const m=g.match,z=k=>m.l.map((x,i)=>`${x} → <b>${m.r[k[i]]??'–'}</b>`).join('<br>');e.dein=z(cur.mt);e.richtig=z(m.a)}
   else if(g.choices){e.dein=g.choices[cur.sel];e.richtig=g.choices[g.correct]}
   else{const z=([x,y])=>x+(y<0?' − ':' + ')+Math.abs(y)+'i';e.dein='Punkt '+z(cur.click);e.richtig='Punkt '+z(g.click)}
   return e}
@@ -959,39 +1037,49 @@ function next(){
   if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0,bonus=win?50+(cur.lives===cur.max?50:0):0;addXP(bonus);if(cur.score>(S[recK()]||0))S[recK()]=cur.score;save();if(win)confetti();sfx(win?'win':'lose');
     return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p>${bonus?`<p><b>+${bonus} XP Boss-Bonus</b>${cur.lives===cur.max?' (ohne ein Leben zu verlieren!)':''}</p>`:''}<div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="pruefung()">📝 Prüfungsmodus</button><button class="sec" onclick="home()">Themen</button></div>${auswertung(cur.log,true)}${rueckblick(cur.log)}</div>`)}
   if(cur.exam&&cur.n>=cur.plan.length)return pEnde();
-  const T=fach().topics(),t=cur.exam?T.find(x=>x.id===cur.plan[cur.n]):cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
-  cur.g=g;cur.t=t;cur.tries=0;cur.done=false;cur.sel=null;cur.click=null;cur.n++;
+  const T=fach().topics(),t=cur.exam?T.find(x=>x.id===cur.plan[cur.n]):cur.boss?pick(T):T.find(x=>x.id===cur.id);let g=gen(t,cur.boss||cur.exam),nur='';if(!g){g=gen(t,true);nur='In diesem Thema gibt es keine Aufgaben der gewählten Arten, deshalb kommt eine andere Art.'}
+  cur.g=g;cur.t=t;cur.tries=0;cur.done=false;cur.sel=null;cur.click=null;cur.typo=false;cur.tipT=0;cur.mt=g.match?g.match.l.map(()=>null):null;cur.n++;
   let inp='';
   if(g.fields)inp=`<div class="fields">${g.fields.map((f,i)=>`<label>$${f.l}=$ <input data-i="${i}" autocomplete="off" aria-label="${f.l.replace(/[\\${}]/g,'')}"></label>`).join('')}</div>`;
+  else if(g.text)inp=`<div class="tin"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Begriff eintippen" aria-label="Deine Antwort"></div>`;
+  else if(g.match)inp=mtHtml(g.match);
   else if(g.choices)inp=`<div class="choices">${g.choices.map((c,i)=>`<button class="ch" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>`;
   else inp=gaussSvg('gz')+'<div class="mut" id="gzs" aria-live="polite"></div>';
   show(`<div class="card" id="qc">${back()}<div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:cur.exam?` · Prüfung ${cur.n}/${cur.plan.length}`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(cur.max-cur.lives)}</div>`:''}
   <div class="q">${g.q}</div>${inp}
-  <div class="row"><button id="chk">Prüfen</button>${cur.boss||cur.exam?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${!cur.exam&&S.tip>0&&(g.choices||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="tip">💡 Tipp (${S.tip})</button>`:''}${!cur.exam&&S.skip>0?`<button class="sec" id="skp">⏭️ Überspringen (${S.skip})</button>`:''}</div>
-  <div class="fb" id="fb" role="status"></div><div id="sol"></div></div>`);
+  <div class="row"><button id="chk">Prüfen</button>${cur.boss||cur.exam?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${!cur.exam&&S.tip>0&&(g.choices||g.text||g.match||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="tip">💡 Tipp (${S.tip})</button>`:''}${!cur.exam&&S.skip>0?`<button class="sec" id="skp">⏭️ Überspringen (${S.skip})</button>`:''}</div>
+  <div class="fb" id="fb" role="status"></div><div id="sol"></div>${cur.boss||cur.exam?'':artenHtml(t)}</div>`);
   document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ch').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');cur.sel=+b.dataset.i});
+  document.querySelectorAll('.mo').forEach(b=>b.onclick=()=>mtSet(+b.dataset.i,+b.dataset.j));
+  document.querySelectorAll('.arten input').forEach(b=>b.onchange=()=>artSet(b));
+  if(nur){$('fb').className='fb ok';$('fb').textContent=nur}
   const svg=$('gz');if(svg)svg.onclick=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),o=svg.viewBox.baseVal.width/2;
     mark(Math.round((q.x-o)/30),Math.round((o-q.y)/30))};
   if(svg)svg.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const c=cur.click||[0,0];mark(c[0]+d[0],c[1]+d[1])};
   $('chk').onclick=check;if($('tip'))$('tip').onclick=useTip;if($('skp'))$('skp').onclick=useSkip;if($('solb'))$('solb').onclick=()=>finish(false);
-  const f=document.querySelector('.fields input');if(f)f.focus();
+  const f=document.querySelector('.fields input,#tin');if(f)f.focus();
 }
 function mark(x,y){const o=$('gz').viewBox.baseVal.width/2,R=o/30-1,m=$('gzm');x=Math.max(-R,Math.min(R,x));y=Math.max(-R,Math.min(R,y));cur.click=[x,y];
   m.setAttribute('cx',o+x*30);m.setAttribute('cy',o-y*30);m.setAttribute('visibility','visible');$('gzs').textContent='Gewählt: '+x+(y<0?' − ':' + ')+Math.abs(y)+'i'}
 const jokerFields=()=>cur.g.fields.map((f,i)=>[f,document.querySelector(`.fields input[data-i="${i}"]`)]).filter(([f,el])=>'a' in f&&!el.readOnly&&!close(parseNum(el.value),f.a,f.mod,f.tol));
 const jokerWrong=()=>[...document.querySelectorAll('.ch')].filter(b=>+b.dataset.i!==cur.g.correct&&!b.disabled);
-function jokerFits(){return !cur.done&&(cur.g.choices?jokerWrong().length>0:cur.g.fields?jokerFields().length>0:false)}
+const jokerMatch=()=>cur.g.match.a.map((_,i)=>i).filter(i=>cur.mt[i]!==cur.g.match.a[i]&&!$('mr'+i).classList.contains('given'));
+function jokerFits(){return !cur.done&&(cur.g.choices?jokerWrong().length>0:cur.g.fields?jokerFields().length>0:cur.g.text?!cur.tipT:cur.g.match?jokerMatch().length>1:false)}
 function useTip(){if(!S.tip||!jokerFits())return;
   if(cur.g.choices){const w=shuffle(jokerWrong());w.slice(0,Math.max(1,Math.floor(w.length/2))).forEach(b=>{b.disabled=true;b.classList.add('gone');b.classList.remove('sel');b.setAttribute('aria-pressed','false');if(cur.sel===+b.dataset.i)cur.sel=null})}
+  else if(cur.g.text){const w=cur.g.text.show,el=$('tin');el.value=w.slice(0,Math.max(1,Math.ceil(w.length/3)));cur.tipT=1}
+  else if(cur.g.match){const i=pick(jokerMatch()),r=$('mr'+i);mtSet(i,cur.g.match.a[i]);r.classList.add('given');r.querySelectorAll('.mo').forEach(b=>b.disabled=true)}
   else{const [f,el]=jokerFields()[0];el.value=String(Math.round(f.a*1000)/1000).replace('.',',');el.readOnly=true;el.classList.add('given')}
   S.tip--;cur.tries=Math.max(cur.tries,1);save();hud();   // Treffer mit Tipp zählt wie zweiter Versuch: halbe XP
   const b=$('tip');if(S.tip>0&&jokerFits())b.textContent=`💡 Tipp (${S.tip})`;else{b.remove();$('chk').focus()}
-  $('fb').className='fb ok';$('fb').textContent=cur.g.choices?'💡 Tipp: falsche Antworten sind ausgeblendet.':'💡 Tipp: ein Wert ist eingetragen.'}
+  $('fb').className='fb ok';$('fb').textContent=cur.g.choices?'💡 Tipp: falsche Antworten sind ausgeblendet.':cur.g.text?'💡 Tipp: der Anfang des Begriffs steht im Feld.':cur.g.match?'💡 Tipp: eine Zuordnung ist eingetragen.':'💡 Tipp: ein Wert ist eingetragen.';if(cur.g.text)$('tin').focus()}
 // Überspringen: neue Aufgabe auf demselben Platz (Boss: zählt nicht als Aufgabe, kostet kein Leben), Serie bleibt
-function useSkip(){if(cur.done||!S.skip)return;S.skip--;save();cur.n--;next();$('fb').className='fb ok';$('fb').textContent='⏭️ Übersprungen – hier ist eine neue Aufgabe.';if(!document.querySelector('.fields input'))$('chk').focus()}
+function useSkip(){if(cur.done||!S.skip)return;S.skip--;save();cur.n--;next();$('fb').className='fb ok';$('fb').textContent='⏭️ Übersprungen – hier ist eine neue Aufgabe.';if(!document.querySelector('.fields input,#tin'))$('chk').focus()}
 function correct(g){
   if(g.fields){const v=[...document.querySelectorAll('.fields input')].map(i=>parseNum(i.value));if(v.some(isNaN))return null;
     return g.check?g.check(v):g.fields.every((f,i)=>close(v[i],f.a,f.mod,f.tol))}
+  if(g.text){const r=txtCheck($('tin').value,g.text);cur.typo=r===2;return r===null?null:r>0}
+  if(g.match)return cur.mt.includes(null)?null:cur.mt.every((j,i)=>j===g.match.a[i]);
   if(g.choices)return cur.sel===null?null:cur.sel===g.correct;
   return cur.click?cur.click[0]===g.click[0]&&cur.click[1]===g.click[1]:null}
 function check(){
@@ -1000,25 +1088,37 @@ function check(){
   if(ok===null){fb.className='fb bad';fb.textContent='Bitte erst alles ausfüllen (gültige Zahlen) bzw. etwas auswählen.';return}
   cur.tries++;foAct();
   if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak;const gain=(cur.tries===1?10:5)+Math.min(S.streak,10);addXP(gain);const st=S.t[cur.t.id]=S.t[cur.t.id]||{ok:0};st.ok++;const sb={5:25,15:50,30:100}[st.ok]||0;addXP(sb);cur.score++;if(cur.log)cur.log.push(logQ(true));save();confetti();reward(gain+sb);
-    fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;finish(true)}
+    fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}${sb?` · ${stars(st.ok)} erreicht: +${sb} XP`:''}`;if(cur.typo)fb.innerHTML+=`<br>Kleiner Tippfehler, richtig geschrieben: <b>${escH(cur.g.text.show)}</b>`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
     if(cur.log)cur.log.push(logQ(false));
     if(cur.exam){fb.innerHTML='<b>Leider falsch.</b> Schau dir den Lösungsweg an:';finish(false)}
     else if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(cur.max-1-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
     else if(cur.tries>=2){fb.innerHTML='<b>Nicht ganz.</b> Schau dir den Lösungsweg an:';finish(false)}
-    else fb.innerHTML='<b>Noch nicht richtig.</b> Versuch es nochmal oder lass dir die Lösung zeigen.'}
+    else fb.innerHTML='<b>Noch nicht richtig.</b> '+(cur.g.match?`${cur.mt.filter((j,i)=>j===cur.g.match.a[i]).length} von ${cur.mt.length} Zuordnungen stimmen. `:'')+'Versuch es nochmal oder lass dir die Lösung zeigen.'}
 }
-function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='<b>Lösungsweg:</b><br>'+cur.g.sol;tex(s);hud();$('chk').textContent='Weiter ➜';if($('solb'))$('solb').remove();for(const x of ['tip','skp'])if($(x))$(x).remove();$('chk').focus()}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a')){e.preventDefault();check()}});
+function mtHtml(m){const kurz=m.r.every(c=>plain(c).length<=26),L='ABCD';
+  return`<div class="mt">${kurz?'':`<ol class="mleg">${m.r.map((c,j)=>`<li><b>${L[j]}</b> ${c.startsWith(L[j]+' – ')?c.slice(4):c}</li>`).join('')}</ol>`}${m.l.map((x,i)=>`<div class="mrow" id="mr${i}"><div class="mq">${x}</div><div class="mopt" role="group" aria-label="Zuordnung ${i+1}">${m.r.map((c,j)=>`<button class="mo" data-i="${i}" data-j="${j}" aria-pressed="false"${kurz?'':` aria-label="${L[j]}: ${escH(plain(c))}"`}>${kurz?c:L[j]}</button>`).join('')}</div></div>`).join('')}</div>`}
+function mtSet(i,j){if(cur.done)return;cur.mt[i]=j;document.querySelectorAll(`#mr${i} .mo`).forEach(b=>{const on=+b.dataset.j===j;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})}
+// nach dem Auflösen: Zeilen grün/rot, richtige Kategorie umrandet
+function ansShow(){const g=cur.g;if(g.text&&$('tin'))$('tin').readOnly=true;
+  if(g.match)g.match.a.forEach((a,i)=>{const r=$('mr'+i);if(!r)return;r.classList.add(cur.mt[i]===a?'good':'bad');r.querySelectorAll('.mo').forEach(b=>{b.disabled=true;if(+b.dataset.j===a)b.classList.add('right')})})}
+function artenHtml(t){const A=artenVon(t);if(A.length<2)return'';
+  return`<details class="arten"${cur.artOpen?' open':''}><summary>⚙️ Aufgabenarten</summary><div class="pts">${A.map(a=>`<label><input type="checkbox" value="${a}"${artAn(a)?' checked':''}> ${ARTEN[a]}</label>`).join('')}</div><p class="mut" id="artinfo" role="status">Gilt fürs Üben in allen Themen. Im Boss-Kampf und in der Prüfung kommen immer alle Arten.</p></details>`}
+function artSet(el){const A=artenVon(cur.t),ax=new Set(S.ax||[]);el.checked?ax.delete(el.value):ax.add(el.value);
+  if(!A.some(a=>!ax.has(a))){el.checked=true;$('artinfo').textContent='Mindestens eine Art muss eingeschaltet bleiben.';return}
+  S.ax=[...ax];save();
+  if(!cur.done&&!cur.tries&&!artAn(artOf(cur.g))){cur.artOpen=true;cur.n--;next();cur.artOpen=false;const b=document.querySelector(`.arten input[value="${el.value}"]`);if(b)b.focus()}}
+function finish(){cur.done=true;ansShow();const s=$('sol');s.className='sol';s.innerHTML='<b>Lösungsweg:</b><br>'+cur.g.sol;tex(s);hud();$('chk').textContent='Weiter ➜';if($('solb'))$('solb').remove();for(const x of ['tip','skp'])if($(x))$(x).remove();$('chk').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a,.arten')){e.preventDefault();check()}});
 addEventListener('load',()=>{subjects();intro()});
 addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');c.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-6+'deg');c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*6+'deg')},{passive:true});   // Lichtkegel auf Karten   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
 </script>
 <script src="mathe.js?v=8"></script>
-<script src="bwl.js?v=5"></script>
-<script src="bau.js?v=5"></script>
-<script src="fm.js?v=5"></script>
-<script src="steuer.js?v=1"></script>
+<script src="bwl.js?v=6"></script>
+<script src="bau.js?v=6"></script>
+<script src="fm.js?v=6"></script>
+<script src="steuer.js?v=2"></script>
 <script src="podcast.js?v=3"></script>
 </body>
 </html>

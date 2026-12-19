@@ -13,6 +13,26 @@ const {chromium}=require('playwright');
       if(!String(g.sol||'').trim())bad.push(k+': Lösungsweg leer');
       if(g.choices&&(!(g.correct>=0)||new Set(g.choices).size!==g.choices.length))bad.push(k+': MC kaputt '+g.q.slice(0,80));
       if(/undefined|NaN/.test(d.textContent))bad.push(k+': undefined/NaN in text '+d.textContent.slice(0,150));}
+    // Andere Aufgabenarten derselben Frage (Begriff eintippen, Zuordnen, Ankreuzen)
+    for(const k in G)for(let i=0;i<40;i++){const g0=G[k]();for(const a in g0.alt||{}){const g=g0.alt[a]();if(!g)continue;if(artOf(g)!==a)bad.push(k+': Art '+a+' liefert '+artOf(g));
+      d.innerHTML=g.q+'<hr>'+g.sol+(g.match?g.match.l.join('|')+g.match.r.join('|'):'');tex(d);if(d.querySelector('.katex-error')||/undefined|NaN/.test(d.textContent))bad.push(k+'/'+a+': Anzeige kaputt '+d.textContent.slice(0,100));
+      if(g.text&&(txtCheck(g.text.show,g.text)!==1||g.text.w.some(w=>txtCheck(w,g.text))))bad.push(k+': Eintippen erkennt Antwort falsch: '+g.text.show);
+      if(g.match){const m=g.match;if(m.l.length<2||new Set(m.r).size!==m.r.length||m.a.some(x=>!(x>=0&&x<m.r.length))||new Set(m.a).size<2)bad.push(k+': Zuordnen kaputt '+m.r.join('|'))}
+      if(g.choices&&(!(g.correct>=0)||new Set(g.choices).size!==g.choices.length))bad.push(k+'/mc: MC kaputt')}}
+    // Eintippen: Tippfehler, Artikel und Groß-/Kleinschreibung zählen, die falsche Antwort nicht
+    {const T={a:variants('Opportunities (Chancen)'),show:'Opportunities (Chancen)',w:['Objectives (Ziele)']};
+     [['chancen',1],['Oportunities',2],['objectives',0],['',null]].forEach(([x,v])=>{if(txtCheck(x,T)!==v)bad.push('Eintippen: '+x+' → '+txtCheck(x,T))});
+     const M={a:variants('Maximalprinzip'),show:'Maximalprinzip',w:['Minimalprinzip']};if(txtCheck('Minimalprinzip',M)!==0||txtCheck('maximalprinzp',M)!==2)bad.push('Eintippen: Maximal/Minimal verwechselt');
+     const K={a:variants('der Kommanditist'),show:'der Kommanditist',w:['der Komplementär']};if(txtCheck('Kommanditist',K)!==1||txtCheck('Komplementär',K)!==0)bad.push('Eintippen: Artikel');
+     const F={a:variants('Funktionale Organisation'),show:'Funktionale Organisation',w:['Divisionale Organisation','Matrixorganisation']};if(txtCheck('funktionale',F)!==2||txtCheck('Organisation',F)!==0)bad.push('Eintippen: Schlüsselwort')}
+    // Aufgabenarten wählen: beim Üben nur die gewählten, im Boss-Kampf und in der Prüfung alle; mindestens eine bleibt an
+    {const f0=S.f,ax=S.ax;const k=Object.keys(SUBJ).find(k=>SUBJ[k].topics().some(t=>artenVon(t).length>=3)),t=SUBJ[k].topics().find(t=>artenVon(t).length>=3),A=artenVon(t);S.f=k;
+     S.ax=A.slice(1);for(let i=0;i<20;i++){start(t.id);if(artOf(cur.g)!==A[0]){bad.push('Aufgabenarten: '+artOf(cur.g)+' trotz Abwahl');break}}
+     if(!document.querySelector('.arten'))bad.push('Aufgabenarten: Auswahl fehlt beim Üben');
+     const box=document.querySelector(`.arten input[value="${A[0]}"]`);box.checked=false;box.onchange();if(!box.checked||artAn(A[0])===false)bad.push('Aufgabenarten: alle abwählbar');
+     S.ax=[];start(t.id);const b2=document.querySelector(`.arten input[value="${artOf(cur.g)}"]`),was=artOf(cur.g);b2.checked=false;b2.onchange();if(artOf(cur.g)===was||artAn(was))bad.push('Aufgabenarten: Abwahl tauscht Aufgabe nicht');
+     S.ax=A.slice(1);const seen=new Set();for(let i=0;i<40;i++){start(null);seen.add(artOf(cur.g))}if(seen.size<2)bad.push('Boss-Kampf beachtet fälschlich die Auswahl');if(document.querySelector('.arten'))bad.push('Boss: Auswahl sichtbar');
+     pStart([t.id],3);if(document.querySelector('.arten'))bad.push('Prüfung: Auswahl sichtbar');S.ax=ax||[];S.f=f0}
     const ALL=Object.values(SUBJ).flatMap(f=>f.topics());
     ALL.forEach(t=>t.gens.forEach(x=>{if(!G[x])bad.push('unbekannter Generator '+x)}));
     ALL.map(t=>t.id).forEach((id,i,a)=>{if(a.indexOf(id)!==i)bad.push('Themen-ID doppelt: '+id)});   // S.t ist fächerübergreifend nach ID
@@ -23,7 +43,9 @@ const {chromium}=require('playwright');
     for(const f of Object.keys(SUBJ)){S.f=f;for(const t of fach().topics())for(let k=0;k<5;k++){S.tip=5;start(t.id);const g=cur.g;
       while($('tip')&&S.tip>0)$('tip').click();
       if(g.choices&&document.querySelector(`.ch[data-i="${g.correct}"]`).disabled)bad.push('Joker blendet richtige Antwort aus: '+t.id);
-      if(g.fields&&!document.querySelector('.fields input:not([readonly])')&&correct(g)!==true)bad.push('Joker trägt falschen Wert ein: '+t.id)}}
+      if(g.fields&&!document.querySelector('.fields input:not([readonly])')&&correct(g)!==true)bad.push('Joker trägt falschen Wert ein: '+t.id);
+      if(g.text&&!g.text.show.toLowerCase().startsWith($('tin').value.toLowerCase()))bad.push('Joker: falscher Wortanfang '+t.id);
+      if(g.match&&cur.mt.some((j,i)=>j!==null&&j!==g.match.a[i]))bad.push('Joker: falsche Zuordnung '+t.id)}}
     // Überspringen: neue Aufgabe, Boss-Platz, Leben und Serie bleiben
     S.f='mathe';S.skip=2;S.streak=4;start(null);{const n=cur.n,l=cur.lives,g=cur.g;$('skp').click();if(cur.n!==n||cur.lives!==l||S.streak!==4||S.skip!==1||cur.g===g)bad.push('Überspringen kaputt')}
     // Längste Serie: Klick auf die Serie oben zeigt sie, zweiter Klick schließt
@@ -62,7 +84,7 @@ const {chromium}=require('playwright');
      const id=fach().topics()[0].id,o=S.t[id];S.t[id]={ok:4};S.streak=0;start(id);const g=cur.g;
      if(g.choices){cur.sel=g.correct;S.xp=0;check();if(S.xp!==10+1+25)bad.push('Sterne-Bonus kaputt: '+S.xp)}S.t[id]=o;
      // Ton: jede richtige Antwort klingt, Serien-Meilensteine (5, 10, …) und Level-up haben einen eigenen Ton
-     {const T=[],o=window.sfx,s0=S.streak,id=fach().topics()[0].id,t0=S.t[id],ok=()=>{const g=cur.g;if(g.choices)cur.sel=g.correct;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];if('a' in f)el.value=String(f.a).replace('.',',')});else cur.click=g.click;check()};
+     {const T=[],o=window.sfx,s0=S.streak,id=fach().topics()[0].id,t0=S.t[id],ok=()=>{const g=cur.g;if(g.text)$('tin').value=g.text.show;else if(g.match)cur.mt=g.match.a.slice();else if(g.choices)cur.sel=g.correct;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];if('a' in f)el.value=String(f.a).replace('.',',')});else cur.click=g.click;check()};
       window.sfx=k=>T.push(k);S.xp=xpFor(50);S.streak=0;hud();document.querySelector(".lvlup")?.remove();T.length=0;for(let i=0;i<10;i++){start(id);ok()}
       if(T.join()!=='ok,ok,ok,ok,streak,ok,ok,ok,ok,streak')bad.push('Richtig-Ton falsch: '+T.join());
       T.length=0;S.xp=xpFor(lvlOf()+1)-1;hud();start(id);ok();if(T.join()!=='level')bad.push('Level-up-Ton falsch: '+T.join());
@@ -92,7 +114,7 @@ const {chromium}=require('playwright');
      $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
     // Prüfungsmodus: Themen gleichmäßig verteilt, ein Versuch, Auswertung pro Thema mit Link zum Üben; Boss-Kampf zeigt sie auch
     {const f0=S.f,x0=S.xp,px=JSON.stringify(S.px||{});S.f=Object.keys(SUBJ)[0];const T=fach().topics(),A=T[0].id,B=T[1].id;
-     const ans=ok=>{const g=cur.g;if(g.choices)cur.sel=ok?g.correct:(g.correct+1)%g.choices.length;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];el.value=String(ok&&'a' in f?f.a:987654.321).replace('.',',')});else cur.click=ok?g.click:[g.click[0]+1,g.click[1]];check()};
+     const ans=ok=>{const g=cur.g;if(g.text)$('tin').value=ok?g.text.show:'qqqxyz';else if(g.match)cur.mt=g.match.a.map(a=>ok?a:(a+1)%g.match.r.length);else if(g.choices)cur.sel=ok?g.correct:(g.correct+1)%g.choices.length;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];el.value=String(ok&&'a' in f?f.a:987654.321).replace('.',',')});else cur.click=ok?g.click:[g.click[0]+1,g.click[1]];check()};
      pruefung();if(document.querySelectorAll('.pts input').length!==T.length||!document.querySelectorAll('.pts input:checked').length)bad.push('Prüfung: Themenauswahl fehlt');
      $('pnone').click();if(!$('pgo').disabled)bad.push('Prüfung: ohne Thema startbar');
      pStart([A,B],10);const c={};cur.plan.forEach(id=>c[id]=(c[id]||0)+1);if(c[A]!==5||c[B]!==5)bad.push('Prüfung: Verteilung ungleich '+JSON.stringify(c));
