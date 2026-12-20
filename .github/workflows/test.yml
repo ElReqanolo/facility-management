@@ -5,9 +5,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Videos und Podcasts braucht der Test nicht: er prüft sie über git ls-files
+          filter: blob:none
+          sparse-checkout: |
+            katex
+            tools
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Engine mit bwl-sportmanagement vergleichen
+        run: |
+          for f in engine.js engine.css tools/versionen.js tools/export-notebooklm.js; do
+            if ! curl -fsSL "https://raw.githubusercontent.com/ElReqanolo/bwl-sportmanagement/main/$f" -o /tmp/andere; then echo "::warning::$f fehlt in bwl-sportmanagement (main)"; continue; fi
+            cmp -s /tmp/andere "$f" || echo "::warning file=$f::$f unterscheidet sich von bwl-sportmanagement (main). Die gleiche Änderung dort auch machen."
+          done
+      - name: Größe der Seite (GitHub Pages erlaubt 1 GB)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mb=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA?recursive=1" --jq '[.tree[].size // 0] | add / 1048576 | floor')
+          echo "Seite: $mb MB"
+          if [ "$mb" -gt 800 ]; then echo "::warning::Die Seite hat $mb MB, GitHub Pages erlaubt 1024 MB. Zeit, Medien auszulagern."; fi

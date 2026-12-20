@@ -1,6 +1,6 @@
 // ===== Baukonstruktion: Entwurfs- und Baukonstruktionstechnik (Bossmann, TFM 2026) =====
 // ❗ = Inhalt steht auf einer Folie mit dem Ausrufezeichen-Männchen (laut Vorlesung besonders wichtig)
-// nutzt de, tn, mc, mcq, QB, G, SUBJ aus index.html
+// nutzt de, tn, mc, mcq, QB, G, SUBJ aus engine.js
 
 Object.assign(QB,{
 bau_plan:[

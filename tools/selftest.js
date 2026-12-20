@@ -1,9 +1,12 @@
-// Selbsttest: node selftest.js  (nutzt das vorinstallierte Playwright)
-const {chromium}=require('playwright');
+// Selbsttest: npm test  (node tools/selftest.js)
+const {chromium}=require('playwright'),path=require('path'),cp=require('child_process');
+const root=path.join(__dirname,'..');
+// Dateien laut Git statt laut Festplatte: so reicht im Testlauf auf GitHub ein Checkout ohne Videos und Podcasts
+const DATEIEN=new Set(cp.execSync('git ls-files',{cwd:root,encoding:'utf8'}).split('\n')),da=f=>DATEIEN.has(f);
 (async()=>{
   const b=await chromium.launch(),p=await b.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+__dirname+'/index.html');
+  await p.goto('file://'+root+'/index.html');
   await p.waitForFunction(()=>window.renderMathInElement,null,{timeout:20000});
   const res=await p.evaluate(()=>{const bad=[];const d=document.createElement('div');document.body.appendChild(d);
     for(const k in G)for(let i=0;i<200;i++){const g=G[k]();
@@ -144,13 +147,17 @@ const {chromium}=require('playwright');
      S.f=f0;S.xp=x0;S.px=JSON.parse(px)}
     if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
-  const fs=require('fs');for(const k in await p.evaluate(()=>VIDEO))if(!fs.existsSync(__dirname+'/video/'+k+'.mp4'))errs.push('Video fehlt: video/'+k+'.mp4');
-  const [POD,NLM]=await p.evaluate(()=>[POD,NLM]);
-  for(const id of res[1])if(!NLM[id]&&!fs.existsSync(__dirname+'/podcast/'+id+'.mp3'))errs.push('MP3 fehlt: podcast/'+id+'.mp3');
-  for(const k in NLM)for(const [f] of NLM[k])if(!fs.existsSync(__dirname+'/podcast/nlm/'+f+'.m4a'))errs.push('M4A fehlt: podcast/nlm/'+f+'.m4a');
-  for(const f of fs.readdirSync(__dirname+'/podcast'))if(f.endsWith('.mp3')&&!POD[f.slice(0,-4)])errs.push('alte MP3 ohne Skript: '+f);
+  const [VIDEO,POD,NLM]=await p.evaluate(()=>[VIDEO,POD,NLM]),medien=new Set();
+  for(const k in VIDEO){const f='video/'+k+'.mp4';medien.add(f);if(!da(f))errs.push('Video fehlt: '+f)}
+  for(const id of res[1])if(POD[id]&&!NLM[id]){const f='podcast/'+id+'.mp3';medien.add(f);if(!da(f))errs.push('MP3 fehlt: '+f)}
+  for(const k in NLM)for(const [n] of NLM[k]){const f='podcast/nlm/'+n+'.m4a';medien.add(f);if(!da(f))errs.push('M4A fehlt: '+f)}
+  for(const f of DATEIEN)if(/^(video|podcast)\/.*\.(mp4|mp3|m4a)$/.test(f)&&!medien.has(f))errs.push('Mediendatei wird nirgends benutzt: '+f);
+  // tools/tts.py liest die Skripte als JSON zwischen erster { und letzter } aus podcast.js
+  {const src=require('fs').readFileSync(path.join(root,'podcast.js'),'utf8');try{JSON.parse(src.slice(src.indexOf('{'),src.lastIndexOf('}')+1))}catch(e){errs.push('podcast.js ist für tools/tts.py nicht lesbar: '+e.message)}}
+  // ?v=-Nummern in index.html passen zum Inhalt der Dateien (sonst lädt der Browser alte Dateien aus dem Cache)
+  try{cp.execFileSync('node',[path.join(__dirname,'versionen.js'),'--check'],{stdio:'pipe'})}catch(e){errs.push(String(e.stderr).trim())}
   // kaputter Speicherstand darf die Seite nicht leer lassen
   const p2=await b.newPage();p2.on('pageerror',e=>errs.push('kaputter Speicher: '+e.message));
-  await p2.addInitScript(()=>localStorage.setItem('mq','{kaputt'));await p2.goto('file://'+__dirname+'/index.html');
+  await p2.addInitScript(()=>localStorage.setItem('mq','{kaputt'));await p2.goto('file://'+root+'/index.html');
   await p2.waitForFunction(()=>document.getElementById('app').children.length>0,null,{timeout:5000}).catch(()=>errs.push('kaputter Speicher: Seite bleibt leer'));
   console.log(errs.concat(res[0]).join('\n')||'OK');await b.close();process.exit(errs.length+res[0].length?1:0)})();
