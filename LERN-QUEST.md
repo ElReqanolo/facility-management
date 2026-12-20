@@ -1,6 +1,6 @@
 # Lern-Quest – wie die Seite funktioniert
 
-Gilt für beide Lern-Seiten (mathe-lernen und bwl-sportmanagement). Die Seiten unterscheiden sich nur in ihren Fächern und Themen; alles hier ist bei beiden gleich. Was auf einer Seite gelernt wird, steht in ihrer `README.md`.
+Gilt für beide Lern-Seiten (facility-management und bwl-sportmanagement). Die Seiten unterscheiden sich nur in ihren Fächern und Themen; alles hier ist bei beiden gleich. Was auf einer Seite gelernt wird, steht in ihrer `README.md`.
 
 ## Funktionen
 
@@ -36,13 +36,13 @@ Nur diese Dateien sind je Seite verschieden (die Fächer und Themen):
 - `index.html` – bei beiden gleich bis auf die `<script>`-Zeilen der Fach- und Mediendateien.
 - `README.md`, `notebooklm/` – was gelernt wird und die Quellen dafür.
 
-Alles andere ist bei beiden Seiten gleich, mit dem **Original in mathe-lernen**:
+Alles andere ist bei beiden Seiten gleich, mit dem **Original in facility-management**:
 
 - `engine.js` + `engine.css` – Spiellogik und Design plus gemeinsame Helfer für die Fach-Dateien (`ri`, `pick`, `shuffle`, `de`, `eur`, `tn`, `mc`, `mcq`, `cls`, `KA`, `begriffe`).
 - `tools/` – `selftest.js` (`npm test`), `versionen.js`, `export-notebooklm.js`, `tts.py`.
 - `katex/` (KaTeX 0.16.11, MIT-Lizenz), `.github/workflows/`, `package.json`, `package-lock.json`, `.gitignore`, `.graphifyignore`, diese Datei.
 
-**Neue Funktion bauen:** nur in mathe-lernen. Der Testlauf dort testet die Änderung auch mit den Fächern von bwl-sportmanagement. Nach dem Merge übernimmt bwl-sportmanagement die gemeinsamen Dateien von selbst (Workflow „Engine übernehmen“, stündlich oder sofort über Actions → „Engine übernehmen“ → Run workflow), aber nur, wenn sein Selbsttest damit grün ist. Beide Seiten bleiben eigenständig: Jede hat ihre eigene Kopie und läuft weiter, wenn die andere offline ist. GitHub pausiert stündliche Workflows in Repos ohne Aktivität nach 60 Tagen; dann einmal von Hand starten.
+**Neue Funktion bauen:** nur in facility-management. Der Testlauf dort testet die Änderung auch mit den Fächern von bwl-sportmanagement. Nach dem Merge übernimmt bwl-sportmanagement die gemeinsamen Dateien von selbst (Workflow „Engine übernehmen“, stündlich oder sofort über Actions → „Engine übernehmen“ → Run workflow), aber nur, wenn sein Selbsttest damit grün ist. Beide Seiten bleiben eigenständig: Jede hat ihre eigene Kopie und läuft weiter, wenn die andere offline ist. GitHub pausiert stündliche Workflows in Repos ohne Aktivität nach 60 Tagen; dann einmal von Hand starten.
 
 **Neues Fach:** eigene `<fach>.js` anlegen, in `index.html` vor `medien.js` einbinden, in `site.js` unter `hue` einen Farbton ergänzen. Mit `sem:2` (bis `sem:6`) im `SUBJ`-Eintrag erscheint es unter dem passenden Semester. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
 

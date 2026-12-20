@@ -1,4 +1,4 @@
-// ===== Einstellungen dieser Seite. Alles andere ist in beiden Lern-Repos gleich (Original in mathe-lernen). =====
+// ===== Einstellungen dieser Seite. Alles andere ist in beiden Lern-Repos gleich (Original in facility-management). =====
 const SITE={
   title:'Lern-Quest',                                   // Titel im Browser-Tab
   name:'Lern-Quest',                                    // steht über der Fachauswahl

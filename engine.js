@@ -1,5 +1,5 @@
-// ===== Lern-Quest-Engine: Spiellogik für mathe-lernen und bwl-sportmanagement =====
-// Das Original liegt in mathe-lernen. Nur dort ändern: bwl-sportmanagement übernimmt engine.js, engine.css,
+// ===== Lern-Quest-Engine: Spiellogik für facility-management und bwl-sportmanagement =====
+// Das Original liegt in facility-management. Nur dort ändern: bwl-sportmanagement übernimmt engine.js, engine.css,
 // katex/ und die gemeinsamen Werkzeuge automatisch (Workflow „Engine übernehmen“, stündlich, nur wenn sein Test grün ist).
 // Seitenspezifisches steht in site.js, Medien in medien.js des jeweiligen Repos.
 document.title=SITE.title;
