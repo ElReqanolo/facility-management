@@ -1,6 +1,6 @@
 # Mathe – Vektoren & Geraden
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 

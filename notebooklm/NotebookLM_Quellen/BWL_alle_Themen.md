@@ -1,6 +1,6 @@
 # BWL – Grundlagen & Unternehmensziele
 
-Quelldokument für die Klausurvorbereitung (Thema 1 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 1 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -214,7 +214,7 @@ Produktivität = Output (Menge) / Input (Menge). Wirtschaftlichkeit = bewertete 
 
 # BWL – Rentabilität & Leverage
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -443,7 +443,7 @@ Lohnt sich, solange die Zinsen ≤ Mehrertrag: $i_{max}=\frac{2.250}{30.000}\cdo
 
 # BWL – Rechtsformen
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -635,7 +635,7 @@ MitbestG: > 2.000 (formal paritätisch, Vorsitzender doppelte Stimme). Montan-Mi
 
 # BWL – Zusammenarbeit von Unternehmen
 
-Quelldokument für die Klausurvorbereitung (Thema 4 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 4 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -805,7 +805,7 @@ Alles dient letztlich der langfristigen Gewinnmaximierung.
 
 # BWL – Organisation
 
-Quelldokument für die Klausurvorbereitung (Thema 5 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 5 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -958,7 +958,7 @@ Unterstützend: Infrastruktur, Personalwirtschaft, Technologieentwicklung, Besch
 
 # BWL – Rechnungswesen
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -1195,7 +1195,7 @@ Gewinn = Erträge − Aufwendungen.
 
 # BWL – Finanzierung & Investition
 
-Quelldokument für die Klausurvorbereitung (Thema 7 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 7 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -1407,7 +1407,7 @@ Vertikal: Verhältnis EK zu FK.
 
 # BWL – Management, Ziele & Unternehmenskultur
 
-Quelldokument für die Klausurvorbereitung (Thema 8 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 8 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -1587,7 +1587,7 @@ Vorteile: Handlungsorientierung, reibungslose Kommunikation, rasche Entscheidung
 
 # BWL – Strategische Analyse
 
-Quelldokument für die Klausurvorbereitung (Thema 9 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 9 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 
@@ -1732,7 +1732,7 @@ Ziele: kürzere Durchlaufzeiten, weniger Bestände, Flexibilität, bessere Progn
 
 # BWL – Strategien & BCG-Matrix
 
-Quelldokument für die Klausurvorbereitung (Thema 10 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 10 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 

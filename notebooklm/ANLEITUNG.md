@@ -3,7 +3,8 @@
 Hier liegt alles, um für jedes Thema ein **Lernvideo** (Video Overview) und einen **Podcast** (Audio Overview) zu erstellen und auf der Seite einzubauen. Gleicher Aufbau wie im Repo bwl-sportmanagement.
 
 - `NotebookLM_Quellen/` – pro Fach ein Ordner mit nummerierten Themen-Dateien (`Mathe/01_…md`, `Steuerlehre/05_…md`, …) und eine Datei mit allen Themen (`Mathe_alle_Themen.md`, …). Jede Datei enthält Klausurrahmen, Erklärung, Spickzettel, Formeln, durchgerechnete Beispiele und alle Prüfungsfragen mit Antworten, direkt aus den Fach-Dateien der Seite.
-- `tools/export-notebooklm.js` – erzeugt die Quellen neu, wenn sich Inhalte einer Fach-Datei ändern: `node tools/export-notebooklm.js` (schreibt nach `notebooklm/NotebookLM_Quellen/`; gleiche Inhalte ergeben gleiche Dateien).
+- `NotebookLM_Quellen/PROMPTS.md` – fertige Prompts für Podcast und Video zu jedem Fach und Thema, mit dem Dateinamen, unter dem die Seite die Folge erwartet.
+- `tools/export-notebooklm.js` – erzeugt die Quellen und die Prompts neu, wenn sich Inhalte einer Fach-Datei ändern: `node tools/export-notebooklm.js` (schreibt nach `notebooklm/NotebookLM_Quellen/`; gleiche Inhalte ergeben gleiche Dateien).
 
 ## 1. Notebook anlegen
 

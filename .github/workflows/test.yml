@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Videos und Podcasts braucht der Test nicht: er prüft sie über git ls-files
+          # Videos und Podcasts liegen in den Medien-Repos (semester-<N>-…); der Test liest deren Dateiliste selbst
           filter: blob:none
           sparse-checkout: |
             katex
@@ -18,7 +18,11 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+        env:
+          GH_TOKEN: ${{ github.token }}   # für die Größe der Medien-Repos (GitHub-API)
       - name: Gemeinsame Dateien auch mit bwl-sportmanagement testen
+        env:
+          GH_TOKEN: ${{ github.token }}
         # bwl-sportmanagement übernimmt sie automatisch; hier fällt vorher auf, wenn sie dort etwas kaputt machen würden
         if: github.repository == 'ElReqanolo/facility-management'
         run: |
@@ -35,10 +39,3 @@ jobs:
           for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md .github; do
             diff -rq "/tmp/original/$f" "$f" >/dev/null || echo "::warning file=$f::$f weicht von facility-management ab. Gemeinsame Dateien nur dort ändern; hier werden sie beim nächsten Abgleich überschrieben (.github von Hand angleichen)."
           done
-      - name: Größe der Seite (GitHub Pages erlaubt 1 GB)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mb=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA?recursive=1" --jq '[.tree[].size // 0] | add / 1048576 | floor')
-          echo "Seite: $mb MB"
-          if [ "$mb" -gt 800 ]; then echo "::warning::Die Seite hat $mb MB, GitHub Pages erlaubt 1024 MB. Zeit, Medien auszulagern."; fi

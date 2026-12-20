@@ -1,6 +1,6 @@
 // Erzeugt die Quellen für Gemini Notebook / NotebookLM aus den Inhalten der Seite:
 //   node tools/export-notebooklm.js [zielordner]
-//   → <ziel>/<Fach>/01_….md, <ziel>/<Fach>_alle_Themen.md, <ziel>/ANLEITUNG.md  (ein Ordner pro Fach aus SUBJ)
+//   → <ziel>/<Fach>/01_….md, <ziel>/<Fach>_alle_Themen.md, <ziel>/PROMPTS.md  (ein Ordner pro Fach aus SUBJ; Anleitung: notebooklm/ANLEITUNG.md)
 // Standard-Ziel: notebooklm/NotebookLM_Quellen. Nach jeder inhaltlichen Änderung an einer Fach-Datei neu ausführen.
 // Diese Datei ist in beiden Lern-Repos identisch.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
@@ -31,13 +31,13 @@ const slug=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').repl
           else{flush();o+=blk(c)}}
         flush();return o};
       return blk(d).replace(/\n{3,}/g,'\n\n').trim()};
-    return {studium:SITE.studium,faecher:Object.entries(SUBJ).map(([k,f])=>{const card=document.createElement('div');card.innerHTML=f.card||'';card.querySelectorAll('.row').forEach(x=>x.remove());
+    return {studium:SITE.studium,nlm:NLM,video:VIDEO,faecher:Object.entries(SUBJ).map(([k,f])=>{const card=document.createElement('div');card.innerHTML=f.card||'';card.querySelectorAll('.row').forEach(x=>x.remove());
       const h=card.querySelector('h3'),ht=h?h.textContent.replace(/^\W+/,'').trim():'Klausur-Schwerpunkte';if(h)h.remove();
       return{k,name:f.name,rahmen:`### ${ht}\n\n`+md(card.innerHTML),
       topics:f.topics().map(t=>{const ex=[];for(const g of new Set(t.gens))if(G[g]&&!g.startsWith('q_')){const x=G[g]();if(x.fields)for(let i=0;i<2;i++){const y=i?G[g]():x;ex.push({q:md(y.q),a:y.fields.map(f=>f.l.replace(/\\text\{([^}]*)\}/g,'$1').replace(/\\%/g,'%').replace(/_\{([^}]*)\}/g,' $1')+' = '+de(f.a,3)).join(', '),sol:md(y.sol)})}}
         return{id:t.id,name:t.name,theory:md(t.theory),lern:md(t.lern),formeln:t.formeln?md(t.formeln):'',ex,
           karten:kkCards(t).map(c=>[md(c.f),md(c.b)])}})}})}});
-  const {studium,faecher}=data;
+  const {studium,nlm,video,faecher}=data;
   fs.mkdirSync(out,{recursive:true});
   for(const f of faecher){const dir=path.join(out,f.name);fs.mkdirSync(dir,{recursive:true});let all='';
     f.topics.forEach((t,i)=>{let s=`# ${f.name} – ${t.name}\n\nQuelldokument für die Klausurvorbereitung (Thema ${i+1} von ${f.topics.length} im Fach ${f.name}${studium?', Studiengang '+studium:''}). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.\n\n`;
@@ -47,13 +47,16 @@ const slug=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').repl
       s+=`## Prüfungsfragen mit Antworten\n\n`+t.karten.map(([q,a],j)=>`**Frage ${j+1}:** ${q}\n\n**Antwort:** ${a}`).join('\n\n')+'\n';
       fs.writeFileSync(path.join(dir,String(i+1).padStart(2,'0')+'_'+slug(t.name)+'.md'),s);all+=s+'\n\n---\n\n'});
     fs.writeFileSync(path.join(out,slug(f.name)+'_alle_Themen.md'),all)}
-  fs.writeFileSync(path.join(out,'ANLEITUNG.md'),`# So machst du daraus Podcasts und Videos in Gemini Notebook (früher NotebookLM)
-
-1. notebook.google.com öffnen und pro Fach ein eigenes Notebook anlegen (z. B. „${faecher[0].name}“).
-2. Als Quelle hochladen: entweder die eine Datei \`<Fach>_alle_Themen.md\` oder die einzelnen Themen-Dateien aus dem Fach-Ordner.
-3. Rechts im Studio auf „Audio Overview“ (Podcast) oder „Video Overview“ (Lernvideo) tippen. Über „Anpassen“ Sprache Deutsch wählen und einen Fokus angeben, z. B.:
-   „Konzentriere dich nur auf das Thema ${faecher[0].topics[0].name}. Erkläre es mit Beispielen, beantworte die Klausuraufgabe aus der Quelle Schritt für Schritt und nenne die typischen Fehler.“
-4. Für eine Folge pro Thema: im Quellenbereich nur die eine Themen-Datei anhaken und dann die Audio- oder Video-Zusammenfassung erzeugen.
-5. Fertige Dateien kommen ins Medien-Repo des Semesters (\`semester-<N>-…\`, siehe LERN-QUEST.md) nach \`podcast/nlm/\` bzw. \`video/\` und werden in \`medien.js\` (NLM bzw. VIDEO) eingetragen, danach \`node tools/versionen.js\` – Details im README.
-`);
+  // Fertige Prompts je Fach und Thema (Vorlage: notebooklm/ANLEITUNG.md, Abschnitte 2 und 3)
+  const im=studium?' im Studiengang '+studium:'',bsp=studium?'einem Praxisbeispiel aus dem Studiengang '+studium:'einem Beispiel',
+    dat=id=>`Podcast ${(nlm[id]||[[id]]).map(([n])=>'`podcast/nlm/'+n+'.m4a`').join(', ')} · Video \`video/${id}.mp4\``,
+    code=t=>'```\n'+t+'\n```';
+  let pr=`# Prompts für Podcasts und Lernvideos (Gemini Notebook / NotebookLM)\n\nErzeugt von \`node tools/export-notebooklm.js\`, nicht von Hand ändern. Wie man sie benutzt: \`notebooklm/ANLEITUNG.md\`.\nDie Dateinamen sind die, unter denen die Seite die Folge erwartet (vorhandene Einträge aus \`medien.js\`, sonst die Themen-ID).\n`;
+  for(const f of faecher){
+    pr+=`\n---\n\n# ${f.name}\n\n## ${f.name}: ganzes Fach (Quelle: \`${slug(f.name)}_alle_Themen.md\`)\n\nDateien: ${dat(f.k)}\n\n**Podcast:**\n`+code(`Wiederhole alle Themen des Fachs ${f.name} für meine Klausur${im}. Gehe die Themen in der Reihenfolge der Quelle durch, betone die mit ❗ markierten Klausurschwerpunkte und die typischen Fehler, gib zu jedem Thema ${bsp.replace('einem','ein')} und schließe mit einer kurzen Checkliste, was man vor der Klausur sicher können muss.`)
+      +`\n\n**Video:**\n`+code(`Erstelle ein Überblicksvideo über das ganze Fach ${f.name} für die Klausur${im}. Nutze nur die Quelle. Zeige pro Thema die wichtigsten Definitionen, Formeln und Modelle auf je einer Folie, hebe die mit ❗ markierten Klausurschwerpunkte hervor und ende mit einer Checkliste für die Klausur.`)+'\n';
+    f.topics.forEach((t,i)=>{const nr=String(i+1).padStart(2,'0');
+      pr+=`\n## ${f.name} ${nr}: ${t.name}\n\nQuelle: \`${f.name}/${nr}_${slug(t.name)}.md\` · Dateien: ${dat(t.id)}\n\n**Podcast:**\n`+code(`Erkläre das Thema „${t.name}“ aus dem Fach ${f.name} für meine Klausur${im}. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit ${bsp}${t.ex.length?', rechne die Beispielaufgaben Schritt für Schritt vor':''}. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.`)
+        +`\n\n**Video:**\n`+code(`Erstelle ein Lernvideo zum Thema „${t.name}“ (${f.name}) für die Klausur${im}. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien${t.ex.length?', rechne ein Beispiel Schritt für Schritt vor':''} und erkläre jedes Modell mit ${bsp}. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.`)+'\n'})}
+  fs.writeFileSync(path.join(out,'PROMPTS.md'),pr);
   console.log(faecher.map(f=>f.name+': '+f.topics.length+' Themen').join(', ')+' → '+out);await b.close()})();

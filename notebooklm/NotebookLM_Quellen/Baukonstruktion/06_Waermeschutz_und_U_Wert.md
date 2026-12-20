@@ -1,6 +1,6 @@
 # Baukonstruktion – Wärmeschutz & U-Wert ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 

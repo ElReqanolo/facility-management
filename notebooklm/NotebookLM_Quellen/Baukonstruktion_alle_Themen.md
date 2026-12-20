@@ -1,6 +1,6 @@
 # Baukonstruktion – Architekt, HOAI & Planungsrecht
 
-Quelldokument für die Klausurvorbereitung (Thema 1 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 1 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -161,7 +161,7 @@ WR rein. Wohngebiet, WA allg. Wohngebiet, MD Dorf, MI Misch, MK Kern, GE Gewerbe
 
 # Baukonstruktion – Gebäudeklassen & Sonderbauten ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -303,7 +303,7 @@ Grenzen kommen von der Feuerwehr: Steckleiter ca. 8 m, Drehleiter ca. 23 m.
 
 # Baukonstruktion – Gründung & Mauerwerk ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -480,7 +480,7 @@ $$A=x\cdot12{,}5-1\qquad Ö=x\cdot12{,}5+1\qquad V=x\cdot12{,}5\quad(\text{cm})$
 
 # Baukonstruktion – Stahlbeton, Schalung & Decken ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 4 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 4 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -611,7 +611,7 @@ Installationsraum (Lüftung, Elektro, Leitungen), Akustik, Revisionierbarkeit �
 
 # Baukonstruktion – Wandaufbau, Dämmstoffe & Türen ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 5 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 5 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -755,7 +755,7 @@ Türblatt, Türband, Drückergarnitur, Einsteckschloss, Falzbekleidung, Zierbekl
 
 # Baukonstruktion – Wärmeschutz & U-Wert ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -1005,7 +1005,7 @@ Einheit W/m².
 
 # Baukonstruktion – Feuchte, Wärmebrücken & Schimmel ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 7 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 7 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -1198,7 +1198,7 @@ Warme Luft kann mehr Wasserdampf aufnehmen als kalte.
 
 # Baukonstruktion – Schall & Akustik ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 8 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 8 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -1306,7 +1306,7 @@ Hörschwelle 0 dB, Flüstern ~30, Unterhaltung ~50–60, Hauptverkehrsstraße ~8
 
 # Baukonstruktion – Treppen & Rampen ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 9 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 9 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -1514,7 +1514,7 @@ Max. **6 %**, kein Quergefälle, Breite ≥ **1,20 m**, ab **6 m** Länge Zwisch
 
 # Baukonstruktion – Dächer ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 10 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 10 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -1625,7 +1625,7 @@ Regel: Die **Dampfsperre** liegt immer auf der **warmen Seite** der Dämmung –
 
 # Baukonstruktion – Pläne verstehen ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 11 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 11 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
@@ -1768,7 +1768,7 @@ unter der Maßlinie.
 
 # Baukonstruktion – Gebäudehülle, A/V & Geschosshöhen ❗
 
-Quelldokument für die Klausurvorbereitung (Thema 12 von 12 im Fach Baukonstruktion). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 12 von 12 im Fach Baukonstruktion, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Baukonstruktion
 
