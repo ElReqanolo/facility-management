@@ -1,4 +1,5 @@
 name: Selbsttest
+# In beiden Lern-Repos gleich (Original in mathe-lernen).
 on: [push, pull_request]
 jobs:
   test:
@@ -17,11 +18,22 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - name: Engine mit bwl-sportmanagement vergleichen
+      - name: Gemeinsame Dateien auch mit bwl-sportmanagement testen
+        # bwl-sportmanagement übernimmt sie automatisch; hier fällt vorher auf, wenn sie dort etwas kaputt machen würden
+        if: github.repository == 'ElReqanolo/mathe-lernen'
         run: |
-          for f in engine.js engine.css tools/versionen.js tools/export-notebooklm.js; do
-            if ! curl -fsSL "https://raw.githubusercontent.com/ElReqanolo/bwl-sportmanagement/main/$f" -o /tmp/andere; then echo "::warning::$f fehlt in bwl-sportmanagement (main)"; continue; fi
-            cmp -s /tmp/andere "$f" || echo "::warning file=$f::$f unterscheidet sich von bwl-sportmanagement (main). Die gleiche Änderung dort auch machen."
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ElReqanolo/bwl-sportmanagement /tmp/andere
+          git -C /tmp/andere sparse-checkout set katex tools
+          for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md; do rm -rf "/tmp/andere/$f"; cp -r "$f" "/tmp/andere/$f"; done
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/andere/node_modules
+          cd /tmp/andere && node tools/versionen.js && node tools/selftest.js
+      - name: Gemeinsame Dateien nur in mathe-lernen ändern
+        if: github.repository != 'ElReqanolo/mathe-lernen'
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ElReqanolo/mathe-lernen /tmp/original
+          git -C /tmp/original sparse-checkout set katex tools .github
+          for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md .github; do
+            diff -rq "/tmp/original/$f" "$f" >/dev/null || echo "::warning file=$f::$f weicht von mathe-lernen ab. Gemeinsame Dateien nur dort ändern; hier werden sie beim nächsten Abgleich überschrieben (.github von Hand angleichen)."
           done
       - name: Größe der Seite (GitHub Pages erlaubt 1 GB)
         env:

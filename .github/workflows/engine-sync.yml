@@ -1,0 +1,54 @@
+name: Engine übernehmen
+# In beiden Lern-Repos gleich, läuft aber nur in bwl-sportmanagement: holt die gemeinsamen Dateien aus mathe-lernen (dem Original).
+# Übernommen wird nur, wenn der Selbsttest dieser Seite damit grün ist. Sonst bleibt alles beim Alten, die Seite läuft weiter,
+# und GitHub meldet den fehlgeschlagenen Lauf per Mail. (.github/ kann ein Workflow nicht selbst ändern: von Hand angleichen.)
+on:
+  schedule:
+    - cron: '17 * * * *'   # stündlich
+  workflow_dispatch:        # sofort: Actions → „Engine übernehmen“ → Run workflow
+permissions:
+  contents: write
+  pages: write
+concurrency: engine-sync
+jobs:
+  sync:
+    if: github.repository != 'ElReqanolo/mathe-lernen'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            katex
+            tools
+      - name: Gemeinsame Dateien aus mathe-lernen holen
+        id: holen
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ElReqanolo/mathe-lernen /tmp/original
+          git -C /tmp/original sparse-checkout set katex tools
+          for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md; do rm -rf "$f"; cp -r "/tmp/original/$f" "$f"; done
+          git add -A engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md
+          if git diff --cached --quiet; then echo "neu=nein" >> "$GITHUB_OUTPUT"; echo "Alles aktuell."
+          else echo "neu=ja" >> "$GITHUB_OUTPUT"; echo "sha=$(git -C /tmp/original rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"; git diff --cached --stat; fi
+      - if: steps.holen.outputs.neu == 'ja'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Mit den neuen Dateien testen
+        if: steps.holen.outputs.neu == 'ja'
+        run: |
+          node tools/versionen.js && git add index.html
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Übernehmen und Seite neu bauen
+        if: steps.holen.outputs.neu == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Gemeinsame Dateien aus mathe-lernen übernommen (${{ steps.holen.outputs.sha }})"
+          git push
+          # Pushes eines Workflows lösen den Pages-Build nicht immer aus, deshalb ausdrücklich anstoßen
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::Pages-Build konnte nicht angestoßen werden; er läuft beim nächsten Push."
