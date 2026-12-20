@@ -114,6 +114,7 @@ const {chromium}=require('playwright');
      $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
     // Fokus-Leiste, Aufgabenziel (+50 % Bonus), Gedankenparkplatz, Zwischenziel, Tab-Titel, Auswertung
     {const x0=S.xp,f0=S.fok,t0=document.title;foStart(25,'Kapitel 2',10);if(!$('fbar')||!/Kapitel 2/.test($('fbar').textContent))bad.push('Fokus-Leiste fehlt');
+     document.querySelectorAll('.lvlup,.conf,.flyxp,.spk,.combo').forEach(e=>e.remove());levelUp(7,{});confetti();S.streak=12;reward(10);if(document.querySelector('.lvlup,.conf,.flyxp,.spk,.combo'))bad.push('Animationen trotz Fokus');if(!/Level 7/.test(($('ftoast')||{}).textContent))bad.push('Level-up im Fokus ohne Hinweis');S.streak=0;
      for(let i=0;i<10;i++)foLog(i!==3);if(!/9 \/ 10 richtig/.test($('fbs').textContent))bad.push('Fokus-Leiste zählt falsch: '+$('fbs').textContent);
      $('fbn').click();$('fpin').value='Mail schreiben';$('fpark').requestSubmit();if(FO.notes[0]!=='Mail schreiben'||$('fpark'))bad.push('Gedankenparkplatz');
      FO.left=FO.min*60e3*.7;FO.last=Date.now()-1000;foTick();if(FO.q!==1||!$('ftoast'))bad.push('Zwischenziel fehlt');
