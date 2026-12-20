@@ -1,6 +1,6 @@
 # Steuerlehre – Öffentliche Abgaben & Steuerbegriff
 
-Quelldokument für die Klausurvorbereitung (Thema 1 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 1 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -118,7 +118,7 @@ Beispiele: Tabaksteuer (Gesundheit), Energiesteuer (Umwelt).
 
 # Steuerlehre – Einteilung der Steuern & Grundbegriffe
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -244,7 +244,7 @@ Sie steht einer Steuerfestsetzung unter Vorbehalt der Nachprüfung gleich.
 
 # Steuerlehre – Rechtsquellen & wirtschaftliche Betrachtung
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -332,7 +332,7 @@ Außer-/zwischenstaatlich: Völkerrecht (DBA), supranationales Recht (EU) · Daz
 
 # Steuerlehre – Zuständigkeit der Finanzbehörden
 
-Quelldokument für die Klausurvorbereitung (Thema 4 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 4 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -436,7 +436,7 @@ Beispiel Einkommensteuer: entsteht mit Ablauf des Kalenderjahres (Veranlagungsze
 
 # Steuerlehre – Bekanntgabe & Fristen
 
-Quelldokument für die Klausurvorbereitung (Thema 5 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 5 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -538,7 +538,7 @@ Bei unverschuldeter Versäumung hilft nur die Wiedereinsetzung in den vorigen St
 
 # Steuerlehre – Verwaltungsakt, Bescheid & Verjährung
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -658,7 +658,7 @@ Beginn mit Ablauf des Kalenderjahres, in dem der Anspruch erstmals fällig gewor
 
 # Steuerlehre – Rechtsbehelfe & Nebenleistungen
 
-Quelldokument für die Klausurvorbereitung (Thema 7 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 7 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -791,7 +791,7 @@ Bei Abgabe mehr als 14 Monate nach Ablauf des Jahres grundsätzlich automatisch:
 
 # Steuerlehre – Einkommensteuer: Begriffe
 
-Quelldokument für die Klausurvorbereitung (Thema 8 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 8 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 
@@ -967,7 +967,7 @@ Zinsen aus dem angelegten Gewinn sind dagegen Einkünfte aus Kapitalvermögen.
 
 # Steuerlehre – Aufgabe 5 & 6: Gewerbe- & Körperschaftsteuer
 
-Quelldokument für die Klausurvorbereitung (Thema 9 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 9 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 

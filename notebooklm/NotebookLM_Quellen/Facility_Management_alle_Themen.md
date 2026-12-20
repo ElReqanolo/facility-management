@@ -1,6 +1,6 @@
 # Facility Management – Was ist Facility Management?
 
-Quelldokument für die Klausurvorbereitung (Thema 1 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 1 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -150,7 +150,7 @@ Weitere „Definierer“ von FM: GEFMA, DIN, IFMA, EuroFM, RealFM.
 
 # Facility Management – Berufsbild & Einsatzbereiche
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -301,7 +301,7 @@ Gliederung in Fläche & Infrastruktur sowie Mensch & Organisation.
 
 # Facility Management – FM-Modell DIN EN 15221
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -428,7 +428,7 @@ Weitere „Definierer“ von FM: GEFMA, DIN, IFMA, EuroFM, RealFM.
 
 # Facility Management – Vom Gebäudedienst zum FM-Prozess
 
-Quelldokument für die Klausurvorbereitung (Thema 4 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 4 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -545,7 +545,7 @@ Die lineare Darstellung erlaubt es, jeder Lebenszyklusphase FM-(Haupt-)Prozesse 
 
 # Facility Management – FM vs. Gebäudemanagement
 
-Quelldokument für die Klausurvorbereitung (Thema 5 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 5 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -667,7 +667,7 @@ AG: Anforderungen, Controlling des AG · AN: Prozessplanung/-steuerung, Durchfü
 
 # Facility Management – Leistungsmodell (RealFM)
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -787,7 +787,7 @@ Weitere: Sichtbarkeit der Leistungselemente, Struktur für die Rechtskonformitä
 
 # Facility Management – Funktionsmodell (RealFM)
 
-Quelldokument für die Klausurvorbereitung (Thema 7 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 7 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 
@@ -923,7 +923,7 @@ Leistungsvorgabe: FRM · Leistungssteuerung: FPM, FOM · Leistungserbringung: FS
 
 # Facility Management – Servicegliederung DIN 32736 & EN 15221
 
-Quelldokument für die Klausurvorbereitung (Thema 8 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 8 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 

@@ -1,6 +1,6 @@
 # Steuerlehre – Einteilung der Steuern & Grundbegriffe
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 

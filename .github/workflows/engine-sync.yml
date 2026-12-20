@@ -36,6 +36,8 @@ jobs:
           node-version: 22
       - name: Mit den neuen Dateien testen
         if: steps.holen.outputs.neu == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node tools/versionen.js && git add index.html
           npm ci

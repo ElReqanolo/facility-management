@@ -1,6 +1,6 @@
 # BWL – Rechtsformen
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 10 im Fach BWL). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 10 im Fach BWL, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen BWL
 

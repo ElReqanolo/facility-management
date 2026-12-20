@@ -1,6 +1,6 @@
 # Steuerlehre – Verwaltungsakt, Bescheid & Verjährung
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 9 im Fach Steuerlehre). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 9 im Fach Steuerlehre, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Steuerlehre
 

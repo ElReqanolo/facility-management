@@ -1,6 +1,6 @@
 # Facility Management – Berufsbild & Einsatzbereiche
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 

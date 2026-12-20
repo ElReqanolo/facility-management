@@ -1,6 +1,6 @@
 # Facility Management – FM-Modell DIN EN 15221
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 8 im Fach Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 8 im Fach Facility Management, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Facility Management
 

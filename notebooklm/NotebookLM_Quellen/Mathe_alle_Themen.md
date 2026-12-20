@@ -1,6 +1,6 @@
 # Mathe – Lineare Gleichungssysteme
 
-Quelldokument für die Klausurvorbereitung (Thema 1 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 1 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -132,7 +132,7 @@ $(-1)\cdot(-3)+(-1)\cdot(-1)+(-3)\cdot4=-8$ ✓
 
 # Mathe – Vektoren & Geraden
 
-Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 2 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -296,7 +296,7 @@ $|\vec{AB}|=\sqrt{3^2+6^2+(-2)^2}=\sqrt{49}=7$
 
 # Mathe – Skalarprodukt & Winkel
 
-Quelldokument für die Klausurvorbereitung (Thema 3 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 3 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -427,7 +427,7 @@ $\cos\alpha=\dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}$. Innenwinkel im Dreie
 
 # Mathe – Ebenen & Vektorprodukt
 
-Quelldokument für die Klausurvorbereitung (Thema 4 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 4 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -688,7 +688,7 @@ $E:;3x_2 + 2x_3=6$ (wie Klausur 2d, Damm)
 
 # Mathe – Abstände
 
-Quelldokument für die Klausurvorbereitung (Thema 5 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 5 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -834,7 +834,7 @@ Die Punkte kleinsten Abstands (Proxima) erhält man über $\vec{L_1L_2}\perp\vec
 
 # Mathe – Komplexe Zahlen – Basics
 
-Quelldokument für die Klausurvorbereitung (Thema 6 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 6 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -978,7 +978,7 @@ Merke: $(z-u)^2=-v^2$, also $z=u\pm vi$. Bei reellen Koeffizienten sind die Lös
 
 # Mathe – Polarform, Wurzeln & Log
 
-Quelldokument für die Klausurvorbereitung (Thema 7 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 7 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 
@@ -1174,7 +1174,7 @@ $z=\ln 1+i\left(\frac{\pi}{2}+2k\pi\right)$ ⇒ $\text{Re}=\ln1\approx0$. $e^z$ 
 
 # Mathe – Polynomdivision & Restsatz
 
-Quelldokument für die Klausurvorbereitung (Thema 8 von 8 im Fach Mathe). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
+Quelldokument für die Klausurvorbereitung (Thema 8 von 8 im Fach Mathe, Studiengang Facility Management). Inhalt nach deiner Zusammenfassung und den Klausurhinweisen; ❗ = laut Unterlagen klausurrelevant.
 
 ## Klausurrahmen Mathe
 

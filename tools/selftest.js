@@ -161,13 +161,23 @@ const DATEIEN=new Set(cp.execSync('git ls-files',{cwd:root,encoding:'utf8'}).spl
     try{const nb=path.join(root,'..',name);liste=require('fs').existsSync(path.join(nb,'.git'))?cp.execSync('git ls-files',{cwd:nb,encoding:'utf8'})
       :(()=>{const t=require('fs').mkdtempSync(path.join(require('os').tmpdir(),'medien-'));cp.execSync(`git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/${m[1]}/${name} "${t}"`,{stdio:'pipe'});return cp.execSync('git ls-tree -r --name-only HEAD',{cwd:t,encoding:'utf8'})})()}
     catch(e){errs.push('Medien-Repo '+name+' nicht erreichbar (öffentlich?) – '+url)}
-    const L=new Set((liste||'').split('\n'));return REPOS[n]={name,da:f=>!liste||L.has(f),L,ok:!!liste}};
+    const L=new Set((liste||'').split('\n'));return REPOS[n]={name,owner:m&&m[1],url,da:f=>!liste||L.has(f),L,ok:!!liste}};
   const medien=new Set(),pruef=(k,f,was)=>{const r=repo(SEM[k]||1);medien.add(r.name+'/'+f);if(!r.da(f))errs.push(was+' fehlt in '+r.name+': '+f)};
   for(const k in VIDEO)pruef(k,'video/'+k+'.mp4','Video');
   for(const id of res[1])if(POD[id]&&!NLM[id])pruef(id,'podcast/'+id+'.mp3','MP3');
   for(const k in NLM)for(const [n] of NLM[k])pruef(k,'podcast/nlm/'+n+'.m4a','M4A');
   const istMedium=f=>/^(video|podcast)\/.*\.(mp4|mp3|m4a)$/.test(f);
   for(const r of Object.values(REPOS))if(r.ok)for(const f of r.L)if(istMedium(f)&&!medien.has(r.name+'/'+f))errs.push('Mediendatei wird nirgends benutzt: '+r.name+'/'+f);
+  // Nur auf GitHub (CI): liefert GitHub Pages das Medien-Repo aus, und wie voll ist es? (Pages erlaubt 1 GB pro Repo)
+  if(process.env.CI)for(const r of Object.values(REPOS))if(r.ok&&r.owner){
+    const f=[...medien].find(x=>x.startsWith(r.name+'/')).slice(r.name.length+1);
+    const st=await fetch(r.url+f,{method:'HEAD'}).then(x=>x.status,e=>e.message);
+    if(st!==200)errs.push(`Medien-Repo ${r.name} liefert nicht aus (Settings → Pages → Branch main): ${r.url+f} → ${st}`);
+    const h=process.env.GH_TOKEN?{authorization:'Bearer '+process.env.GH_TOKEN}:{};
+    const t=await fetch(`https://api.github.com/repos/${r.owner}/${r.name}/git/trees/HEAD?recursive=1`,{headers:h}).then(x=>x.json(),()=>({}));
+    if(!t.tree){console.log(`::warning::Größe von ${r.name} nicht abrufbar: ${t.message||'keine Antwort'}`);continue}
+    const mb=Math.floor(t.tree.reduce((s,x)=>s+(x.size||0),0)/1048576);console.log(`Medien-Repo ${r.name}: ${mb} MB`);
+    if(mb>800)console.log(`::warning::Medien-Repo ${r.name} hat ${mb} MB, GitHub Pages erlaubt 1024 MB. Videos kleiner rechnen (notebooklm/ANLEITUNG.md, Abschnitt 4).`)}
   for(const f of DATEIEN)if(istMedium(f)&&!medien.has('diesem Repo/'+f))errs.push(MED?'Mediendatei gehört ins Medien-Repo des Semesters, nicht hierher: '+f:'Mediendatei wird nirgends benutzt: '+f);
   // tools/tts.py liest die Skripte als JSON zwischen erster { und letzter } aus podcast.js
   if(da('podcast.js')){const src=require('fs').readFileSync(path.join(root,'podcast.js'),'utf8');try{JSON.parse(src.slice(src.indexOf('{'),src.lastIndexOf('}')+1))}catch(e){errs.push('podcast.js ist für tools/tts.py nicht lesbar: '+e.message)}}
