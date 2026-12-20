@@ -112,6 +112,15 @@ const {chromium}=require('playwright');
      focusUi(false);foStart(25);Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});foTick();FO.hid-=31e3;delete document.hidden;foTick();
      if(FO||S.xp!==x0+50||!/verloren/.test($('focus').textContent))bad.push('Tab verlassen bricht Fokus nicht ab');
      $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
+    // Fokus-Leiste, Aufgabenziel (+50 % Bonus), Gedankenparkplatz, Zwischenziel, Tab-Titel, Auswertung
+    {const x0=S.xp,f0=S.fok,t0=document.title;foStart(25,'Kapitel 2',10);if(!$('fbar')||!/Kapitel 2/.test($('fbar').textContent))bad.push('Fokus-Leiste fehlt');
+     for(let i=0;i<10;i++)foLog(i!==3);if(!/9 \/ 10 richtig/.test($('fbs').textContent))bad.push('Fokus-Leiste zählt falsch: '+$('fbs').textContent);
+     $('fbn').click();$('fpin').value='Mail schreiben';$('fpark').requestSubmit();if(FO.notes[0]!=='Mail schreiben'||$('fpark'))bad.push('Gedankenparkplatz');
+     FO.left=FO.min*60e3*.7;FO.last=Date.now()-1000;foTick();if(FO.q!==1||!$('ftoast'))bad.push('Zwischenziel fehlt');
+     Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});foTick();if(!/zurück zum Lernen/.test(document.title))bad.push('Tab-Titel warnt nicht');delete document.hidden;foTick();if(document.title!==t0||!FO)bad.push('Tab-Titel bleibt / Fokus weg');
+     foLog(true);S.xp=x0;FO.left=500;FO.last=Date.now()-1000;foTick();if(S.xp!==x0+75)bad.push('Ziel-Bonus falsch: '+(S.xp-x0));
+     if($('fbar')||!/Mail schreiben/.test($('focus').textContent)||!/Aufgabenziel geschafft/.test($('focus').textContent))bad.push('Fokus-Auswertung unvollständig');
+     $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
     // Prüfungsmodus: Themen gleichmäßig verteilt, ein Versuch, Auswertung pro Thema mit Link zum Üben; Boss-Kampf zeigt sie auch
     {const f0=S.f,x0=S.xp,px=JSON.stringify(S.px||{});S.f=Object.keys(SUBJ)[0];const T=fach().topics(),A=T[0].id,B=T[1].id;
      const ans=ok=>{const g=cur.g;if(g.text)$('tin').value=ok?g.text.show:'qqqxyz';else if(g.match)cur.mt=g.match.a.map(a=>ok?a:(a+1)%g.match.r.length);else if(g.choices)cur.sel=ok?g.correct:(g.correct+1)%g.choices.length;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];el.value=String(ok&&'a' in f?f.a:987654.321).replace('.',',')});else cur.click=ok?g.click:[g.click[0]+1,g.click[1]];const r=correct(g);check();return r};   // Aufgaben mit check (z. B. „jedes Vielfache“) kennen keinen festen Wert: Rückgabe sagt, ob die Antwort wirklich richtig war
