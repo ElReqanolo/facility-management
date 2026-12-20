@@ -71,9 +71,9 @@ const DATEIEN=new Set(cp.execSync('git ls-files',{cwd:root,encoding:'utf8'}).spl
     // Medien: NotebookLM-Folgen und Videos erscheinen an Fach und Thema (Testeinträge, danach Originale zurück)
     {const V0={...VIDEO},N0={...NLM},T0=SUBJ[F0].topics()[0].id;for(const k in VIDEO)delete VIDEO[k];for(const k in NLM)delete NLM[k];
      VIDEO[F0]='T';VIDEO[T0]='T';NLM[F0]=[['x','F']];NLM[T0]=[['y','A'],['z','B']];S.f=F0;
-     home();if(!$('vid'))bad.push('Überblicksvideo fehlt auf der Fachseite');if(document.querySelectorAll('audio[src^="podcast/nlm/"]').length!==1)bad.push('Fach-Podcast fehlt auf der Fachseite');
+     home();if(!$('vid'))bad.push('Überblicksvideo fehlt auf der Fachseite');if(document.querySelectorAll('audio[src*="podcast/nlm/"]').length!==1)bad.push('Fach-Podcast fehlt auf der Fachseite');
      lern(T0);if(!$('tvid'))bad.push('Themenvideo fehlt in der Erklärung');
-     pod(T0);if(document.querySelectorAll('audio[src^="podcast/nlm/"]').length!==2||document.querySelector('details'))bad.push('NotebookLM-Podcast-Seite kaputt');
+     pod(T0);if(document.querySelectorAll('audio[src*="podcast/nlm/"]').length!==2||document.querySelector('details'))bad.push('NotebookLM-Podcast-Seite kaputt');
      S.f=FL;home();if($('vid'))bad.push('Fach zeigt Video ohne Eintrag');
      for(const k in VIDEO)delete VIDEO[k];Object.assign(VIDEO,V0);for(const k in NLM)delete NLM[k];Object.assign(NLM,N0)}
     // Lena-und-Tom-Folge (POD) mit Skript, falls die Seite welche hat
@@ -154,11 +154,21 @@ const DATEIEN=new Set(cp.execSync('git ls-files',{cwd:root,encoding:'utf8'}).spl
      S.f=f0;S.xp=x0;S.px=JSON.parse(px)}
     if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
     return [[...new Set(bad)].slice(0,30),Object.values(SUBJ).flatMap(f=>f.topics()).map(t=>t.id)]});
-  const [VIDEO,POD,NLM]=await p.evaluate(()=>[VIDEO,POD,NLM]),medien=new Set();
-  for(const k in VIDEO){const f='video/'+k+'.mp4';medien.add(f);if(!da(f))errs.push('Video fehlt: '+f)}
-  for(const id of res[1])if(POD[id]&&!NLM[id]){const f='podcast/'+id+'.mp3';medien.add(f);if(!da(f))errs.push('MP3 fehlt: '+f)}
-  for(const k in NLM)for(const [n] of NLM[k]){const f='podcast/nlm/'+n+'.m4a';medien.add(f);if(!da(f))errs.push('M4A fehlt: '+f)}
-  for(const f of DATEIEN)if(/^(video|podcast)\/.*\.(mp4|mp3|m4a)$/.test(f)&&!medien.has(f))errs.push('Mediendatei wird nirgends benutzt: '+f);
+  // Medien liegen je Semester in einem eigenen Repo (SITE.medien). Dateiliste: Nachbarordner ../semester-<N>-…, sonst ohne Dateiinhalte von GitHub holen
+  const [VIDEO,POD,NLM,MED,SEM]=await p.evaluate(()=>{const sem={};for(const [k,f] of Object.entries(SUBJ)){sem[k]=f.sem||1;for(const t of f.topics())sem[t.id]=f.sem||1}return [VIDEO,POD,NLM,SITE.medien||'',sem]});
+  const REPOS={},repo=n=>{if(!MED)return {name:'diesem Repo',da};if(REPOS[n])return REPOS[n];
+    const url=MED.replace('{n}',n),m=url.match(/^https:\/\/([\w-]+)\.github\.io\/([\w.-]+)\/$/),name=m?m[2]:url;let liste=null;
+    try{const nb=path.join(root,'..',name);liste=require('fs').existsSync(path.join(nb,'.git'))?cp.execSync('git ls-files',{cwd:nb,encoding:'utf8'})
+      :(()=>{const t=require('fs').mkdtempSync(path.join(require('os').tmpdir(),'medien-'));cp.execSync(`git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/${m[1]}/${name} "${t}"`,{stdio:'pipe'});return cp.execSync('git ls-tree -r --name-only HEAD',{cwd:t,encoding:'utf8'})})()}
+    catch(e){errs.push('Medien-Repo '+name+' nicht erreichbar (öffentlich?) – '+url)}
+    const L=new Set((liste||'').split('\n'));return REPOS[n]={name,da:f=>!liste||L.has(f),L,ok:!!liste}};
+  const medien=new Set(),pruef=(k,f,was)=>{const r=repo(SEM[k]||1);medien.add(r.name+'/'+f);if(!r.da(f))errs.push(was+' fehlt in '+r.name+': '+f)};
+  for(const k in VIDEO)pruef(k,'video/'+k+'.mp4','Video');
+  for(const id of res[1])if(POD[id]&&!NLM[id])pruef(id,'podcast/'+id+'.mp3','MP3');
+  for(const k in NLM)for(const [n] of NLM[k])pruef(k,'podcast/nlm/'+n+'.m4a','M4A');
+  const istMedium=f=>/^(video|podcast)\/.*\.(mp4|mp3|m4a)$/.test(f);
+  for(const r of Object.values(REPOS))if(r.ok)for(const f of r.L)if(istMedium(f)&&!medien.has(r.name+'/'+f))errs.push('Mediendatei wird nirgends benutzt: '+r.name+'/'+f);
+  for(const f of DATEIEN)if(istMedium(f)&&!medien.has('diesem Repo/'+f))errs.push(MED?'Mediendatei gehört ins Medien-Repo des Semesters, nicht hierher: '+f:'Mediendatei wird nirgends benutzt: '+f);
   // tools/tts.py liest die Skripte als JSON zwischen erster { und letzter } aus podcast.js
   if(da('podcast.js')){const src=require('fs').readFileSync(path.join(root,'podcast.js'),'utf8');try{JSON.parse(src.slice(src.indexOf('{'),src.lastIndexOf('}')+1))}catch(e){errs.push('podcast.js ist für tools/tts.py nicht lesbar: '+e.message)}}
   // ?v=-Nummern in index.html passen zum Inhalt der Dateien (sonst lädt der Browser alte Dateien aus dem Cache)

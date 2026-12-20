@@ -1,6 +1,6 @@
 # Lern-Quest – wie die Seite funktioniert
 
-Gilt für beide Lern-Seiten (mathe-lernen und bwl-sportmanagement). Die Seiten unterscheiden sich nur in ihren Fächern und Themen; alles hier ist bei beiden gleich. Was auf einer Seite gelernt wird, steht in ihrer `README.md`.
+Gilt für beide Lern-Seiten (facility-management und bwl-sportmanagement). Die Seiten unterscheiden sich nur in ihren Fächern und Themen; alles hier ist bei beiden gleich. Was auf einer Seite gelernt wird, steht in ihrer `README.md`.
 
 ## Funktionen
 
@@ -22,7 +22,7 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 
 **Karteikarten** (Leitner-System) in jedem Fach – für das ganze Fach (Karte auf der Themenseite) oder pro Thema (Knopf „🗂️ Karten“). Nach dem Umdrehen bewertest du dich selbst: ❌ **Nicht gewusst** → Karte kommt in derselben Runde nach drei Karten wieder · 🤔 **Unsicher** → ein Fach zurück · ✅ **Gewusst** → ein Fach weiter. Fach 1–5 heißt 1, 3, 7, 14 und 30 Tage Pause. Pro Runde kommen alle fälligen Karten und bis zu 15 neue. Die Karten entstehen automatisch aus der Fragenbank (`QB`, richtige Antwort + Erklärung auf der Rückseite), den Zeilen der Formelsammlung und dem optionalen Themen-Feld `karten:[[vorne, hinten], …]`. Der Fortschritt steht im Speicherstand (`S.kk`).
 
-**Podcasts** 🎧 (Knopf „🎧 Podcast“ am Thema; dort Tempo 1× bis 1,75× und „Nächste Folge“): NotebookLM-Folgen aus `NLM` in `medien.js` (Audio in `podcast/nlm/`, mehrere Folgen pro Thema möglich, unter der Fach-ID die Folgen fürs ganze Fach). Themen ohne NotebookLM-Folge können eine Lena-und-Tom-Folge (Computerstimmen) haben: Skript in `POD` in `podcast.js`, Audio in `podcast/<id>.mp3`, vertont offline mit [Piper](https://github.com/rhasspy/piper) über `python3 tools/tts.py <stimmen-ordner> <id>` (Anleitung oben in der Datei).
+**Podcasts** 🎧 (Knopf „🎧 Podcast“ am Thema; dort Tempo 1× bis 1,75× und „Nächste Folge“): NotebookLM-Folgen aus `NLM` in `medien.js` (Audio in `podcast/nlm/` im Medien-Repo, mehrere Folgen pro Thema möglich, unter der Fach-ID die Folgen fürs ganze Fach). Themen ohne NotebookLM-Folge können eine Lena-und-Tom-Folge (Computerstimmen) haben: Skript in `POD` in `podcast.js`, Audio in `podcast/<id>.mp3` im Medien-Repo, vertont offline mit [Piper](https://github.com/rhasspy/piper) über `python3 tools/tts.py <stimmen-ordner> <id>` (Anleitung oben in der Datei).
 
 **Videos** 🎬: Überblicksvideo je Fach auf der Fachseite (`video/<fach>.mp4`) und Themenvideos oben in der Erklärung (`video/<themen-id>.mp4`), eingetragen in `VIDEO` in `medien.js`. Erstellen, verkleinern und einbauen: `notebooklm/ANLEITUNG.md`.
 
@@ -32,17 +32,30 @@ Nur diese Dateien sind je Seite verschieden (die Fächer und Themen):
 
 - `site.js` – Titel, Name, Speicher-Schlüssel, Startfach, Farbe je Fach.
 - `<fach>.js` – je ein Fach: Fragenbank (`QB`), Generatoren (`G`), Themenliste mit Spickzettel, Erklärung (`lern`), Karteikarten, Eintrag `SUBJ.<fach>`.
-- `medien.js` und `podcast.js` – Videos, NotebookLM-Folgen, Lena-und-Tom-Skripte; Dateien in `video/` und `podcast/`.
+- `medien.js` und `podcast.js` – Videos, NotebookLM-Folgen, Lena-und-Tom-Skripte. Die Dateien selbst liegen im Medien-Repo des Semesters (siehe unten).
 - `index.html` – bei beiden gleich bis auf die `<script>`-Zeilen der Fach- und Mediendateien.
 - `README.md`, `notebooklm/` – was gelernt wird und die Quellen dafür.
 
-Alles andere ist bei beiden Seiten gleich, mit dem **Original in mathe-lernen**:
+Alles andere ist bei beiden Seiten gleich, mit dem **Original in facility-management**:
 
 - `engine.js` + `engine.css` – Spiellogik und Design plus gemeinsame Helfer für die Fach-Dateien (`ri`, `pick`, `shuffle`, `de`, `eur`, `tn`, `mc`, `mcq`, `cls`, `KA`, `begriffe`).
 - `tools/` – `selftest.js` (`npm test`), `versionen.js`, `export-notebooklm.js`, `tts.py`.
 - `katex/` (KaTeX 0.16.11, MIT-Lizenz), `.github/workflows/`, `package.json`, `package-lock.json`, `.gitignore`, `.graphifyignore`, diese Datei.
 
-**Neue Funktion bauen:** nur in mathe-lernen. Der Testlauf dort testet die Änderung auch mit den Fächern von bwl-sportmanagement. Nach dem Merge übernimmt bwl-sportmanagement die gemeinsamen Dateien von selbst (Workflow „Engine übernehmen“, stündlich oder sofort über Actions → „Engine übernehmen“ → Run workflow), aber nur, wenn sein Selbsttest damit grün ist. Beide Seiten bleiben eigenständig: Jede hat ihre eigene Kopie und läuft weiter, wenn die andere offline ist. GitHub pausiert stündliche Workflows in Repos ohne Aktivität nach 60 Tagen; dann einmal von Hand starten.
+**Neue Funktion bauen:** nur in facility-management. Der Testlauf dort testet die Änderung auch mit den Fächern von bwl-sportmanagement. Nach dem Merge übernimmt bwl-sportmanagement die gemeinsamen Dateien von selbst (Workflow „Engine übernehmen“, stündlich oder sofort über Actions → „Engine übernehmen“ → Run workflow), aber nur, wenn sein Selbsttest damit grün ist. Beide Seiten bleiben eigenständig: Jede hat ihre eigene Kopie und läuft weiter, wenn die andere offline ist. GitHub pausiert stündliche Workflows in Repos ohne Aktivität nach 60 Tagen; dann einmal von Hand starten.
+
+## Videos und Podcasts: ein Repo je Semester
+
+GitHub Pages erlaubt pro Seite 1 GB. Darum liegen Videos und Podcasts nicht in der Lernseite, sondern je Semester in einem eigenen Repo:
+
+| Semester | facility-management | bwl-sportmanagement |
+|---|---|---|
+| 1 | `semester-1-fm` | `semester-1-dlm` |
+| 2 bis 6 | `semester-2-fm` … `semester-6-fm` | `semester-2-dlm` … `semester-6-dlm` |
+
+Darin dieselben Ordner wie früher: `video/<id>.mp4`, `podcast/nlm/<name>.m4a`, `podcast/<id>.mp3`. In `site.js` steht unter `medien` die Adresse mit `{n}` als Platzhalter für das Semester. Die Seite nimmt das Semester des Fachs (`sem:` im `SUBJ`-Eintrag) und lädt z. B. `https://elreqanolo.github.io/semester-2-fm/video/<id>.mp4`. Gehörte Folgen und XP merkt sich die Seite weiter unter dem kurzen Pfad (`video/…`, `podcast/…`), deshalb dürfen sich Dateinamen nie ändern.
+
+**Neues Semester mit Medien:** Repo `semester-<N>-fm` bzw. `semester-<N>-dlm` anlegen (öffentlich), `.nojekyll` hineinlegen, Dateien in `video/` und `podcast/` ablegen, Settings → Pages → Branch `main`, Ordner `/` → Save. In der Lernseite nur `medien.js` ergänzen. Fehlt eine Datei im Medien-Repo oder liegt dort eine ungenutzte, meldet das der Selbsttest. Er liest die Dateiliste aus dem Nachbarordner (`../semester-<N>-…`), sonst direkt von GitHub; Medien in der Lernseite selbst meldet er als Fehler.
 
 **Neues Fach:** eigene `<fach>.js` anlegen, in `index.html` vor `medien.js` einbinden, in `site.js` unter `hue` einen Farbton ergänzen. Mit `sem:2` (bis `sem:6`) im `SUBJ`-Eintrag erscheint es unter dem passenden Semester. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
 
