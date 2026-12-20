@@ -114,7 +114,7 @@ const {chromium}=require('playwright');
      $('focus').remove();foPaint();S.xp=x0;S.fok=f0}
     // Prüfungsmodus: Themen gleichmäßig verteilt, ein Versuch, Auswertung pro Thema mit Link zum Üben; Boss-Kampf zeigt sie auch
     {const f0=S.f,x0=S.xp,px=JSON.stringify(S.px||{});S.f=Object.keys(SUBJ)[0];const T=fach().topics(),A=T[0].id,B=T[1].id;
-     const ans=ok=>{const g=cur.g;if(g.text)$('tin').value=ok?g.text.show:'qqqxyz';else if(g.match)cur.mt=g.match.a.map(a=>ok?a:(a+1)%g.match.r.length);else if(g.choices)cur.sel=ok?g.correct:(g.correct+1)%g.choices.length;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];el.value=String(ok&&'a' in f?f.a:987654.321).replace('.',',')});else cur.click=ok?g.click:[g.click[0]+1,g.click[1]];check()};
+     const ans=ok=>{const g=cur.g;if(g.text)$('tin').value=ok?g.text.show:'qqqxyz';else if(g.match)cur.mt=g.match.a.map(a=>ok?a:(a+1)%g.match.r.length);else if(g.choices)cur.sel=ok?g.correct:(g.correct+1)%g.choices.length;else if(g.fields)document.querySelectorAll('.fields input').forEach((el,i)=>{const f=g.fields[i];el.value=String(ok&&'a' in f?f.a:987654.321).replace('.',',')});else cur.click=ok?g.click:[g.click[0]+1,g.click[1]];const r=correct(g);check();return r};   // Aufgaben mit check (z. B. „jedes Vielfache“) kennen keinen festen Wert: Rückgabe sagt, ob die Antwort wirklich richtig war
      pruefung();if(document.querySelectorAll('.pts input').length!==T.length||!document.querySelectorAll('.pts input:checked').length)bad.push('Prüfung: Themenauswahl fehlt');
      $('pnone').click();if(!$('pgo').disabled)bad.push('Prüfung: ohne Thema startbar');
      pStart([A,B],10);const c={};cur.plan.forEach(id=>c[id]=(c[id]||0)+1);if(c[A]!==5||c[B]!==5)bad.push('Prüfung: Verteilung ungleich '+JSON.stringify(c));
@@ -129,7 +129,7 @@ const {chromium}=require('playwright');
       else{if(!r.querySelector('.rq.bad .ra.yes')||!r.querySelector('.rq.bad .sol').textContent.trim())bad.push('Rückblick: richtige Antwort oder Lösungsweg fehlt');if(r.querySelector('.katex-error')||/undefined|NaN/.test(r.textContent))bad.push('Rückblick: Anzeige kaputt');
        r.querySelectorAll('[aria-pressed]')[1].click();if([...r.querySelectorAll('.rq')].filter(x=>x.offsetParent).length!==5)bad.push('Rückblick: Filter „Nur falsche“ kaputt')}}
      start(null);cur.log=[{id:A,ok:true},{id:B,ok:false}];cur.n=10;next();if(!document.querySelector('.ausw .arow.weak'))bad.push('Boss: keine Themen-Auswertung');
-     start(null);for(let i=0;i<3&&!(cur.n>=10||cur.lives<=0);i++){const id=cur.t.id;ans(i!==1);if(cur.log[i].id!==id||cur.log[i].ok!==(i!==1))bad.push('Boss: Thema nicht mitgespeichert');check()}
+     start(null);for(let i=0;i<3&&!(cur.n>=10||cur.lives<=0);i++){const id=cur.t.id,ok=ans(i!==1);if(cur.log[i].id!==id||cur.log[i].ok!==ok)bad.push('Boss: Thema nicht mitgespeichert');check()}
      while($('chk')&&$('qc')){ans(false);check()}if(!document.querySelector('.rb .rq.bad'))bad.push('Boss: Fragen-Rückblick fehlt');
      S.f=f0;S.xp=x0;S.px=JSON.parse(px)}
     if(!document.querySelector('.intro'))bad.push('Startbildschirm fehlt');
