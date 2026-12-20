@@ -1,5 +1,5 @@
 // ===== Mathe: LGS, Vektoren, Ebenen, Abstände, komplexe Zahlen, Polynome (+ Probeklausur HM1) =====
-// nutzt ri, pick, shuffle, md, gaussSvg, G, SUBJ aus index.html
+// nutzt ri, pick, shuffle, md, gaussSvg, G, SUBJ aus engine.js
 
 const rnz=(a,b)=>{let x;do x=ri(a,b);while(!x);return x};
 const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(k,a)=>a.map(x=>k*x);

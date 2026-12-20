@@ -1,8 +1,6 @@
 // ===== Facility Management: FM1 Grundlagen Teil 1–3 (TFM 2026) =====
-// nutzt de, tn, mc, mcq, QB, G, SUBJ aus index.html
+// nutzt de, tn, mc, mcq, QB, G, SUBJ aus engine.js
 
-// Zuordnungsaufgabe: {Kategorie:[Beispiele]} → Beispiel ziehen, Kategorie wählen
-function cls(map,q,sol){const ks=Object.keys(map),k=pick(ks),it=pick(map[k]);return withAlt(mc(q(it),k,ks.filter(x=>x!==k),sol?sol(k,it):`Richtig: <b>${k}</b>`),{match:()=>zuo(map,q('…')+'<br><span class="mut">Ordne jede Zeile richtig zu.</span>')})}
 
 const LM_SEQ=['Rahmenvereinbarung','Implementierung','Detailvereinbarung','Arbeitsvorbereitung','Leistungsfreigabe','Leistungserbringung','Leistungskontrolle','Leistungsdokumentation','Leistungsabnahme','Leistungsverwaltung','Leistungsverbesserung'];
 const LM_PH={

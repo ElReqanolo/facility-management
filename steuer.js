@@ -1,5 +1,5 @@
 // ===== Steuerlehre: Allgemeiner Teil, Verfahrensrecht, Einkommensteuer-Begriffe (Klausur: 30 Min, 30 P, ohne Gesetz, ohne Paragraphen) =====
-// nutzt ri, pick, shuffle, mc, mcq, QB, G, SUBJ aus index.html und cls aus fm.js
+// nutzt ri, pick, shuffle, mc, mcq, QB, G, SUBJ, cls aus engine.js
 
 // ---------- Daten ----------
 const ABGABEN={

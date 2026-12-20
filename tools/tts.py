@@ -1,12 +1,13 @@
 # Vertont die Skripte aus podcast.js mit Piper (offline, zwei deutsche Stimmen) zu podcast/<id>.mp3.
-# Einmalig: pip install piper-tts  ·  Stimmen (Ordner = 1. Argument, Standard: podcast/stimmen):
+# Einmalig: pip install piper-tts  ·  Stimmen (Ordner = 1. Argument, Standard: tools/stimmen, steht in .gitignore):
 #   https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-kerstin-low.tar.gz  (Lena)
 #   https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-thorsten-low.tar.gz (Tom)
-# Aufruf: python3 podcast/tts.py [stimmen-ordner] [themen-id ...]   (ohne IDs: alle Folgen). Braucht ffmpeg.
+# Aufruf: python3 tools/tts.py [stimmen-ordner] [themen-id ...]   (ohne IDs: alle Folgen). Braucht ffmpeg.
 import io, json, os, re, subprocess, sys, wave
 from piper import PiperVoice
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
 
 def voice(path):
     v = PiperVoice.load(path)
@@ -42,9 +43,9 @@ def render(script, voices, out):
 
 if __name__ == '__main__':
     vdir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'stimmen')
-    src = open(os.path.join(HERE, '..', 'podcast.js'), encoding='utf-8').read()
+    src = open(os.path.join(ROOT, 'podcast.js'), encoding='utf-8').read()
     pod = json.loads(src[src.index('{'):src.rindex('}') + 1])
     voices = {'LENA': voice(os.path.join(vdir, 'de-kerstin-low.onnx')), 'TOM': voice(os.path.join(vdir, 'de-thorsten-low.onnx'))}
     for tid in sys.argv[2:] or pod:
-        render(pod[tid], voices, os.path.join(HERE, tid + '.mp3'))
+        render(pod[tid], voices, os.path.join(ROOT, 'podcast', tid + '.mp3'))
         print(tid, 'fertig', flush=True)
