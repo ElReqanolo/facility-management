@@ -1,6 +1,8 @@
 // ===== Lern-Quest-Engine: Spiellogik für mathe-lernen und bwl-sportmanagement =====
-// Diese Datei ist in beiden Repos identisch. Seitenspezifisches steht in site.js, Medien in medien.js.
-// Änderungen hier immer in beiden Repos machen; der Testlauf auf GitHub warnt, wenn sie auseinanderlaufen.
+// Das Original liegt in mathe-lernen. Nur dort ändern: bwl-sportmanagement übernimmt engine.js, engine.css,
+// katex/ und die gemeinsamen Werkzeuge automatisch (Workflow „Engine übernehmen“, stündlich, nur wenn sein Test grün ist).
+// Seitenspezifisches steht in site.js, Medien in medien.js des jeweiligen Repos.
+document.title=SITE.title;
 // ---------- Helfer ----------
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
