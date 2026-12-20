@@ -54,6 +54,6 @@ const slug=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').repl
 3. Rechts im Studio auf „Audio Overview“ (Podcast) oder „Video Overview“ (Lernvideo) tippen. Über „Anpassen“ Sprache Deutsch wählen und einen Fokus angeben, z. B.:
    „Konzentriere dich nur auf das Thema ${faecher[0].topics[0].name}. Erkläre es mit Beispielen, beantworte die Klausuraufgabe aus der Quelle Schritt für Schritt und nenne die typischen Fehler.“
 4. Für eine Folge pro Thema: im Quellenbereich nur die eine Themen-Datei anhaken und dann die Audio- oder Video-Zusammenfassung erzeugen.
-5. Fertige Dateien kommen nach \`podcast/nlm/\` bzw. \`video/\` und werden in \`medien.js\` (NLM bzw. VIDEO) eingetragen, danach \`node tools/versionen.js\` – Details im README.
+5. Fertige Dateien kommen ins Medien-Repo des Semesters (\`semester-<N>-…\`, siehe LERN-QUEST.md) nach \`podcast/nlm/\` bzw. \`video/\` und werden in \`medien.js\` (NLM bzw. VIDEO) eingetragen, danach \`node tools/versionen.js\` – Details im README.
 `);
   console.log(faecher.map(f=>f.name+': '+f.topics.length+' Themen').join(', ')+' → '+out);await b.close()})();

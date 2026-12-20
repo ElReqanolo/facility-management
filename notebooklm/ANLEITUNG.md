@@ -46,7 +46,7 @@ ffmpeg -i quelle.mp4 -c:v libx264 -preset slow -crf 30 -tune stillimage -c:a aac
 
 ## 5. Auf der Seite einbauen
 
-1. Dateien mit dem Namen aus der Tabelle unten ablegen: Podcast nach `podcast/nlm/`, Video nach `video/`.
+1. Dateien mit dem Namen aus der Tabelle unten ablegen: Podcast nach `podcast/nlm/`, Video nach `video/`, beides im Medien-Repo des Semesters (`semester-<N>-fm` bzw. `semester-<N>-dlm`, siehe LERN-QUEST.md).
 2. In `medien.js` eintragen: Podcast im Block `NLM` (`lgs:[['lgs','Titel']],`), Video im Block `VIDEO` (`lgs:'Titel',`). Fach-Folgen und Überblicksvideos stehen unter der Fach-ID (`mathe`). Neue Folgen heißen nach der Themen-ID, mehrere an einem Thema `<themen-id>-1`, `<themen-id>-2`. Vorhandene Dateien nicht umbenennen: Der Speicherstand merkt sich gehörte Folgen über den Dateinamen.
 3. `node tools/versionen.js` ausführen, damit der Browser die neue Version lädt.
 4. `npm test` meldet, falls eine eingetragene Datei fehlt, eine Datei nirgends eingetragen ist oder Schritt 3 vergessen wurde.
