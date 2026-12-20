@@ -740,7 +740,7 @@ const tex=el=>{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{
   el.querySelectorAll('.katex-display,table.h').forEach(x=>{if(x.scrollWidth>x.clientWidth)x.tabIndex=0})};   // breite Formel/Tabelle: per Tastatur scrollbar
 const stars=n=>n>=30?'★★★':n>=15?'★★☆':n>=5?'★☆☆':'☆☆☆';
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mq-theme',t)}catch(e){}hud()}
-const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
+const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t&&!FO){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
 // ---------- Level-Belohnungen ----------
 const RANKS=[[1,'Neuling','🌱'],[2,'Lehrling','📘'],[4,'Entdecker','🧭'],[7,'Kenner','🔎'],[10,'Profi','🎯'],[15,'Experte','🧠'],[20,'Meister','🏆'],[30,'Großmeister','👑'],[40,'Gelehrter','📜'],[55,'Professor','🎓'],[70,'Koryphäe','💫'],[85,'Genie','⚡'],[100,'Legende','🌟']];
 // Level L braucht 100+20·(L−1) XP mehr als das vorige → Legende (Level 100) bei ~107.000 XP, ausgelegt auf alle 6 Semester
@@ -766,7 +766,8 @@ function xpByFach(){if(!S.xf){const ok={};let all=0;for(const k in SUBJ){ok[k]=S
 function addXP(n){xpByFach();const k=SUBJ[S.f]?S.f:'';S.xf[k]=(S.xf[k]||0)+n;S.xp+=n}
 function xpInfo(){const X=xpByFach(),R=Object.keys(SUBJ).map(k=>[SUBJ[k].emo+' '+(SUBJ[k].short||SUBJ[k].name),X[k]||0]);if(X[''])R.push(['✨ Ohne Fach',X['']]);R.sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...R.map(r=>r[1]));
   pop('xp',`<small>⭐ XP pro Fach</small><ul class="xpf">${R.map(([n,v])=>`<li><span>${n}</span><b>${v.toLocaleString('de-DE')}</b><i style="width:${v/m*100}%"></i></li>`).join('')}</ul><span class="now">Gesamt: ${S.xp.toLocaleString('de-DE')} XP</span>`)}
-function levelUp(n,j){j=j||{};sfx('level');const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
+function levelUp(n,j){if(FO){foToast(`⬆️ Level ${n} erreicht${rankOf(n)!==rankOf(n-1)?' · neuer Rang: '+rankOf(n):''}`);return}   // im Fokus nur ein kurzer Hinweis, keine Animation
+  j=j||{};sfx('level');const gifts=[j.tip>0?'+1 💡 Tipp-Joker':'💡 Tipp-Joker voll ('+JMAX+')',j.skip>0?'+1 ⏭️ Überspring-Joker':'⏭️ Überspring-Joker voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
   e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div><div class="gifts">${gifts.map(x=>`<span>${x}</span>`).join('')}</div>`+
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
   document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
@@ -816,11 +817,12 @@ function fx(cv){const c=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);l
 function countUp(e){const to=+e.dataset.count,t0=performance.now();if(calm()||!to)return;
   (function f(t){const k=Math.min(1,(t-t0)/1400);e.textContent=Math.round(to*(1-(1-k)**4)).toLocaleString('de-DE');if(k<1)requestAnimationFrame(f)})(t0)}
 function countXP(){const e=$('xp'),to=S.xp,from=e.dataset.v==null?to:+e.dataset.v;e.dataset.v=to;
-  if(from===to||calm()){e.textContent=to.toLocaleString('de-DE')+' XP';return}
+  if(from===to||calm()||FO){e.textContent=to.toLocaleString('de-DE')+' XP';return}
   e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');const t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/800);e.textContent=Math.round(from+(to-from)*(1-(1-k)**3)).toLocaleString('de-DE')+' XP';if(k<1&&+e.dataset.v===to)requestAnimationFrame(f)})(t0)}
 // Belohnung für eine richtige Antwort: immer ein Ton (Meilenstein-Fanfare bei 5/10/15/20/30…, bei Level-up übernimmt dessen Ton), +XP fliegt in die Kopfzeile, Funken am Knopf, ab Serie 3 ein Combo-Banner
-function reward(n){const lv=$('lvl').textContent;if(!(lv&&lvlOf()>+lv.slice(6)))sfx(isMile(S.streak)?'streak':'ok',S.streak);if(calm())return;const b=$('chk'),x=$('xp');if(!b||!x)return;const r=b.getBoundingClientRect(),t=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+function reward(n){const lv=$('lvl').textContent;if(FO){sfx('ok');return}   // im Fokus: nur der kurze Richtig-Ton, keine fliegenden XP, Funken oder Serien-Banner
+  if(!(lv&&lvlOf()>+lv.slice(6)))sfx(isMile(S.streak)?'streak':'ok',S.streak);if(calm())return;const b=$('chk'),x=$('xp');if(!b||!x)return;const r=b.getBoundingClientRect(),t=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   const e=document.createElement('div');e.className='flyxp';e.textContent='+'+n+' XP';e.style.left=cx+'px';e.style.top=cy+'px';document.body.appendChild(e);
   e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-150%) scale(1.35)',opacity:1,offset:.3},{transform:`translate(calc(-50% + ${t.left+t.width/2-cx}px),calc(-50% + ${t.top+t.height/2-cy}px)) scale(.45)`,opacity:.3}],{duration:1150,easing:'cubic-bezier(.55,0,.25,1)'}).onfinish=()=>e.remove();
   for(let i=0;i<26;i++){const d=document.createElement('i'),a=Math.random()*Math.PI*2,v=50+Math.random()*110;d.className='spk';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=pick(['#a78bfa','#fbbf24','#34d399','#f472b6','#60a5fa']);document.body.appendChild(d);
@@ -869,7 +871,7 @@ function menu(open){let m=$('menu');const bg=$('burger');
     else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const f=document.activeElement.classList.contains('msem');fill(S.sem+(e.key==='ArrowRight'?1:-1));(f?m.querySelector(`.msem[data-n="${S.sem}"]`):B[i]).focus({preventScroll:true})}
     else if(e.key==='Tab'){const F=[m.querySelector('.mx'),...m.querySelectorAll('.msem'),B[i],...m.querySelectorAll('.ml')],x=F.indexOf(document.activeElement);e.preventDefault();F[(x+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});   // Fokus bleibt im Menü
   requestAnimationFrame(()=>B[i].focus({preventScroll:true}))}
-function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
+function confetti(){if(FO)return;for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 // ---------- Fokus-Timer ----------
 // Die Zeit läuft nur, solange gelernt wird (Antwort prüfen, Karteikarte bewerten, Video/Podcast läuft). Nach FO_IDLE ohne Aktivität hält sie an,
 // Tab länger als FO_AWAY verlassen = Fokus verloren. Bonus pro Minute: ab 25 Min ×2, ab 45 ×3, ab 60 ×4.
@@ -877,7 +879,7 @@ function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span')
 // Gedankenparkplatz 💭, Zwischenziele bei jedem Viertel, Tab-Titel zählt runter, wenn man weg ist, Auswertung am Ende.
 // shortcut: die laufende Session lebt nur im Arbeitsspeicher, Neuladen der Seite beendet sie ohne Bonus; bei Bedarf in sessionStorage sichern
 const FO_IDLE=180e3,FO_AWAY=30e3,foXp=m=>m*(m>=60?4:m>=45?3:m>=25?2:1),foZb=m=>Math.round(foXp(m)/2),foC=2*Math.PI*46,FO_ZIELE=[0,10,20,30];
-let FO=null,foTitle=document.title;
+var FO=null,foTitle=document.title;   // var: bump/reward/levelUp stehen weiter oben und fragen FO ab
 const foAct=()=>{if(FO)FO.act=Date.now()};
 const mmss=ms=>{const s=Math.ceil(Math.max(0,ms)/1e3);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const escF=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
