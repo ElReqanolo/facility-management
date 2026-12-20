@@ -24,7 +24,7 @@ jobs:
       - name: Gemeinsame Dateien aus mathe-lernen holen
         id: holen
         run: |
-          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ElReqanolo/mathe-lernen /tmp/original
+          git clone -q --depth 1 --branch main --filter=blob:none --sparse https://github.com/ElReqanolo/mathe-lernen /tmp/original
           git -C /tmp/original sparse-checkout set katex tools
           for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md; do rm -rf "$f"; cp -r "/tmp/original/$f" "$f"; done
           git add -A engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md

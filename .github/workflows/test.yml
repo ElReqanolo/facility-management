@@ -22,7 +22,7 @@ jobs:
         # bwl-sportmanagement übernimmt sie automatisch; hier fällt vorher auf, wenn sie dort etwas kaputt machen würden
         if: github.repository == 'ElReqanolo/mathe-lernen'
         run: |
-          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ElReqanolo/bwl-sportmanagement /tmp/andere
+          git clone -q --depth 1 --branch main --filter=blob:none --sparse https://github.com/ElReqanolo/bwl-sportmanagement /tmp/andere
           git -C /tmp/andere sparse-checkout set katex tools
           for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md; do rm -rf "/tmp/andere/$f"; cp -r "$f" "/tmp/andere/$f"; done
           ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/andere/node_modules
@@ -30,7 +30,7 @@ jobs:
       - name: Gemeinsame Dateien nur in mathe-lernen ändern
         if: github.repository != 'ElReqanolo/mathe-lernen'
         run: |
-          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ElReqanolo/mathe-lernen /tmp/original
+          git clone -q --depth 1 --branch main --filter=blob:none --sparse https://github.com/ElReqanolo/mathe-lernen /tmp/original
           git -C /tmp/original sparse-checkout set katex tools .github
           for f in engine.js engine.css katex tools package.json package-lock.json .gitignore .graphifyignore LERN-QUEST.md .github; do
             diff -rq "/tmp/original/$f" "$f" >/dev/null || echo "::warning file=$f::$f weicht von mathe-lernen ab. Gemeinsame Dateien nur dort ändern; hier werden sie beim nächsten Abgleich überschrieben (.github von Hand angleichen)."
