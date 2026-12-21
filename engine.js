@@ -224,6 +224,7 @@ function menu(open){let m=$('menu');const bg=$('burger');
   <div class="mfoot"><span>Level ${l} · ${rankOf(l)} · ${S.xp.toLocaleString('de-DE')} XP</span><span><button class="ml" data-a="subjects">Startseite</button><button class="ml" data-a="ranks">Ränge</button><button class="ml" data-a="toggleTheme">Hell / Dunkel</button></span></div>`;
   document.body.appendChild(m);fx(m.querySelector('canvas'));bg.setAttribute('aria-expanded','true');
   const set=j=>{i=(j+B.length)%B.length;B.forEach((b,k)=>{const d=k-i,li=b.parentNode;li.style.setProperty('--d',d);li.classList.toggle('on',!d);li.classList.toggle('near',Math.abs(d)===1);b.tabIndex=d?-1:0});
+    B.forEach(b=>{const n=b.firstChild;b.parentNode.style.setProperty('--c',n.offsetTop+n.offsetHeight/2+'px')});   // Abstand von Name zu Name, nicht von Kasten zu Kasten: die (unsichtbare) Beschreibung ist je Fach verschieden hoch
     const soon=B[i].dataset.soon;m.querySelector('.mbig').textContent=two(soon||i+1);m.querySelector('.mpage span').textContent=two(i+1)+' / '+two(B.length);m.querySelector('.mpage b').style.width=(i+1)/B.length*100+'%';m.style.setProperty('--hue',HUE[B[i].dataset.k]??260);
     const g=m.querySelector('.mbig');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')};
   // Semester n zeigen: seine Fächer als Kapitel, leeres Semester als „Kommt bald“
