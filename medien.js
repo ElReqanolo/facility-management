@@ -2,9 +2,10 @@
 // VIDEO: Fach-ID (Überblicksvideo, erscheint auf der Fachseite) oder Themen-ID (erscheint oben in der Erklärung) → Titel. Datei: video/<id>.mp4
 Object.assign(VIDEO,{
   // Überblicksvideos je Fach
-  bwl:'BWL-Klausur-Crashkurs',bau:'Baukonstruktion: Klausur-Überblick',fm:'FM: Ultimativer Klausur-Guide',steuer:'Klausur-Guide Steuerlehre',
+  bwl:'BWL-Klausur-Crashkurs',bau:'Baukonstruktion: Klausur-Überblick',fm:'FM: Ultimativer Klausur-Guide',steuer:'Klausur-Guide Steuerlehre',sbv:'Klausur Baugrund & Altlasten',
   // Themenvideos
   s_abg:'Öffentliche Abgaben & Steuern',s_eint:'Einteilung der Steuern & Grundbegriffe',s_recht:'Rechtsquellen & wirtschaftliche Betrachtung',s_verw:'Zuständigkeit der Finanzbehörden',s_frist:'Bekanntgabe & Fristen',s_besch:'Steuerrecht-Bootcamp: Verwaltungsakt & Verjährung',s_einspr:'Rechtsbehelfe',s_est:'Einkommensteuer-Klausur',s_gew:'GewSt & KSt Klausur-Guide',
+  sb_boden:'Fels & Boden',sb_erk:'Baugrunderkundung & Labor',sb_klass:'Bodenklassifikation DIN 18196',sb_gruend:'Setzungen, Grundbruch & Gründungen',sb_grube:'Baugruben, Verbau & Pfähle',sb_wasser:'Grundwasser & Bauwerksschäden',sb_recht:'SBV & Altlasten: Begriffe und Recht',sb_pfad:'Wirkungspfade & Schadstoffe',sb_ablauf:'Stufenweise Altlastenbearbeitung',sb_san:'Sanierung & Arbeitsschutz',sb_wert:'Wertermittlung & Due Diligence',sb_abfall:'Abfall & Entsorgung',sb_geb:'Gebäudeschadstoffe & Rückbau',
   b_grund:'BWL-Crashkurs: Grundlagen',b_kenn:'Rentabilität & Leverage-Effekt',b_recht:'Rechtsformen meistern',b_zus:'Zusammenarbeit von Unternehmen',b_org:'Organisation',b_rw:'Rechnungswesen-Crashkurs',b_fin:'Finanzierung & Investition',b_mgmt:'Management & Ziele',b_ana:'Strategische Analyse',b_strat:'Strategien & BCG-Matrix',
   bau_plan:'Architekt, HOAI & Planungsrecht',bau_lbo:'Gebäudeklassen-Playbook',bau_wand:'Gründung & Mauerwerk',bau_beton:'Stahlbeton & Decken',bau_aw:'Wandaufbau, Dämmstoffe & Türen',bau_waerme:'Wärmeschutz & U-Wert',bau_feuchte:'Feuchte, Wärmebrücken & Schimmel',bau_schall:'Schall & Akustik',bau_treppe:'Treppen & Rampen',bau_dach:'Dächer',bau_plaene:'Pläne verstehen',bau_huelle:'Gebäudehülle',
   f_def:'FM: Ultimativer Spickzettel',f_beruf:'FM: Berufsbild & Einsatzbereiche',f_modell:'FM-Modell nach DIN EN 15221',f_hist:'Vom Gebäudedienst zum FM-Prozess',f_gm:'FM vs. Gebäudemanagement',f_lm:'RealFM-Leistungsmodell',f_fun:'RealFM-Funktionsmodell',f_din:'DIN 32736 & EN 15221'});
@@ -56,4 +57,18 @@ Object.assign(NLM,{
  s_est:[["so-bestehst-du-die-einkommensteuer-klausur","So bestehst du die Einkommensteuer-Klausur"]],
  s_gew:[["der-cheatcode-fuer-gewerbesteuer-und-koerperschaftsteuer","Der Cheatcode für Gewerbesteuer und Körperschaftsteuer"]],
  steuer:[["die-gemeinsten-klausurfallen-der-steuerlehre","Die gemeinsten Klausurfallen der Steuerlehre"]],
+ sb_boden:[["sb_boden","Baugrundwissen vom Drei-Phasen-System bis zum Geologenhammer"]],
+ sb_erk:[["sb_erk","Baugrund und Altlasten im Facility Management"]],
+ sb_klass:[["sb_klass","Bodenklassifikation und Bindigkeit nach DIN 18196"]],
+ sb_gruend:[["sb_gruend","Wie Setzungen und Grundbruch entstehen"]],
+ sb_grube:[["sb_grube","Baugrubensicherung von Böschung bis Schlitzwand"]],
+ sb_wasser:[["sb_wasser","Wie Grundwasser Bauschäden am Gebäude verursacht"]],
+ sb_recht:[["sb_recht","Wer für Altlasten im Baugrund haftet"]],
+ sb_pfad:[["sb_pfad","Schadstoffe und ihre Wirkungspfade im Baugrund"]],
+ sb_ablauf:[["sb_ablauf","Stufenweise Altlastenbearbeitung und wer sie bezahlt"]],
+ sb_san:[["sb_san","Altlastensanierung und Arbeitsschutz für Facility Manager"]],
+ sb_wert:[["sb_wert","Wie verseuchter Baugrund beim Bauen Geld spart"]],
+ sb_abfall:[["sb_abfall","Vom harmlosen Erdaushub zum teuren Sonderabfall"]],
+ sb_geb:[["sb_geb","Gebäudeschadstoffe und Rückbau"]],
+ sbv:[["sbv","Baugrund und Altlasten für die FM-Klausur"]],
 });
