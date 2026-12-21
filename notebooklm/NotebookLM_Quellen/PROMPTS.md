@@ -750,3 +750,203 @@ Erkläre das Thema „Aufgabe 5 & 6: Gewerbe- & Körperschaftsteuer“ aus dem F
 ```
 Erstelle ein Lernvideo zum Thema „Aufgabe 5 & 6: Gewerbe- & Körperschaftsteuer“ (Steuerlehre) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien, rechne ein Beispiel Schritt für Schritt vor und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
 ```
+
+---
+
+# Baugrund & Altlasten
+
+## Baugrund & Altlasten: ganzes Fach (Quelle: `Baugrund_und_Altlasten_alle_Themen.md`)
+
+Dateien: Podcast `podcast/nlm/sbv.m4a` · Video `video/sbv.mp4`
+
+**Podcast:**
+```
+Wiederhole alle Themen des Fachs Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Gehe die Themen in der Reihenfolge der Quelle durch, betone die mit ❗ markierten Klausurschwerpunkte und die typischen Fehler, gib zu jedem Thema ein Praxisbeispiel aus dem Studiengang Facility Management und schließe mit einer kurzen Checkliste, was man vor der Klausur sicher können muss.
+```
+
+**Video:**
+```
+Erstelle ein Überblicksvideo über das ganze Fach Baugrund & Altlasten für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige pro Thema die wichtigsten Definitionen, Formeln und Modelle auf je einer Folie, hebe die mit ❗ markierten Klausurschwerpunkte hervor und ende mit einer Checkliste für die Klausur.
+```
+
+## Baugrund & Altlasten 01: Fels & Boden
+
+Quelle: `Baugrund & Altlasten/01_Fels_und_Boden.md` · Dateien: Podcast `podcast/nlm/sb_boden.m4a` · Video `video/sb_boden.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Fels & Boden“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Fels & Boden“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 02: Baugrunderkundung & Labor
+
+Quelle: `Baugrund & Altlasten/02_Baugrunderkundung_und_Labor.md` · Dateien: Podcast `podcast/nlm/sb_erk.m4a` · Video `video/sb_erk.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Baugrunderkundung & Labor“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management, rechne die Beispielaufgaben Schritt für Schritt vor. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Baugrunderkundung & Labor“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien, rechne ein Beispiel Schritt für Schritt vor und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 03: Bodenklassifikation DIN 18196
+
+Quelle: `Baugrund & Altlasten/03_Bodenklassifikation_DIN_18196.md` · Dateien: Podcast `podcast/nlm/sb_klass.m4a` · Video `video/sb_klass.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Bodenklassifikation DIN 18196“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Bodenklassifikation DIN 18196“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 04: Setzungen, Grundbruch & Gründungen
+
+Quelle: `Baugrund & Altlasten/04_Setzungen_Grundbruch_und_Gruendungen.md` · Dateien: Podcast `podcast/nlm/sb_gruend.m4a` · Video `video/sb_gruend.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Setzungen, Grundbruch & Gründungen“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management, rechne die Beispielaufgaben Schritt für Schritt vor. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Setzungen, Grundbruch & Gründungen“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien, rechne ein Beispiel Schritt für Schritt vor und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 05: Baugruben, Verbau & Pfähle
+
+Quelle: `Baugrund & Altlasten/05_Baugruben_Verbau_und_Pfaehle.md` · Dateien: Podcast `podcast/nlm/sb_grube.m4a` · Video `video/sb_grube.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Baugruben, Verbau & Pfähle“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Baugruben, Verbau & Pfähle“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 06: Grundwasser & Bauwerksschäden
+
+Quelle: `Baugrund & Altlasten/06_Grundwasser_und_Bauwerksschaeden.md` · Dateien: Podcast `podcast/nlm/sb_wasser.m4a` · Video `video/sb_wasser.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Grundwasser & Bauwerksschäden“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Grundwasser & Bauwerksschäden“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 07: SBV & Altlasten: Begriffe und Recht
+
+Quelle: `Baugrund & Altlasten/07_SBV_und_Altlasten_Begriffe_und_Recht.md` · Dateien: Podcast `podcast/nlm/sb_recht.m4a` · Video `video/sb_recht.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „SBV & Altlasten: Begriffe und Recht“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „SBV & Altlasten: Begriffe und Recht“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 08: Wirkungspfade & Schadstoffe
+
+Quelle: `Baugrund & Altlasten/08_Wirkungspfade_und_Schadstoffe.md` · Dateien: Podcast `podcast/nlm/sb_pfad.m4a` · Video `video/sb_pfad.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Wirkungspfade & Schadstoffe“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Wirkungspfade & Schadstoffe“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 09: Stufenweise Altlastenbearbeitung
+
+Quelle: `Baugrund & Altlasten/09_Stufenweise_Altlastenbearbeitung.md` · Dateien: Podcast `podcast/nlm/sb_ablauf.m4a` · Video `video/sb_ablauf.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Stufenweise Altlastenbearbeitung“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management, rechne die Beispielaufgaben Schritt für Schritt vor. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Stufenweise Altlastenbearbeitung“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien, rechne ein Beispiel Schritt für Schritt vor und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 10: Sanierung & Arbeitsschutz
+
+Quelle: `Baugrund & Altlasten/10_Sanierung_und_Arbeitsschutz.md` · Dateien: Podcast `podcast/nlm/sb_san.m4a` · Video `video/sb_san.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Sanierung & Arbeitsschutz“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Sanierung & Arbeitsschutz“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 11: Wertermittlung & Due Diligence
+
+Quelle: `Baugrund & Altlasten/11_Wertermittlung_und_Due_Diligence.md` · Dateien: Podcast `podcast/nlm/sb_wert.m4a` · Video `video/sb_wert.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Wertermittlung & Due Diligence“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management, rechne die Beispielaufgaben Schritt für Schritt vor. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Wertermittlung & Due Diligence“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien, rechne ein Beispiel Schritt für Schritt vor und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 12: Abfall & Entsorgung
+
+Quelle: `Baugrund & Altlasten/12_Abfall_und_Entsorgung.md` · Dateien: Podcast `podcast/nlm/sb_abfall.m4a` · Video `video/sb_abfall.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Abfall & Entsorgung“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Abfall & Entsorgung“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```
+
+## Baugrund & Altlasten 13: Gebäudeschadstoffe & Rückbau
+
+Quelle: `Baugrund & Altlasten/13_Gebaeudeschadstoffe_und_Rueckbau.md` · Dateien: Podcast `podcast/nlm/sb_geb.m4a` · Video `video/sb_geb.mp4`
+
+**Podcast:**
+```
+Erkläre das Thema „Gebäudeschadstoffe & Rückbau“ aus dem Fach Baugrund & Altlasten für meine Klausur im Studiengang Facility Management. Halte dich eng an die Quelle. Erkläre jeden Begriff einfach und mit einem Praxisbeispiel aus dem Studiengang Facility Management, rechne die Beispielaufgaben Schritt für Schritt vor. Gehe die mit ❗ markierten Punkte besonders gründlich durch, nenne die typischen Fehler aus der Quelle und beantworte zum Schluss die Klausuraufgabe aus der Quelle Schritt für Schritt wie in einer Musterlösung.
+```
+
+**Video:**
+```
+Erstelle ein Lernvideo zum Thema „Gebäudeschadstoffe & Rückbau“ (Baugrund & Altlasten) für die Klausur im Studiengang Facility Management. Nutze nur die Quelle. Zeige Definitionen, Formeln, Tabellen und Abgrenzungen übersichtlich auf den Folien, rechne ein Beispiel Schritt für Schritt vor und erkläre jedes Modell mit einem Praxisbeispiel aus dem Studiengang Facility Management. Beende das Video mit der Klausuraufgabe aus der Quelle und ihrer Musterlösung.
+```

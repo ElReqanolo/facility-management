@@ -14,6 +14,8 @@ Spielerische Lernseite für die Fächer unten. Wie die Seite funktioniert, wie s
 
 **Steuerlehre** (`steuer.js`, DHBW Betriebliche Steuerlehre 2026, Klausur 30 Min/30 P ohne Gesetz und Paragraphen): Öffentliche Abgaben & Steuerbegriff · Einteilung der Steuern & Grundbegriffe · Rechtsquellen & wirtschaftliche Betrachtung · Zuständigkeit · Bekanntgabe & Fristen · Verwaltungsakt, Bescheid & Verjährung · Rechtsbehelfe · Einkommensteuer-Begriffe · Aufgabe 5 & 6 (Gewerbe- und Körperschaftsteuer, mit neuen Zahlen bei jedem Aufruf).
 
+**Baugrund & Altlasten (SBV)** (`sbv.js`, Baugrund T4WIW1301 nur mit den Folien aus der OneNote-Auswahl, dazu das ganze Skript „Schädliche Bodenveränderungen/Altlasten“ TFM 2026; Klausurrahmen steht nicht in den Folien): Fels & Boden · Baugrunderkundung & Labor · Bodenklassifikation DIN 18196 · Setzungen, Grundbruch & Gründungen · Baugruben, Verbau & Pfähle · Grundwasser & Bauwerksschäden · SBV & Altlasten: Begriffe und Recht · Wirkungspfade & Schadstoffe · Stufenweise Altlastenbearbeitung · Sanierung & Arbeitsschutz · Wertermittlung & Due Diligence · Abfall & Entsorgung · Gebäudeschadstoffe & Rückbau (Rechenaufgaben zu Aufschlusstiefe, Winkelverdrehung, Schadstofffracht, Grundstücksvergleich und Abbruchmenge mit neuen Zahlen bei jedem Aufruf).
+
 ## Medien
 
 Alle Videos und Podcasts liegen je Semester in einem eigenen Repo (1. Semester: [semester-1-fm](https://github.com/ElReqanolo/semester-1-fm)), damit die Seite unter der 1-GB-Grenze von GitHub Pages bleibt. Details in `LERN-QUEST.md`.
