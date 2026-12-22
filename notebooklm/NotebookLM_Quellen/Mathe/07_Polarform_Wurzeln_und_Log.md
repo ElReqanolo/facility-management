@@ -16,6 +16,10 @@ Statt „wie weit rechts, wie weit oben“ beschreibt die Polarform eine komplex
 
 ### 🛠️ $a+bi$ → Polarform
 
+[Grafik: Komplexe Zahl z=−2+2i mit Betrag r und Winkel 135 Grad]
+
+Der Taschenrechner zeigt nach rechts unten. Weil a negativ ist, kommen 180° dazu.
+
 1. $r=\sqrt{a^2+b^2}$
 2. $\varphi=\arctan\frac ba$
 3. **Quadrant prüfen!** Ist $a<0$ (Punkt links), musst du $180°$ addieren – der Taschenrechner kennt nur die rechte Hälfte.
@@ -28,6 +32,10 @@ $a=r\cos\varphi$, $b=r\sin\varphi$ (Euler: $e^{i\varphi}=\cos\varphi+i\sin\varph
 $2e^{i\pi/3}=2(\cos60°+i\sin60°)=2\left(\tfrac12+i\tfrac{\sqrt3}{2}\right)=1+i\sqrt3$.
 
 ### 🛠️ n-te Wurzeln: $z^n=w$
+
+[Grafik: Die drei Lösungen von z³=8i liegen bei 30, 150 und 270 Grad auf einem Kreis mit Radius 2]
+
+Startwinkel 90° : 3 = 30°, danach immer 360° : 3 = 120° weiter.
 
 1. $w$ in Polarform: $r$, $\varphi$.
 2. Betrag aller Lösungen: $\sqrt[n]{r}$.

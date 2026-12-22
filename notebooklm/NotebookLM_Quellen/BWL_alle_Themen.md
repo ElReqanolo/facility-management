@@ -41,6 +41,10 @@ Gibt die Aufgabe eine Stückzahl an, ist das eine **Falle** – die brauchst du 
 
 ### 🛠️ Wissensfragen sicher beantworten
 
+[Grafik: Maslow-Pyramide von Grundbedürfnissen bis Entwicklungsbedürfnisse]
+
+Erst wenn die unteren Bedürfnisse erfüllt sind, werden die oberen wichtig. Ganz oben steht die Selbstverwirklichung.
+
 - Maslow: von unten nach oben **Grund → Sicherheit → Soziales → Wertschätzung → Selbstverwirklichung**.
 - Dispositive Faktoren = **„die Köpfe“** (Planung, Organisation, Führung); elementare = „die Hände und Dinge“ (Arbeit, Betriebsmittel, Werkstoffe).
 - Shareholder = nur EK-Geber · Stakeholder = alle, die Ansprüche haben.
@@ -244,6 +248,10 @@ Zinsen $=100.000$ €, GK $=3$ Mio. €.
 $r_{EK}=\frac{150.000}{1.000.000}=15\,\%$ · $r_{GK}=\frac{150.000+100.000}{3.000.000}\approx8{,}33\,\%$ · $r_U=\frac{150.000}{6.000.000}=2{,}5\,\%$.
 
 ### 🛠️ Leverage-Effekt
+
+[Grafik: Leverage-Effekt: bei 6 Prozent Zins steigt die Eigenkapitalrendite mit dem Verschuldungsgrad, bei 12 Prozent fällt sie]
+
+Kostet der Kredit weniger, als das Unternehmen verdient, steigt die Rendite der Eigentümer mit jedem geliehenen Euro.
 
 $$r_{EK}=r+(r-r_f)\cdot\frac{FK}{EK}$$**Die Idee:** Jeder Euro Fremdkapital bringt im Unternehmen die Rendite $r$, kostet aber nur den Zins $r_f$. Die **Differenz** $r-r_f$ bekommen die Eigentümer geschenkt – und zwar für jeden geliehenen Euro.
 
@@ -465,6 +473,10 @@ Wer ein Unternehmen gründet, muss eine Rechtsform wählen. Sie entscheidet vor 
 
 ### 🧠 Organe der AG – wie ein kleiner Staat
 
+[Grafik: Organe der AG: Hauptversammlung wählt Aufsichtsrat, Aufsichtsrat bestellt und kontrolliert Vorstand]
+
+Jede Ebene bestimmt die nächste. Ins Tagesgeschäft greift die Hauptversammlung nicht ein.
+
 **Hauptversammlung** (die Eigentümer, „das Volk“) wählt den **Aufsichtsrat** („Parlament“), der bestellt und kontrolliert den **Vorstand** („Regierung“), der das Tagesgeschäft leitet. Deshalb: Die HV entscheidet über Bilanzgewinn und Satzung, aber **nicht** über das Tagesgeschäft.
 
 ### 🧠 Kaufmannsarten – Frage: Warum ist jemand Kaufmann?
@@ -651,6 +663,10 @@ Unternehmen arbeiten zusammen, um **wirtschaftlicher** zu werden, **Marktmacht**
 
 ### 🧠 Die Leiter der Selbständigkeit
 
+[Grafik: Kooperation, Konzern und Fusion nach rechtlicher und wirtschaftlicher Selbständigkeit]
+
+Je enger die Zusammenarbeit, desto mehr Selbständigkeit geht verloren. Im Konzern gibt es eine einheitliche Leitung.
+
 |  | **rechtlich selbständig?** | **wirtschaftlich selbständig?** |
 |---|---|---|
 | Kooperation (Kartell, Franchise, Joint Venture) | ja | ja (außer im Kooperationsbereich) |
@@ -668,6 +684,10 @@ Das Kartell heißt nach dem, **was abgesprochen wird**: Preise → Preiskartell 
 Gleiche Produktionsstufe (zwei Brauereien) → **horizontal** · vor-/nachgelagerte Stufe (Hersteller + Zulieferer) → **vertikal** · branchenfremd → **diagonal**.
 
 ### 🛠️ Beteiligungsaufgaben (Prozent → Art)
+
+[Grafik: Beteiligungsstufen: unter 25 Minderheit, 25 bis 50 Sperrminorität, über 50 Mehrheit, über 95 Prozent Eingliederung]
+
+Ab mehr als 25 % kannst du wichtige Beschlüsse blockieren, weil sie 75 % der Stimmen brauchen.
 
 Die Grenzen kommen aus den Abstimmungsregeln der Hauptversammlung:
 
@@ -821,11 +841,19 @@ Organisation regelt **wer was macht** (Aufbauorganisation: Stellen, Abteilungen,
 
 ### 🧠 Leitungssysteme – zähle die Chefs
 
+[Grafik: Leitungssysteme: Einlinien, Mehrlinien und Stablinien]
+
+Zähle die Linien, die bei einer Stelle ankommen. So viele Chefs hat sie.
+
 - **Einlinien:** jeder hat genau **einen** Chef → klar, aber lange Dienstwege und überlastete Spitze.
 - **Mehrlinien:** **mehrere** fachliche Chefs → schnell und kompetent, aber widersprüchliche Anweisungen.
 - **Stablinien:** Einlinie + **Berater** (Stäbe) ohne Weisungsrecht → bessere Entscheidungen, aber „Macht ohne Verantwortung“.
 
 ### 🧠 Organisationsformen – wonach ist die 2. Ebene gegliedert?
+
+[Grafik: Organisationsformen: funktional, divisional und Matrix]
+
+In der Matrix hat jede Stelle (Punkt) zwei Chefs: einen für die Funktion und einen für das Produkt.
 
 - Nach **Tätigkeiten** (Einkauf, Produktion, Vertrieb) → **funktional**. Gut bei wenigen, ähnlichen Produkten und stabilen Märkten (Spezialisierung). Nachteil: Abteilungsegoismus.
 - Nach **Objekten** (Produkte, Regionen, Kunden) → **divisional/Sparten**. Gut bei vielen verschiedenen Produkten und dynamischen Märkten – jede Sparte ist ein eigenes Profit-Center. Nachteil: doppelte Arbeit, wenig Synergien.
@@ -990,6 +1018,10 @@ Für Einzahlung – Einnahme – Ertrag gilt dasselbe mit „steigt“.
 - **Kunde zahlt Rechnung**: Geld kommt → Einzahlung. Forderung sinkt genauso → keine Einnahme.
 
 ### 🛠️ Fahrradrahmen-Aufgabe (Monat für Monat)
+
+[Grafik: Fahrradrahmen-Beispiel: Ausgabe im Januar, Auszahlungen im Februar und März, Aufwand im März]
+
+Kauf, Zahlung und Verbrauch liegen in verschiedenen Monaten. Genau das unterscheidet die drei Begriffe.
 
 - **Ausgabe** entsteht im Monat des **Kaufs** (Verbindlichkeit entsteht): Menge · Preis.
 - **Auszahlung** im Monat der **Zahlung** (Rate) – das ist dann keine Ausgabe mehr.
@@ -1223,6 +1255,10 @@ Warum sind Rückstellungen Fremdkapital? Es ist Geld, das später an **andere** 
 
 ### 🛠️ Goldene Bilanzregel prüfen (Rechenaufgabe)
 
+[Grafik: Goldene Bilanzregel: Anlagevermögen wird durch Eigenkapital und langfristiges Fremdkapital gedeckt]
+
+Was lange im Unternehmen bleibt, soll mit Geld bezahlt sein, das ebenso lange da ist.
+
 - **Eng:** $EK>AV$?
 - **Weit:** $EK+\text{langfristiges }FK>AV$?
 
@@ -1423,6 +1459,10 @@ Management heißt, ein Unternehmen zu **steuern**: Ziele setzen, planen, organis
 
 ### 🧠 Management-Ebenen – Frage: Wie langfristig und wie grundsätzlich?
 
+[Grafik: Management-Ebenen: normativ, strategisch, operativ]
+
+Oben geht es um das Grundsätzliche und Langfristige, unten um das Tagesgeschäft.
+
 - **Normativ** – „Wer wollen wir sein?“: Vision, Leitbild, Werte, Kultur, Verfassung.
 - **Strategisch** – „Wo wollen wir hin?“: Erfolgspotenziale aufbauen, Strategien.
 - **Operativ** – „Was tun wir heute?“: Pläne umsetzen, Budgets, Mitarbeiter führen.
@@ -1438,6 +1478,10 @@ Jahresüberschuss ± Ergebnisvortrag + Entnahmen aus Rücklagen − **Einstellun
 
 ### 🧠 Kulturebenen nach Schein – ein Eisberg
 
+[Grafik: Kulturebenen nach Schein als Eisberg: Artefakte sichtbar, Werte und Normen teils sichtbar, Grundannahmen unbewusst]
+
+Sichtbar ist nur die Spitze. Was eine Kultur wirklich trägt, liegt unter Wasser.
+
 - **Artefakte** (über Wasser, sichtbar): Kleidung, Sprache, Logos, Rituale, Weihnachtsfeier.
 - **Werte & Normen** (teils sichtbar): was als richtig gilt; Normen = von außen gesetzte Regeln.
 - **Grundannahmen** (tief unten, unbewusst): selbstverständliche Überzeugungen.
@@ -1445,6 +1489,10 @@ Jahresüberschuss ± Ergebnisvortrag + Entnahmen aus Rücklagen − **Einstellun
 Frage dich: Kann man es **sehen oder anfassen**? → Artefakt. Wird es **gesagt/gefordert**? → Wert/Norm. Ist es **so selbstverständlich, dass niemand darüber redet**? → Grundannahme.
 
 ### 🛠️ Kulturtypen nach Deal/Kennedy
+
+[Grafik: Kulturtypen nach Deal und Kennedy nach Risiko und Feedback]
+
+Zwei Fragen: Wie riskant ist eine Entscheidung? Wie schnell weiß man, ob sie richtig war?
 
 Zwei Fragen: **Wie hoch ist das Risiko** einer Entscheidung? **Wie schnell** erfährt man, ob sie richtig war?
 
@@ -1603,6 +1651,10 @@ Bevor ein Unternehmen eine Strategie wählt, muss es wissen, **wo es steht**: Wa
 
 ### 🛠️ SWOT richtig zuordnen
 
+[Grafik: SWOT-Matrix mit den Strategien ausbauen, absichern, aufholen, vermeiden]
+
+Innen liegt, was das Unternehmen selbst beeinflusst. Außen liegt, was der Markt vorgibt.
+
 **Innen** (kann das Unternehmen selbst beeinflussen): **S**trengths, **W**eaknesses. **Außen** (Markt, Politik, Technik): **O**pportunities, **T**hreats.
 Die Strategie heißt nach der Kombination „innen–außen“:
 
@@ -1613,6 +1665,10 @@ Die Strategie heißt nach der Kombination „innen–außen“:
 
 ### 🛠️ Five Forces – wer drückt auf den Gewinn?
 
+[Grafik: Five Forces nach Porter: Rivalität in der Mitte, dazu potenzielle Konkurrenten, Lieferanten, Abnehmer, Ersatzprodukte]
+
+Alle fünf Kräfte drücken auf den Gewinn. Je stärker sie sind, desto weniger verdient man in der Branche.
+
 Fünf Kräfte bestimmen, wie viel man in einer Branche verdienen kann: **Rivalität** der Wettbewerber, **neue Anbieter**, **Ersatzprodukte**, Macht der **Abnehmer**, Macht der **Lieferanten**. Staat oder Beihilfen gehören **nicht** dazu.
 Logik für Machtfragen: Wer **wenige Alternativen** hat, ist schwach. Wenige Käufer, die leicht wechseln können → Käufer mächtig. Hohe Eintrittsbarrieren (Patente, Kapitalbedarf) → wenig neue Konkurrenz.
 
@@ -1621,6 +1677,10 @@ Logik für Machtfragen: Wer **wenige Alternativen** hat, ist schwach. Wenige Kä
 Fünf Bereiche: politisch-rechtlich, ökonomisch, gesellschaftlich, technologisch, ökologisch.
 
 ### 🧠 Unternehmensanalyse: Ressourcen und Kernkompetenzen
+
+[Grafik: Wertkette nach Porter mit unterstützenden und primären Aktivitäten]
+
+Primäre Aktivitäten stellen das Produkt her und verkaufen es. Die unterstützenden machen das möglich.
 
 Der ressourcenorientierte Ansatz sagt: Erfolg kommt von **innen** – aus Ressourcen, die wertvoll, selten und schwer nachzumachen sind. **Kernkompetenzen**: Nutzen für den Kunden, schwer imitierbar, auf neue Märkte übertragbar.
 Wertkette (Porter): primär = alles, was das Produkt direkt herstellt und verkauft; unterstützend = Infrastruktur, Personal, Technologie, Beschaffung.
@@ -1763,6 +1823,10 @@ Beispiel: A 10, B 20, C 30 Mio. → rel. MA von C $=\frac{30}{20}=1{,}5$; von B 
 
 ### 🛠️ Feld und Normstrategie bestimmen
 
+[Grafik: BCG-Matrix: Question Mark, Star, Poor Dog, Cash Cow nach Marktwachstum und relativem Marktanteil]
+
+Die Cash Cow verdient Geld in einem Markt, der kaum noch wächst. Damit baut man Stars und gute Question Marks auf.
+
 1. Wachstum über dem Durchschnitt? → oben, sonst unten.
 2. rel. MA über 1? → rechts, sonst links.
 
@@ -1775,9 +1839,17 @@ Die Logik dahinter: Die **Cash Cow** verdient viel Geld und braucht wenig Invest
 
 ### 🛠️ Ansoff – neu oder bestehend?
 
+[Grafik: Ansoff-Matrix: Marktdurchdringung, Marktentwicklung, Produktentwicklung, Diversifikation]
+
+Frag zweimal: Ist das Produkt neu? Ist der Markt neu?
+
 Zwei Fragen: Ist das **Produkt** neu? Ist der **Markt** neu? Beides alt → Marktdurchdringung · neuer Markt → Marktentwicklung · neues Produkt → Produktentwicklung · beides neu → Diversifikation (branchenfremd = lateral).
 
 ### 🧠 Porter: Wie gewinnt man?
+
+[Grafik: Wettbewerbsstrategien nach Porter: Kostenführerschaft, Differenzierung und Nische]
+
+Wer sich nicht entscheidet, landet in der Mitte und ist weder billig noch besonders.
 
 Entweder **billiger** als alle (Kostenführerschaft, durch Menge und Erfahrung) oder **besser/anders** (Differenzierung, Kunden zahlen mehr) – im Gesamtmarkt oder in einer Nische. Wer beides halb macht, sitzt „zwischen den Stühlen“.
 

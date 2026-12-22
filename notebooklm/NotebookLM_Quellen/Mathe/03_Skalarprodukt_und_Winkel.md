@@ -22,6 +22,10 @@ Vorzeichen deuten: **positiv** → spitzer Winkel, **null** → rechter Winkel, 
 
 ### 🛠️ Winkel zwischen zwei Vektoren
 
+[Grafik: Vorzeichen des Skalarprodukts: positiv bei spitzem, null bei rechtem, negativ bei stumpfem Winkel]
+
+Am Vorzeichen siehst du sofort, was für ein Winkel es ist.
+
 1. Skalarprodukt berechnen.
 2. Beide Längen berechnen.
 3. $\cos\alpha=\dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}$, dann $\alpha=\cos^{-1}(\dots)$ – Taschenrechner auf **DEG**.

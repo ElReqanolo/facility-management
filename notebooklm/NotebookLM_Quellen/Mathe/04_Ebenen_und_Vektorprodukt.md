@@ -25,6 +25,10 @@ $\begin{pmatrix}1\\2\\0\end{pmatrix}\times\begin{pmatrix}2\\1\\1\end{pmatrix}=\b
 
 ### 🛠️ Ebene durch drei Punkte → Koordinatenform
 
+[Grafik: Ebene mit zwei Spannvektoren u und v und dem Normalenvektor n, der auf beiden senkrecht steht]
+
+Das Vektorprodukt liefert einen Vektor, der auf beiden Spannvektoren senkrecht steht.
+
 1. Zwei Spannvektoren: $\vec u=\vec{AB}$, $\vec v=\vec{AC}$.
 2. $\vec n=\vec u\times\vec v$.
 3. $d$ berechnen, indem du einen Punkt einsetzt: $d=\vec n\cdot\vec A$.
@@ -38,6 +42,10 @@ Ein Spurpunkt liegt auf einer Koordinatenachse, dort sind die **anderen beiden K
 $2x_1-x_2-3x_3=6$: $S_1(3|0|0)$, $S_2(0|-6|0)$, $S_3(0|0|-2)$.
 
 ### 🛠️ Lage Gerade – Ebene
+
+[Grafik: Lage Gerade und Ebene: Schnittpunkt, parallel, liegt in der Ebene]
+
+Ein t heißt Schnittpunkt. Fällt t weg, ist die Gerade parallel (0 = 5) oder liegt in der Ebene (0 = 0).
 
 Gerade zeilenweise in die Koordinatenform einsetzen und nach $t$ auflösen:
 

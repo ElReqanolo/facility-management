@@ -16,6 +16,10 @@ FM ist schrittweise aus einfachen Gebäudediensten entstanden. Die Entwicklung (
 
 ### 🛠️ Phase I, II oder III? – Was fordert der Auftraggeber?
 
+[Grafik: Drei Phasen nach GEFMA 650-2: Gebäudedienste, Gebäudemanagement, Facility Management]
+
+Die Tätigkeiten blieben ähnlich. Gewachsen ist das Management darüber.
+
 - **Dienste** („Putz bitte das Büro“): einzelne Tätigkeiten, keine Planung, kein Reporting → **Phase I – Gebäudedienste**.
 - **Resultate** („Das Büro soll sauber sein“): definierte Leistungen, Transparenz, Planbarkeit, Kostensenkung → **Phase II – Gebäudemanagement** (operatives Management).
 - **Problemlösungen** („Unterstütze unser Kerngeschäft optimal“): Ziele, Standards, Strategien, über den ganzen Lebenszyklus → **Phase III – Facility Management** (normatives + strategisches Management).
@@ -27,9 +31,17 @@ Kausalkette: Reinigen (Prozess) → Sauberkeit (Produkt) → Zufriedenheit (Nutz
 
 ### 🛠️ Lebenszyklus der Immobilie – als Geschichte
 
+[Grafik: Lebenszyklus der Immobilie in neun Phasen von Konzeption bis Verwertung]
+
+Der Betrieb (Phase 6) dauert am längsten. Gute Entscheidungen fallen aber schon in der Planung.
+
 Idee haben (**Konzeption**) → **planen** → bauen (**Errichtung**) → verkaufen/vermieten (**Vermarktung**) → jemand übernimmt es (**Beschaffung**) → **Betrieb & Nutzung** (längste Phase) → **Umbau & Sanierung** → **Leerstand** → **Verwertung** (Abriss/Verkauf).
 
 ### 🧠 Prozesse
+
+[Grafik: Allgemeines Prozessmodell: Anforderungen der Kunden, Facility Prozess aus Services und Facilities, Facility Produkt, Nutzen, Zufriedenheit]
+
+Der Kunde steht am Anfang und am Ende. Erst der Nutzen des Produkts macht ihn zufrieden.
 
 Porter: FM gehört zu den **unterstützenden** (sekundären) Aktivitäten. 3-Teilung im Qualitätsmanagement: Führungs-, Kern-, unterstützende Prozesse. Prozesse + ihr Management = **FM-System**.
 

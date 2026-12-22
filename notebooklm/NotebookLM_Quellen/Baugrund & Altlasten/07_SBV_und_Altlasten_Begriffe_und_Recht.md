@@ -24,6 +24,10 @@ Lebt oder filtert etwas → natürlich. Erzählt der Boden Geschichte → Archiv
 
 ### 🛠️ Gefahrenmaßstab
 
+[Grafik: Gefahrenmaßstab: Hintergrundgehalt, Vorsorgewert, Prüfwert, Maßnahmenwert]
+
+Je höher der Gehalt, desto ernster. Entscheidend bleiben aber Nutzung und Exposition.
+
 Je höher der Gehalt: Hintergrund → Vorsorgewert (Vorsorge) → Prüfwert (Gefahrenverdacht) → Maßnahmenwert (Gefahr). Ein Wert allein reicht nie: **Nutzung und Exposition** entscheiden.
 
 ### 🧠 Fallen

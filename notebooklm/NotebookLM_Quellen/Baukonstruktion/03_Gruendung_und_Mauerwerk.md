@@ -16,10 +16,18 @@ Die **Gründung** leitet alle Lasten des Hauses in den Boden. Das **Mauerwerk** 
 
 ### 🧠 Gründung
 
+[Grafik: Fundamentarten: Einzelfundament, Streifenfundament, Plattenfundament, Pfahlgründung]
+
+Flache Fundamente tragen auf dem oberen Boden. Pfähle reichen bis zur tragfähigen Schicht.
+
 Welches Fundament trägt was? Stütze → **Punkt-/Einzelfundament** · Wand → **Streifenfundament** · ganzes Haus/schlechter Boden → **Plattenfundament** · tragfähiger Boden erst tief unten → **Tiefgründung** (Pfähle).
 Warum mindestens ca. **80 cm tief**? Darüber kann der Boden gefrieren. Gefrierendes Wasser dehnt sich aus und würde das Fundament anheben.
 
 ### 🛠️ Mauermaße im Achtelmeter-Raster
+
+[Grafik: Achtelmetermaß: Außenmaß 36,5 cm mit drei Köpfen, Öffnungsmaß 26 cm mit zwei Köpfen]
+
+Beim Mauerstück fehlt die letzte Fuge (−1). An der Öffnung kommt eine dazu (+1), hier gelb.
 
 Ein Stein (11,5 cm) plus eine Fuge (1 cm) ergibt genau **12,5 cm = ⅛ m**. Die Frage ist immer: **Wie viele Fugen fehlen oder kommen dazu?**
 

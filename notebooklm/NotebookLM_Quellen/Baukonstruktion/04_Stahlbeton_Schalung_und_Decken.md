@@ -16,6 +16,10 @@ Beton ist der wichtigste Baustoff für Decken, Wände und Fundamente. Seine Schw
 
 ### 🧠 Druck und Zug – das wichtigste Bild
 
+[Grafik: Durchgebogene Betondecke: oben Druck, unten Zug, Bewehrung liegt unten]
+
+Oben wird die Decke gestaucht, unten gedehnt. Beton nimmt den Druck auf, Stahl den Zug.
+
 Leg ein Lineal auf zwei Bücher und drück in der Mitte: Es biegt sich durch. Die **Oberseite wird gestaucht** (Druck), die **Unterseite gedehnt** (Zug). Bei einer Betondecke reißt also die Unterseite – deshalb liegt die Bewehrung **unten**. Faustregel: **Beton nimmt Druck, Stahl nimmt Zug.**
 
 ### 🧠 Betondeckung – warum so wichtig?

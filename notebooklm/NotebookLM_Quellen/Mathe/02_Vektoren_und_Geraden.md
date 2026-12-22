@@ -16,6 +16,10 @@ Ein Vektor ist eine **Verschiebung**: „so weit nach rechts, so weit nach hinte
 
 ### 🛠️ Verbindungsvektor und Länge
 
+[Grafik: Vektor von A nach B als Differenz der Ortsvektoren]
+
+Der direkte Weg von A nach B ist Ziel minus Start.
+
 $\vec{AB}=\vec B-\vec A$ – **„Spitze minus Fuß“**. Warum? Du willst wissen, wie man von A nach B kommt: Ziel minus Start.
 Länge = Satz des Pythagoras im Raum: $|\vec v|=\sqrt{v_1^2+v_2^2+v_3^2}$.
 
@@ -38,6 +42,10 @@ Warum? Jeder Punkt der Geraden entsteht durch **einen** Wert von $t$ – und der
 Beispiel: $g:\vec x=\begin{pmatrix}1\\0\\2\end{pmatrix}+t\begin{pmatrix}2\\1\\-1\end{pmatrix}$, $Q(5|2|0)$: $1+2t=5$, $t=2$, $2-t=0$ → jedes Mal $t=2$ ✓ Q liegt auf g.
 
 ### 🛠️ Lage zweier Geraden – immer in dieser Reihenfolge
+
+[Grafik: Vier Lagen zweier Geraden: identisch, echt parallel, schneidend, windschief]
+
+Unten links schneiden sich die Geraden wirklich. Unten rechts läuft eine hinter der anderen vorbei, wie Straße und Brücke.
 
 1. **Sind die Richtungsvektoren Vielfache** voneinander ($\vec r_1=k\cdot\vec r_2$)? Dann zeigen beide Geraden in dieselbe Richtung.Stützpunkt von h liegt auf g (Punktprobe) → **identisch**sonst → **echt parallel**
 2. **Nicht parallel:** Geraden gleichsetzen (mit **verschiedenen** Parametern $t$ und $s$!). Das gibt 3 Gleichungen mit 2 Unbekannten: Löse zwei davon, prüfe mit der dritten.dritte Gleichung passt → **schneidend** (Schnittpunkt: $t$ in g einsetzen)passt nicht → **windschief**

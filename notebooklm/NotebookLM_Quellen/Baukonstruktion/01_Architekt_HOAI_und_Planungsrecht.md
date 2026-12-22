@@ -21,6 +21,10 @@ Erst klären, was gewollt ist (1 Grundlagen) → Ideen skizzieren (2 Vorplanung)
 
 ### 🛠️ GRZ und GFZ berechnen
 
+[Grafik: GRZ und GFZ am Beispiel: Grundstück 600 m², Gebäude 180 m², zwei Geschosse]
+
+Die GRZ zählt den Fußabdruck, die GFZ alle Vollgeschosse zusammen.
+
 - $GRZ=\frac{\text{Grundfläche des Gebäudes}}{\text{Grundstücksfläche}}$ – **wie viel vom Grundstück überbaut** ist (der „Fußabdruck“).
 - $GFZ=\frac{\text{Geschossfläche aller Vollgeschosse}}{\text{Grundstücksfläche}}$ – **wie dicht** gebaut wird (alle Stockwerke zusammen).
 

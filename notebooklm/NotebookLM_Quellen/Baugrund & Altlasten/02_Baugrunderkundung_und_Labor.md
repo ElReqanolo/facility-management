@@ -16,6 +16,10 @@ Die Baugrunderkundung klärt, welche Schichten wo liegen, wie das Grundwasser st
 
 ### 🛠️ Mindest-Aufschlusstiefe berechnen
 
+[Grafik: Mindest-Aufschlusstiefe im Hochbau: dreimal Fundamentbreite, mindestens 6 Meter]
+
+7,5 m ist mehr als 6 m, also wird 7,5 m tief erkundet. Bei b = 1,5 m wären es 4,5 m, dann gilt das Minimum.
+
 1. Bauwerkstyp erkennen: Hochbau, Damm oder Einschnitt (Baugrube).
 2. Formel wählen: Hochbau $3\cdot b$, Damm $0{,}8\cdot h$, Einschnitt $0{,}4\cdot t$.
 3. Mit der Mindesttiefe vergleichen (6 m, 6 m bzw. 2 m) – **der größere Wert gilt**.

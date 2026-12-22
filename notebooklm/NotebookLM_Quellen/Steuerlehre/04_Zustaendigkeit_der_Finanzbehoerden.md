@@ -20,6 +20,10 @@ Welche Behörde ist zuständig? Die Vorlesung unterscheidet drei Ebenen: **sachl
 
 ### 🛠️ Zuständigkeit bestimmen
 
+[Grafik: Örtliche Zuständigkeit: Person, Kapitalgesellschaft, Gewerbebetrieb, Grundstück]
+
+Entscheidend ist, woran die Steuer anknüpft: Person, Geschäftsleitung, Betriebsstätte oder Grundstück.
+
 Erst **sachlich**: Verbrauchsteuern, Zölle, Kfz-Steuer → Hauptzollamt; sonst Finanzamt. Dann **örtlich**, je nachdem woran die Steuer anknüpft:
 
 - Person → **Wohnsitz**finanzamt (ESt)

@@ -20,6 +20,10 @@ Der Staat finanziert sich über **öffentliche Abgaben**. Typische Klausurfrage:
 
 ### 🛠️ Abgabe zuordnen – frag nach der Gegenleistung
 
+[Grafik: Entscheidungsbaum öffentliche Abgaben: Gebühr, Beitrag, Sonderabgabe, Steuer]
+
+Frag immer nach der Gegenleistung. Bleibt am Ende keine übrig, ist es eine Steuer.
+
 1. **Bekomme ich eine konkrete Leistung, die ich nutze?** → Gebühr (Pass, Baugenehmigung, LKW-Maut) – Äquivalenztheorie.
 2. **Könnte ich eine Leistung nutzen?** → Beitrag, „partielle Gegenleistung“ (Erschließung, Kurtaxe, Sozialversicherung) – Äquivalenztheorie.
 3. **Gar keine Gegenleistung?** → Steuer – Opfertheorie. Zahlt nur eine bestimmte Gruppe zweckgebunden → Sonderabgabe – ebenfalls Opfertheorie.

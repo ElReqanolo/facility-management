@@ -16,6 +16,10 @@ Das Dach muss Regen ableiten und Wärme halten. Beim **Steildach** geht es vor a
 
 ### 🧠 Begriffe am Steildach – am Haus „ablaufen“
 
+[Grafik: Dach von oben: First, Traufe, Ortgang, Grat und Kehle]
+
+Am Grat läuft das Wasser auseinander, in der Kehle zusammen.
+
 - Ganz oben, waagerecht: **First**.
 - Unten, waagerecht, mit Regenrinne: **Traufe** (dort „träufelt“ das Wasser ab).
 - Seitlicher Rand am Giebel: **Ortgang**.
@@ -24,6 +28,10 @@ Das Dach muss Regen ableiten und Wärme halten. Beim **Steildach** geht es vor a
 - Dachaufbau mit senkrechtem Fenster: **Gaube**.
 
 ### 🧠 Flachdach: Warum liegt welche Schicht wo?
+
+[Grafik: Schichten von Warmdach, Kaltdach und Umkehrdach]
+
+Beim Umkehrdach liegt die Dämmung über der Abdichtung. Beim Kaltdach trägt eine Luftschicht die Feuchte weg.
 
 Regel: Die **Dampfsperre** liegt immer auf der **warmen Seite** der Dämmung – sie hält den Wasserdampf von innen ab, bevor er in die kalte Dämmung kommt und dort kondensiert.
 

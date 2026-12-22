@@ -14,6 +14,10 @@ Dauer, Punkte und Hilfsmittel stehen nicht in den Folien. **Baugrund** (Eichstä
 
 Bevor gebaut wird, muss klar sein, worauf: auf **Fels** oder auf **Boden**. Der Geologe beschreibt beides mit festen Begriffen, damit Planer und Statiker damit rechnen können. Für Facility Manager zählt das, weil viele Schäden am Gebäude später aus dem Untergrund kommen.
 
+[Grafik: Boden als Drei-Phasen-System aus Feststoff, Wasser und Luft]
+
+Zwischen den Körnern liegt der Porenraum. Er ist mit Wasser und Luft gefüllt.
+
 ### 🛠️ Druckfestigkeit aus der Handprüfung ablesen
 
 Geh die Werkzeuge der Reihe nach durch – je mehr Gewalt nötig ist, desto fester:
@@ -147,6 +151,10 @@ Dauer, Punkte und Hilfsmittel stehen nicht in den Folien. **Baugrund** (Eichstä
 Die Baugrunderkundung klärt, welche Schichten wo liegen, wie das Grundwasser steht und welche Proben ins Labor gehen. Ohne sie kann niemand eine Gründung bemessen.
 
 ### 🛠️ Mindest-Aufschlusstiefe berechnen
+
+[Grafik: Mindest-Aufschlusstiefe im Hochbau: dreimal Fundamentbreite, mindestens 6 Meter]
+
+7,5 m ist mehr als 6 m, also wird 7,5 m tief erkundet. Bei b = 1,5 m wären es 4,5 m, dann gilt das Minimum.
 
 1. Bauwerkstyp erkennen: Hochbau, Damm oder Einschnitt (Baugrube).
 2. Formel wählen: Hochbau $3\cdot b$, Damm $0{,}8\cdot h$, Einschnitt $0{,}4\cdot t$.
@@ -304,6 +312,10 @@ Die DIN 18196 sortiert Böden in Gruppen mit ähnlichem Verhalten. Ein Kürzel w
 
 ### 🛠️ Hauptgruppe aus dem Feinkornanteil
 
+[Grafik: Feinkornanteil: unter 5 Prozent grobkörnig, 5 bis 40 gemischtkörnig, ab 40 feinkörnig, über 15 bindig]
+
+Gemischtkörnig heißt nicht automatisch bindig. Entscheidend ist die rote Grenze bei 15 %.
+
 1. Feinkorn = alles ≤ 0,063 mm.
 2. < 5 % → **grobkörnig** · 5–40 % → **gemischtkörnig** · ≥ 40 % → **feinkörnig**.
 3. Bindig? Ab **mehr als 15 %** Feinkorn.
@@ -417,6 +429,10 @@ Jedes Gebäude drückt den Boden zusammen und setzt sich. Schlimm wird es, wenn 
 
 ### 🛠️ Winkelverdrehung berechnen
 
+[Grafik: Winkelverdrehung: 2 cm Setzungsdifferenz auf 5 m Abstand ergeben 1 zu 250]
+
+Erlaubt ist höchstens 1/500. 1/250 ist doppelt so schief, deshalb reißt die Wand.
+
 1. Setzungsdifferenz Δs und Abstand l in **dieselbe Einheit** bringen (cm).
 2. $\Delta s/l=1/n$, also $n=l/\Delta s$.
 3. Mit 1/500 vergleichen: **n ≥ 500** → eingehalten, n < 500 → zu groß.
@@ -428,6 +444,10 @@ Beispiel Folie: 2 cm auf 5 m = 2/500 = **1/250** → n = 250 < 500 → zu groß.
 Sofort und Volumen bleibt gleich → Sofortsetzung. Porenwasser fließt ab, bindiger Boden → Konsolidation. Noch lange danach → Kriechen.
 
 ### 🛠️ Grundbruch erklären
+
+[Grafik: Grundbruch: der Boden weicht unter dem Fundament seitlich aus und hebt sich daneben]
+
+Der Boden rutscht auf einer Gleitfläche weg. Breite, Tiefe und Scherfestigkeit (Kohäsion) halten dagegen.
 
 Drei Einflüsse = drei Glieder der Gleichung: **Breite**, **Tiefe**, **Kohäsion** (plus Wichte). Bricht über die schmale Seite, zur ungünstigsten Seite. Gefährlich, wenn sich etwas ändert: seitliche Auflast weg, Boden nass, mehr Last.
 
@@ -569,10 +589,18 @@ Eine Baugrube muss stehen bleiben – entweder mit flacher **Böschung** oder mi
 
 ### 🛠️ Böschungswinkel nach DIN 4124
 
+[Grafik: Höchste Böschungswinkel ohne Nachweis: 45, 60 und 80 Grad]
+
+Je fester der Boden, desto steiler darf die Böschung sein. Das gilt nur bis 5 m Tiefe und ohne Störungen.
+
 1. Liegen Störungen vor (Wasser, Erschütterungen, gefährdete Gebäude, Auffüllungen, organische Böden, tiefer als 5 m)? Dann **Nachweis nötig**.
 2. Sonst nach Boden: nichtbindig/weich → **45°**, mind. steif bindig → **60°**, Fels → **80°**.
 
 ### 🛠️ Verbau einordnen
+
+[Grafik: Baugrubensicherungen nach Wasserdurchlässigkeit und Verformung]
+
+Zwei Fragen reichen: Kommt Wasser durch? Gibt die Wand nach?
 
 Zwei Fragen: **Kommt Wasser durch?** (Lücken = ja: Trägerbohlwand, tangierend/aufgelöst; dicht = Schlitzwand, überschnitten, Spundwand) und **verformt sie sich?** (Beton-Wände verformungsarm, Stahl/Holz biegeweich). Kosten: Schlitzwand am teuersten, Trägerbohlwand mit Holz am günstigsten.
 
@@ -708,6 +736,10 @@ Dauer, Punkte und Hilfsmittel stehen nicht in den Folien. **Baugrund** (Eichstä
 Grundwasser bestimmt, wie ein Keller abgedichtet wird, und viele Bauwerksschäden haben mit Wasser zu tun – zu viel, zu wenig oder chemisch aktiv.
 
 ### 🛠️ Stark oder wenig durchlässig?
+
+[Grafik: Durchlässigkeitsbeiwerte von Kies bis Ton auf einer Zehnerpotenz-Skala, Grenze bei 10 hoch minus 4]
+
+Links von der roten Linie ist der Boden stark durchlässig. Sand liegt auf beiden Seiten.
 
 1. k-Wert des Bodens bestimmen oder abschätzen: Kies ~10⁻²–10⁻³, Sand ~10⁻³–10⁻⁵, Schluff ~10⁻⁶–10⁻⁸, Ton < 10⁻⁹ m/s.
 2. Mit **10⁻⁴ m/s** vergleichen: größer = stark durchlässig.
@@ -861,6 +893,10 @@ Lebt oder filtert etwas → natürlich. Erzählt der Boden Geschichte → Archiv
 
 ### 🛠️ Gefahrenmaßstab
 
+[Grafik: Gefahrenmaßstab: Hintergrundgehalt, Vorsorgewert, Prüfwert, Maßnahmenwert]
+
+Je höher der Gehalt, desto ernster. Entscheidend bleiben aber Nutzung und Exposition.
+
 Je höher der Gehalt: Hintergrund → Vorsorgewert (Vorsorge) → Prüfwert (Gefahrenverdacht) → Maßnahmenwert (Gefahr). Ein Wert allein reicht nie: **Nutzung und Exposition** entscheiden.
 
 ### 🧠 Fallen
@@ -986,9 +1022,17 @@ Ein Schadstoff ist nur gefährlich, wenn er jemanden erreicht. Der **Wirkungspfa
 
 ### 🛠️ Wirkungspfad bestimmen
 
+[Grafik: Wirkungspfade vom belasteten Boden zu Mensch, Nutzpflanze, Grundwasser und Gebäude]
+
+Gefährlich wird ein Schadstoff erst, wenn er auf einem dieser Wege jemanden erreicht.
+
 Wer oder was wird geschädigt? Mensch direkt (Spielen, Staub) → Boden-Mensch. Essen aus dem Garten/Acker → Boden-Nutzpflanze. Sickerwasser, Ölphase → Boden-Grundwasser. Gas im Keller → Gaspfad.
 
 ### 🛠️ LNAPL oder DNAPL
+
+[Grafik: LNAPL schwimmt auf dem Grundwasser, DNAPL sinkt bis zur dichten Schicht]
+
+Mineralöl schwimmt auf dem Grundwasser. PER, TRI und Teeröl sinken bis zur nächsten dichten Schicht.
 
 Mineralöl (Benzin, Diesel, Heizöl) ist **leichter** als Wasser und schwimmt oben. Chlorierte Lösemittel (PER, TRI) und Teeröl sind **schwerer** und sinken bis zur nächsten dichten Schicht.
 
@@ -1109,6 +1153,10 @@ Dauer, Punkte und Hilfsmittel stehen nicht in den Folien. **Baugrund** (Eichstä
 Altlasten werden **stufenweise** bearbeitet: erst billig nachschauen, dann gezielt bohren, erst am Ende sanieren. Jede Stufe beantwortet eine Ja/Nein-Frage – bei „Nein“ ist Schluss.
 
 ### 🛠️ Stufen in Reihenfolge
+
+[Grafik: Stufen der Altlastenbearbeitung von der historischen Untersuchung bis zur Sanierung]
+
+Jede Stufe beantwortet eine Frage. Lautet die Antwort „nein“, ist Schluss. Mit jeder Stufe steigen die Kosten.
 
 Erfassung/HU (Anhaltspunkte?) → OU (hinreichender Verdacht?) → DU (Altlast ja/nein?) → SU (wie sanieren?) → Sanierungsplanung → Sanierung. Bis zur OU zahlt die **Behörde**, ab der DU der **Pflichtige**.
 
@@ -1297,6 +1345,10 @@ Steht fest, dass saniert werden muss, sucht die Sanierungsuntersuchung das passe
 
 ### 🛠️ Verfahren zuordnen
 
+[Grafik: Dekontamination entfernt den Schadstoff, Sicherung schließt ihn ein]
+
+Frag dich: Werden die Schadstoffe weniger? Ja heißt Dekontamination, nein heißt Sicherung.
+
 Frag: **Werden die Schadstoffe weniger?** Ja → Dekontamination (mit Aushub oder vor Ort: absaugen, erhitzen, Mikroben). Nein, sie werden nur festgehalten → **Sicherung** (Abdichtung, Dichtwand, hydraulische Sicherung, Funnel & Gate).
 
 ### 🛠️ STOP anwenden
@@ -1431,6 +1483,10 @@ Beim Kauf oder Verkauf eines Grundstücks muss die Belastung in Geld übersetzt 
 
 ### 🛠️ Grundstücke vergleichen
 
+[Grafik: Kostenvergleich: sauberes Grundstück 550.000 Euro, Altlast-Grundstück 500.000 Euro]
+
+Mit Altlast ist der Kauf hier trotz Sanierung 50.000 € günstiger.
+
 Alle Kosten je Variante addieren: Kaufpreis + Aushub + Entsorgungsmehrkosten gegen reduzierten Kaufpreis + Sanierung. Folienbeispiel: 500.000 + 35.000 + 15.000 = 550.000 € gegen 350.000 + 150.000 = 500.000 € → das Altlast-Grundstück ist günstiger.
 
 ### 🧠 Fallen
@@ -1564,6 +1620,10 @@ Auch ohne Altlast wird belasteter Aushub zum teuren **Abfall**. Wer baut, muss w
 
 ### 🛠️ Abfallhierarchie anwenden
 
+[Grafik: Abfallhierarchie: Vermeiden, Wiederverwendung, Recycling, sonstige Verwertung, Beseitigung]
+
+Von oben nach unten prüfen. Erst wenn nichts anderes geht, kommt der Abfall auf die Deponie.
+
 Von oben nach unten prüfen: Vermeiden (am Herkunftsort wieder einbauen) → zur Wiederverwendung vorbereiten → Recycling (brechen, sieben, als Ersatzbaustoff) → sonstige, z. B. energetische Verwertung → Beseitigung (Deponie).
 
 ### 🛠️ Gefährlich oder nicht?
@@ -1678,6 +1738,10 @@ Dauer, Punkte und Hilfsmittel stehen nicht in den Folien. **Baugrund** (Eichstä
 Vor Umbau oder Abbruch muss klar sein, welche Schadstoffe im Gebäude stecken. Sonst gefährdet man Arbeiter, und der ganze Bauschutt wird gefährlicher Abfall.
 
 ### 🛠️ Schadstoff am Fundort erkennen
+
+[Grafik: Typische Fundorte von Schadstoffen im Gebäude: Asbest, KMF, PCB, PAK, Holzschutzmittel]
+
+Vor dem Umbau wissen, was wo steckt. Asbestverdacht besteht bei Baubeginn vor dem 31.10.1993.
 
 Schwarzer Kleber, Spachtel, Putz, Brandschutzplatten (vor 1993) → **Asbest** · Dämmwolle vor 1996 → **KMF** · elastische Fugen, Kondensatoren → **PCB** · Teerkleber, Teerestrich → **PAK** · behandelte Holzdecken → **Holzschutzmittel**.
 

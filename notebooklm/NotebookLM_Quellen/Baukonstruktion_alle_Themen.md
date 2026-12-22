@@ -21,6 +21,10 @@ Erst klären, was gewollt ist (1 Grundlagen) → Ideen skizzieren (2 Vorplanung)
 
 ### 🛠️ GRZ und GFZ berechnen
 
+[Grafik: GRZ und GFZ am Beispiel: Grundstück 600 m², Gebäude 180 m², zwei Geschosse]
+
+Die GRZ zählt den Fußabdruck, die GFZ alle Vollgeschosse zusammen.
+
 - $GRZ=\frac{\text{Grundfläche des Gebäudes}}{\text{Grundstücksfläche}}$ – **wie viel vom Grundstück überbaut** ist (der „Fußabdruck“).
 - $GFZ=\frac{\text{Geschossfläche aller Vollgeschosse}}{\text{Grundstücksfläche}}$ – **wie dicht** gebaut wird (alle Stockwerke zusammen).
 
@@ -177,6 +181,10 @@ Die Landesbauordnung teilt Gebäude in **Gebäudeklassen** ein. Je höher die Kl
 
 ### 🛠️ Gebäudeklasse bestimmen – Entscheidungsbaum
 
+[Grafik: Gebäudeklassen nach Höhe des obersten Fußbodens: 7, 13 und 22 Meter]
+
+Es zählt der Fußboden des obersten Geschosses mit Aufenthaltsraum (dicke Linie), nicht der First. Zwischen 7 und 13 m gilt GK 4 nur, wenn jede Einheit höchstens 400 m² hat.
+
 Höhe = Fußboden des höchsten Geschosses mit Aufenthaltsraum, im Mittel über Gelände (nicht die Firsthöhe!).
 
 1. **Höher als 22 m?** → Hochhaus (Sonderbau).
@@ -319,10 +327,18 @@ Die **Gründung** leitet alle Lasten des Hauses in den Boden. Das **Mauerwerk** 
 
 ### 🧠 Gründung
 
+[Grafik: Fundamentarten: Einzelfundament, Streifenfundament, Plattenfundament, Pfahlgründung]
+
+Flache Fundamente tragen auf dem oberen Boden. Pfähle reichen bis zur tragfähigen Schicht.
+
 Welches Fundament trägt was? Stütze → **Punkt-/Einzelfundament** · Wand → **Streifenfundament** · ganzes Haus/schlechter Boden → **Plattenfundament** · tragfähiger Boden erst tief unten → **Tiefgründung** (Pfähle).
 Warum mindestens ca. **80 cm tief**? Darüber kann der Boden gefrieren. Gefrierendes Wasser dehnt sich aus und würde das Fundament anheben.
 
 ### 🛠️ Mauermaße im Achtelmeter-Raster
+
+[Grafik: Achtelmetermaß: Außenmaß 36,5 cm mit drei Köpfen, Öffnungsmaß 26 cm mit zwei Köpfen]
+
+Beim Mauerstück fehlt die letzte Fuge (−1). An der Öffnung kommt eine dazu (+1), hier gelb.
 
 Ein Stein (11,5 cm) plus eine Fuge (1 cm) ergibt genau **12,5 cm = ⅛ m**. Die Frage ist immer: **Wie viele Fugen fehlen oder kommen dazu?**
 
@@ -496,6 +512,10 @@ Beton ist der wichtigste Baustoff für Decken, Wände und Fundamente. Seine Schw
 
 ### 🧠 Druck und Zug – das wichtigste Bild
 
+[Grafik: Durchgebogene Betondecke: oben Druck, unten Zug, Bewehrung liegt unten]
+
+Oben wird die Decke gestaucht, unten gedehnt. Beton nimmt den Druck auf, Stahl den Zug.
+
 Leg ein Lineal auf zwei Bücher und drück in der Mitte: Es biegt sich durch. Die **Oberseite wird gestaucht** (Druck), die **Unterseite gedehnt** (Zug). Bei einer Betondecke reißt also die Unterseite – deshalb liegt die Bewehrung **unten**. Faustregel: **Beton nimmt Druck, Stahl nimmt Zug.**
 
 ### 🧠 Betondeckung – warum so wichtig?
@@ -635,6 +655,10 @@ Natur gleicht Unterschiede immer aus – das ist die ganze Logik.
 
 ### 🧠 Zweischalige Wand von innen nach außen
 
+[Grafik: Zweischalige Wand von innen nach außen: Innenputz, Hintermauerwerk, Kerndämmung, Luftschicht, Verblender]
+
+Die Anker aus nichtrostendem Stahl halten die äußere Schale an der tragenden Wand.
+
 Innenputz → tragendes Hintermauerwerk → Kerndämmung → (Luftschicht) → Verblendmauerwerk. Die beiden Schalen werden mit Ankern aus **nichtrostendem** Stahl verbunden – rostende Anker würden in der feuchten Außenschale schnell versagen.
 
 ### 🛠️ Dämmstoffe einordnen
@@ -770,6 +794,10 @@ Alles mit **❗** stand auf Folien mit dem Ausrufezeichen-Männchen – laut Vor
 Der **U-Wert** sagt, wie viel Wärme durch 1 m² Bauteil verloren geht, wenn innen und außen 1 Grad Unterschied ist. **Kleiner U-Wert = gut gedämmt.** Damit vergleicht man Wände und Fenster und weist den Wärmeschutz nach.
 
 ### 🛠️ U-Wert einer Wand – Schritt für Schritt
+
+[Grafik: Wandschnitt mit Temperaturverlauf: fast der ganze Temperaturabfall liegt in der Dämmung]
+
+Die Linie zeigt die Temperatur in der Wand. Im Ziegel fällt sie nur um etwa 1 K, in der Dämmung um fast 28 K.
 
 1. **Dicken in Meter** umrechnen (24 cm = 0,24 m)!
 2. Für jede Schicht $R=\frac{d}{\lambda}$ – wie stark diese Schicht bremst.
@@ -1026,11 +1054,19 @@ Schimmel braucht nicht einmal Tauwasser: Liegt die relative Feuchte an der Oberf
 
 ### 🛠️ Drei Temperatur-Bedingungen für die Innenoberfläche $\vartheta_{oi}$
 
+[Grafik: Sättigungskurve: Luft mit 20 Grad und 50 Prozent Feuchte erreicht bei 12,6 Grad 80 Prozent und bei 9,3 Grad den Taupunkt]
+
+Kühlt die Raumluft an einer kalten Wand ab, steigt ihre relative Feuchte. Schimmel droht schon vor dem Taupunkt.
+
 - kein Tauwasser: $\vartheta_{oi}>\vartheta_T$ (Taupunkt)
 - kein Schimmel: $\vartheta_{oi}>\vartheta_{80}$ (Temperatur, bei der 80 % rel. Feuchte erreicht werden) – das ist strenger als der Taupunkt
 - behaglich: $\vartheta_{oi}>\vartheta_i-3\,K$
 
 ### 🛠️ Wärmebrücke erkennen – geometrisch oder stofflich?
+
+[Grafik: Geometrische Wärmebrücke an der Außenecke und stoffliche Wärmebrücke an der Balkonplatte]
+
+An beiden Stellen (blauer Punkt) ist die Innenseite am kältesten. Dort entstehen Tauwasser und Schimmel.
 
 Frag: **Liegt es an der Form oder am Material?**
 
@@ -1218,9 +1254,17 @@ Das Ohr hört einen riesigen Bereich – vom Flüstern bis zum Düsentriebwerk i
 
 ### 🧠 Pegel zum Einordnen
 
+[Grafik: Schalldruckpegel von der Hörschwelle 0 dB bis zum Düsentriebwerk 140 dB]
+
+Plus 10 dB klingt etwa doppelt so laut. Darum darf man dB-Werte nicht einfach addieren.
+
 0 Hörschwelle · 30 Flüstern · 50–60 Unterhaltung · 80 Hauptstraße · 100 Presslufthammer · 130 Schmerzschwelle · 140 Düsentriebwerk.
 
 ### 🧠 Schalldämmmaß R und R’
+
+[Grafik: Schall geht direkt durch die Wand und über Nebenwege durch Decke und Boden]
+
+Am Bau läuft Schall auch um die Wand herum. Deshalb ist R’ höchstens so groß wie R.
 
 $R$ gibt an, wie viel ein **Bauteil allein** dämmt (Labor). $R'$ ist der Wert **am Bau** – inklusive aller Nebenwege, über die Schall um die Wand herum läuft (flankierende Wände, Decke, Fugen). Deshalb ist $R'$ immer kleiner oder gleich $R$.
 
@@ -1326,6 +1370,10 @@ Ein normaler Schritt in der Ebene ist etwa 63 cm lang. Auf der Treppe kostet Hoc
 
 ### 🛠️ Treppe berechnen
 
+[Grafik: Treppe mit Steigung 17,5 cm und Auftritt 28 cm]
+
+Hochsteigen kostet doppelt so viel Kraft wie Vorwärtsgehen. Darum zählt s in der Schrittmaßregel doppelt.
+
 1. Steigungshöhe: $s=\frac{\text{Geschosshöhe}}{\text{Anzahl Steigungen}}$ (Geschosshöhe von Fertigfußboden zu Fertigfußboden).
 2. Auftritt aus der Schrittmaßregel: $a=63-2s$.
 3. Kontrolle: Sicherheit $a+s\approx46$ cm, Bequemlichkeit $a-s\approx12$ cm.
@@ -1335,6 +1383,10 @@ Ein normaler Schritt in der Ebene ist etwa 63 cm lang. Auf der Treppe kostet Hoc
 Geschosshöhe 280 cm, 16 Steigungen: $s=\frac{280}{16}=17{,}5$ cm, $a=63-35=28$ cm. Kontrolle: $a+s=45{,}5$ (≈ 46 ✓), $a-s=10{,}5$ (etwas steiler als „bequem“).
 
 ### 🛠️ Rampe berechnen
+
+[Grafik: Rampe mit 60 cm Höhe: Lauf 6 m, Zwischenpodest 1,50 m, Lauf 4 m]
+
+0,60 m : 0,06 = 10 m Rampe. Nach 6 m braucht es ein Podest, danach folgen die restlichen 4 m.
 
 Max. **6 %** Steigung heißt: 6 cm Höhe auf 100 cm Länge. Also $L=\frac{\Delta h}{0{,}06}$ – Höhe in **Meter** einsetzen.
 Alle **6 m** Lauflänge braucht man ein Zwischenpodest (1,50 × 1,50 m) zum Ausruhen. Anzahl Podeste = Anzahl Teilstücke − 1.
@@ -1530,6 +1582,10 @@ Das Dach muss Regen ableiten und Wärme halten. Beim **Steildach** geht es vor a
 
 ### 🧠 Begriffe am Steildach – am Haus „ablaufen“
 
+[Grafik: Dach von oben: First, Traufe, Ortgang, Grat und Kehle]
+
+Am Grat läuft das Wasser auseinander, in der Kehle zusammen.
+
 - Ganz oben, waagerecht: **First**.
 - Unten, waagerecht, mit Regenrinne: **Traufe** (dort „träufelt“ das Wasser ab).
 - Seitlicher Rand am Giebel: **Ortgang**.
@@ -1538,6 +1594,10 @@ Das Dach muss Regen ableiten und Wärme halten. Beim **Steildach** geht es vor a
 - Dachaufbau mit senkrechtem Fenster: **Gaube**.
 
 ### 🧠 Flachdach: Warum liegt welche Schicht wo?
+
+[Grafik: Schichten von Warmdach, Kaltdach und Umkehrdach]
+
+Beim Umkehrdach liegt die Dämmung über der Abdichtung. Beim Kaltdach trägt eine Luftschicht die Feuchte weg.
 
 Regel: Die **Dampfsperre** liegt immer auf der **warmen Seite** der Dämmung – sie hält den Wasserdampf von innen ab, bevor er in die kalte Dämmung kommt und dort kondensiert.
 
@@ -1652,6 +1712,10 @@ Alle drei hängen über die **Dreitafelprojektion** zusammen: Maße lassen sich 
 Merke dir die auffälligen: **Zickzack/Wellen** = Wärmedämmung (weich und luftig) · **Diagonalen** = Mauerwerk · **enge Diagonalen mit Punkten** = Stahlbeton (Punkte = Gesteinskörnung) · Erdreich mit eigenem Muster · Abdichtung als dicke Linie.
 
 ### 🛠️ Bemaßung lesen
+
+[Grafik: Grundriss mit Maßketten, Schnittlinie A–A, Tür und Höhenkoten]
+
+Beim Fenster steht die Breite (1,01) über der Maßlinie, die Höhe (1,35) darunter. Außen folgt das Gesamtmaß.
 
 - Bei Öffnungen: **Breite über** der Maßlinie, **Höhe unter** der Maßlinie.
 - Hochgestellte Zahl = Millimeter: 1,135 = 1,135 m.
@@ -1793,6 +1857,10 @@ Alles mit **❗** stand auf Folien mit dem Ausrufezeichen-Männchen – laut Vor
 20 m × 10 m × 6 m: $A=2(200+120+60)=760$ m², $V=1.200$ m³ → $\frac{A}{V}=\frac{760}{1.200}\approx0{,}63\ \frac1m$.
 
 ### 🧠 Warum ist kompakt besser?
+
+[Grafik: A/V-Verhältnis: acht kleine Würfel haben doppelt so viel Hüllfläche je Volumen wie ein großer]
+
+Beide haben 8.000 m³ Volumen. Der große Würfel verliert über halb so viel Hüllfläche Wärme.
 
 Vergleich: Ein Würfel 10 × 10 × 10 m hat $\frac{600}{1.000}=0{,}6$. Ein Würfel 20 × 20 × 20 m hat $\frac{2.400}{8.000}=0{,}3$. **Große** Gebäude und **kompakte** Formen haben ein kleineres A/V – die Fläche wächst nur quadratisch, das Volumen aber kubisch. Die kompakteste Form ist die Halbkugel; verwinkelte Gebäude mit Erkern und Vorsprüngen haben das größte A/V.
 Darum sinkt A/V, wenn man mehrere kleine Häuser zu einem großen zusammensetzt (z. B. Reihenhaus statt Einzelhäuser).

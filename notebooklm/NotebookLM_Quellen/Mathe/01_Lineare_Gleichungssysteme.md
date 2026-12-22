@@ -38,6 +38,10 @@ Schau dir die Stufenform Zeile für Zeile an:
 
 ### 🛠️ Aufgabe „Parabel durch drei Punkte“ (Interpolation)
 
+[Grafik: Parabel f(x)=x²+1 durch die Punkte P(0|1), Q(1|2) und R(2|5)]
+
+Drei Punkte legen genau eine Parabel fest. Jeder Punkt liefert eine Gleichung.
+
 Gesucht sind $a,b,c$ in $f(x)=ax^2+bx+c$. Jeder Punkt $(x|y)$ liefert eine Gleichung $a\,x^2+b\,x+c=y$ → drei Punkte, drei Gleichungen, drei Unbekannte → Gauß.
 
 ✍️ Beispiel

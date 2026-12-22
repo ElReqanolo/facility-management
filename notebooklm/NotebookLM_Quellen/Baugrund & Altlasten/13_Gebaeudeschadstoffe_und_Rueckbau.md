@@ -16,6 +16,10 @@ Vor Umbau oder Abbruch muss klar sein, welche Schadstoffe im Gebäude stecken. S
 
 ### 🛠️ Schadstoff am Fundort erkennen
 
+[Grafik: Typische Fundorte von Schadstoffen im Gebäude: Asbest, KMF, PCB, PAK, Holzschutzmittel]
+
+Vor dem Umbau wissen, was wo steckt. Asbestverdacht besteht bei Baubeginn vor dem 31.10.1993.
+
 Schwarzer Kleber, Spachtel, Putz, Brandschutzplatten (vor 1993) → **Asbest** · Dämmwolle vor 1996 → **KMF** · elastische Fugen, Kondensatoren → **PCB** · Teerkleber, Teerestrich → **PAK** · behandelte Holzdecken → **Holzschutzmittel**.
 
 ### 🛠️ Abbruchmenge abschätzen

@@ -16,6 +16,10 @@ Die DIN 18196 sortiert Böden in Gruppen mit ähnlichem Verhalten. Ein Kürzel w
 
 ### 🛠️ Hauptgruppe aus dem Feinkornanteil
 
+[Grafik: Feinkornanteil: unter 5 Prozent grobkörnig, 5 bis 40 gemischtkörnig, ab 40 feinkörnig, über 15 bindig]
+
+Gemischtkörnig heißt nicht automatisch bindig. Entscheidend ist die rote Grenze bei 15 %.
+
 1. Feinkorn = alles ≤ 0,063 mm.
 2. < 5 % → **grobkörnig** · 5–40 % → **gemischtkörnig** · ≥ 40 % → **feinkörnig**.
 3. Bindig? Ab **mehr als 15 %** Feinkorn.

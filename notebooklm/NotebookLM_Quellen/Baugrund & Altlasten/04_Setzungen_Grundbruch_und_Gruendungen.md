@@ -16,6 +16,10 @@ Jedes Gebäude drückt den Boden zusammen und setzt sich. Schlimm wird es, wenn 
 
 ### 🛠️ Winkelverdrehung berechnen
 
+[Grafik: Winkelverdrehung: 2 cm Setzungsdifferenz auf 5 m Abstand ergeben 1 zu 250]
+
+Erlaubt ist höchstens 1/500. 1/250 ist doppelt so schief, deshalb reißt die Wand.
+
 1. Setzungsdifferenz Δs und Abstand l in **dieselbe Einheit** bringen (cm).
 2. $\Delta s/l=1/n$, also $n=l/\Delta s$.
 3. Mit 1/500 vergleichen: **n ≥ 500** → eingehalten, n < 500 → zu groß.
@@ -27,6 +31,10 @@ Beispiel Folie: 2 cm auf 5 m = 2/500 = **1/250** → n = 250 < 500 → zu groß.
 Sofort und Volumen bleibt gleich → Sofortsetzung. Porenwasser fließt ab, bindiger Boden → Konsolidation. Noch lange danach → Kriechen.
 
 ### 🛠️ Grundbruch erklären
+
+[Grafik: Grundbruch: der Boden weicht unter dem Fundament seitlich aus und hebt sich daneben]
+
+Der Boden rutscht auf einer Gleitfläche weg. Breite, Tiefe und Scherfestigkeit (Kohäsion) halten dagegen.
 
 Drei Einflüsse = drei Glieder der Gleichung: **Breite**, **Tiefe**, **Kohäsion** (plus Wichte). Bricht über die schmale Seite, zur ungünstigsten Seite. Gefährlich, wenn sich etwas ändert: seitliche Auflast weg, Boden nass, mehr Last.
 

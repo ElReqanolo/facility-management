@@ -28,6 +28,10 @@ Warum sind Rückstellungen Fremdkapital? Es ist Geld, das später an **andere** 
 
 ### 🛠️ Goldene Bilanzregel prüfen (Rechenaufgabe)
 
+[Grafik: Goldene Bilanzregel: Anlagevermögen wird durch Eigenkapital und langfristiges Fremdkapital gedeckt]
+
+Was lange im Unternehmen bleibt, soll mit Geld bezahlt sein, das ebenso lange da ist.
+
 - **Eng:** $EK>AV$?
 - **Weit:** $EK+\text{langfristiges }FK>AV$?
 

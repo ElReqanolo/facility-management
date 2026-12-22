@@ -16,10 +16,18 @@ Eine Baugrube muss stehen bleiben – entweder mit flacher **Böschung** oder mi
 
 ### 🛠️ Böschungswinkel nach DIN 4124
 
+[Grafik: Höchste Böschungswinkel ohne Nachweis: 45, 60 und 80 Grad]
+
+Je fester der Boden, desto steiler darf die Böschung sein. Das gilt nur bis 5 m Tiefe und ohne Störungen.
+
 1. Liegen Störungen vor (Wasser, Erschütterungen, gefährdete Gebäude, Auffüllungen, organische Böden, tiefer als 5 m)? Dann **Nachweis nötig**.
 2. Sonst nach Boden: nichtbindig/weich → **45°**, mind. steif bindig → **60°**, Fels → **80°**.
 
 ### 🛠️ Verbau einordnen
+
+[Grafik: Baugrubensicherungen nach Wasserdurchlässigkeit und Verformung]
+
+Zwei Fragen reichen: Kommt Wasser durch? Gibt die Wand nach?
 
 Zwei Fragen: **Kommt Wasser durch?** (Lücken = ja: Trägerbohlwand, tangierend/aufgelöst; dicht = Schlitzwand, überschnitten, Spundwand) und **verformt sie sich?** (Beton-Wände verformungsarm, Stahl/Holz biegeweich). Kosten: Schlitzwand am teuersten, Trägerbohlwand mit Holz am günstigsten.
 

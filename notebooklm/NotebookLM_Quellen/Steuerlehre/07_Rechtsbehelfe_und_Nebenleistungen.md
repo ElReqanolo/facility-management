@@ -20,6 +20,10 @@ Gegen einen Bescheid wehrt man sich mit dem **Einspruch**. Die Folie prüft: **s
 
 ### 🛠️ Prüfschema
 
+[Grafik: Prüfschema Einspruch: statthaft, Frist, Form, Beschwer, dann zulässig, danach begründet]
+
+Zulässig heißt nur, dass das Finanzamt den Einspruch prüfen muss. Recht bekommt man damit noch nicht.
+
 1. **Statthaft?** Gegen einen Steuerverwaltungsakt.
 2. **Frist?** 1 Monat ab Bekanntgabe.
 3. **Form?** schriftlich/elektronisch.

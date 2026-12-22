@@ -14,6 +14,10 @@ Dauer, Punkte und Hilfsmittel stehen nicht in den Folien. **Baugrund** (Eichstä
 
 Bevor gebaut wird, muss klar sein, worauf: auf **Fels** oder auf **Boden**. Der Geologe beschreibt beides mit festen Begriffen, damit Planer und Statiker damit rechnen können. Für Facility Manager zählt das, weil viele Schäden am Gebäude später aus dem Untergrund kommen.
 
+[Grafik: Boden als Drei-Phasen-System aus Feststoff, Wasser und Luft]
+
+Zwischen den Körnern liegt der Porenraum. Er ist mit Wasser und Luft gefüllt.
+
 ### 🛠️ Druckfestigkeit aus der Handprüfung ablesen
 
 Geh die Werkzeuge der Reihe nach durch – je mehr Gewalt nötig ist, desto fester:

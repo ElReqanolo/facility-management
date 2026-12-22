@@ -14,6 +14,10 @@ Die Kernmodelle der Grundlagen: **Leistungsmodell** und **Funktionsmodell** (Rea
 
 Facility Management (FM) sorgt dafür, dass das **Kerngeschäft** eines Unternehmens (z. B. Autos bauen, Patienten behandeln) ungestört und produktiv laufen kann: mit passenden Räumen, funktionierender Technik und Services wie Reinigung oder Catering. FM ist **mehr als Hausmeister** – es ist Management.
 
+[Grafik: Kerngeschäft wird von Facility Management mit zwei Säulen getragen]
+
+FM ist alles, was nicht Kerngeschäft ist, es aber möglich macht.
+
 ### 🛠️ Die drei Definitionen auseinanderhalten
 
 Achte auf die **Schlüsselwörter**:

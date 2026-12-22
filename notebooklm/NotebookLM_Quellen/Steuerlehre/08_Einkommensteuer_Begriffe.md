@@ -20,6 +20,10 @@ Bei der Einkommensteuer wird in der Klausur **nicht gerechnet**. Gefragt: Wer is
 
 ### 🛠️ Steuerpflicht prüfen (wie Folie 25)
 
+[Grafik: Entscheidungsbaum Einkommensteuerpflicht: natürliche Person, Wohnsitz, inländische Einkünfte]
+
+Es zählt der Wohnsitz oder Aufenthalt. Wie hoch das Einkommen ist, spielt keine Rolle.
+
 1. Natürliche Person? Nein (GmbH) → keine ESt, sondern KSt.
 2. Wohnsitz **oder** gewöhnlicher Aufenthalt (> 6 Monate) im Inland? → **unbeschränkt**, Welteinkommen. Einkommenshöhe egal!
 3. Sonst, aber inländische Einkünfte? → **beschränkt**, nur Inlandseinkünfte.

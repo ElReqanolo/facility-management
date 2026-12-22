@@ -31,6 +31,10 @@ Beispiel: A 10, B 20, C 30 Mio. → rel. MA von C $=\frac{30}{20}=1{,}5$; von B 
 
 ### 🛠️ Feld und Normstrategie bestimmen
 
+[Grafik: BCG-Matrix: Question Mark, Star, Poor Dog, Cash Cow nach Marktwachstum und relativem Marktanteil]
+
+Die Cash Cow verdient Geld in einem Markt, der kaum noch wächst. Damit baut man Stars und gute Question Marks auf.
+
 1. Wachstum über dem Durchschnitt? → oben, sonst unten.
 2. rel. MA über 1? → rechts, sonst links.
 
@@ -43,9 +47,17 @@ Die Logik dahinter: Die **Cash Cow** verdient viel Geld und braucht wenig Invest
 
 ### 🛠️ Ansoff – neu oder bestehend?
 
+[Grafik: Ansoff-Matrix: Marktdurchdringung, Marktentwicklung, Produktentwicklung, Diversifikation]
+
+Frag zweimal: Ist das Produkt neu? Ist der Markt neu?
+
 Zwei Fragen: Ist das **Produkt** neu? Ist der **Markt** neu? Beides alt → Marktdurchdringung · neuer Markt → Marktentwicklung · neues Produkt → Produktentwicklung · beides neu → Diversifikation (branchenfremd = lateral).
 
 ### 🧠 Porter: Wie gewinnt man?
+
+[Grafik: Wettbewerbsstrategien nach Porter: Kostenführerschaft, Differenzierung und Nische]
+
+Wer sich nicht entscheidet, landet in der Mitte und ist weder billig noch besonders.
 
 Entweder **billiger** als alle (Kostenführerschaft, durch Menge und Erfahrung) oder **besser/anders** (Differenzierung, Kunden zahlen mehr) – im Gesamtmarkt oder in einer Nische. Wer beides halb macht, sitzt „zwischen den Stühlen“.
 

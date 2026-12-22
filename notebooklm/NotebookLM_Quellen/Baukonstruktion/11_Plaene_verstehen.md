@@ -28,6 +28,10 @@ Merke dir die auffälligen: **Zickzack/Wellen** = Wärmedämmung (weich und luft
 
 ### 🛠️ Bemaßung lesen
 
+[Grafik: Grundriss mit Maßketten, Schnittlinie A–A, Tür und Höhenkoten]
+
+Beim Fenster steht die Breite (1,01) über der Maßlinie, die Höhe (1,35) darunter. Außen folgt das Gesamtmaß.
+
 - Bei Öffnungen: **Breite über** der Maßlinie, **Höhe unter** der Maßlinie.
 - Hochgestellte Zahl = Millimeter: 1,135 = 1,135 m.
 - Maßketten von **innen nach außen**: erst Öffnungen und Pfeiler (am detailliertesten), dann Wände und Räume, dann Vorsprünge, ganz außen das Gesamtmaß. Logik: Vom Detail zum Ganzen.

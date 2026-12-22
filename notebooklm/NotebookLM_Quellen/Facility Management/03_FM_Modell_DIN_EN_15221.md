@@ -16,6 +16,10 @@ Das FM-Modell der DIN EN 15221 zeigt, wie **Kerngeschäft** und **FM** zusammena
 
 ### 🧠 Zwei Richtungen
 
+[Grafik: FM-Modell DIN EN 15221: Organisation mit Bedarf und SLA links, Leistungserbringer mit Angebot und KPI rechts, dazwischen strategische, taktische und operative Ebene]
+
+Links steht, was die Organisation braucht. Rechts steht, wer es liefert. Abgestimmt wird auf drei Ebenen.
+
 - **Top-down** (Planung): Von der Strategie über die Taktik zur operativen Ausführung – „von oben werden Vorgaben gemacht“.
 - **Bottom-up** (Serviceplanung): Von unten kommen Daten über Zustand und Nutzerwünsche zurück – „unten weiß man, was gebraucht wird“.
 
