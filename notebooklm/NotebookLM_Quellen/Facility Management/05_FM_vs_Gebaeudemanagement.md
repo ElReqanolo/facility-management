@@ -16,6 +16,10 @@ Die Kernmodelle der Grundlagen: **Leistungsmodell** und **Funktionsmodell** (Rea
 
 ### 🧠 Zwei Unterschiede – Zeit und Organisation
 
+[Grafik: Abgrenzung nach GEFMA: FM umfasst normative, strategische und operative Führung in allen Lebenszyklusphasen, Gebäudemanagement nur die operative Ebene in der Nutzung, Unternehmenspolitik gehört zu keinem von beiden]
+
+Gebäudemanagement ist nur der gelbe Teil: operativ und in der Nutzungsphase. FM ist die ganze blaue Fläche.
+
 1. **Zeithorizont**: FM umfasst **alle Lebenszyklusphasen** (schon ab der Planung), GM nur die Nutzungsphase.
 2. **Organisationshorizont**: FM umfasst auch die **normative und strategische** Führung, GM nur die operative.
 
@@ -31,6 +35,10 @@ Gehe die Ebenen von oben nach unten durch:
 Typische Leistungsgrenze zwischen Auftraggeber und Dienstleister: zwischen strategischer und operativer Führung – die Strategie gibt man nicht aus der Hand.
 
 ### 🧠 Gebäudemanagement aufgebaut
+
+[Grafik: Gebäudemanagement: technisch, infrastrukturell und kaufmännisch auf dem Fundament Flächenmanagement]
+
+Drei Säulen stehen auf einem Fundament. Ohne Flächenmanagement fehlt allen dreien die Grundlage.
 
 Drei Säulen **TGM** (technisch), **IGM** (infrastrukturell), **KGM** (kaufmännisch) auf dem Fundament **Flächenmanagement**.
 

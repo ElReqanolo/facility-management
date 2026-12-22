@@ -16,6 +16,10 @@ Bevor ein Unternehmen eine Strategie wählt, muss es wissen, **wo es steht**: Wa
 
 ### 🛠️ SWOT richtig zuordnen
 
+[Grafik: SWOT-Matrix mit den Strategien ausbauen, absichern, aufholen, vermeiden]
+
+Innen liegt, was das Unternehmen selbst beeinflusst. Außen liegt, was der Markt vorgibt.
+
 **Innen** (kann das Unternehmen selbst beeinflussen): **S**trengths, **W**eaknesses. **Außen** (Markt, Politik, Technik): **O**pportunities, **T**hreats.
 Die Strategie heißt nach der Kombination „innen–außen“:
 
@@ -26,6 +30,10 @@ Die Strategie heißt nach der Kombination „innen–außen“:
 
 ### 🛠️ Five Forces – wer drückt auf den Gewinn?
 
+[Grafik: Five Forces nach Porter: Rivalität in der Mitte, dazu potenzielle Konkurrenten, Lieferanten, Abnehmer, Ersatzprodukte]
+
+Alle fünf Kräfte drücken auf den Gewinn. Je stärker sie sind, desto weniger verdient man in der Branche.
+
 Fünf Kräfte bestimmen, wie viel man in einer Branche verdienen kann: **Rivalität** der Wettbewerber, **neue Anbieter**, **Ersatzprodukte**, Macht der **Abnehmer**, Macht der **Lieferanten**. Staat oder Beihilfen gehören **nicht** dazu.
 Logik für Machtfragen: Wer **wenige Alternativen** hat, ist schwach. Wenige Käufer, die leicht wechseln können → Käufer mächtig. Hohe Eintrittsbarrieren (Patente, Kapitalbedarf) → wenig neue Konkurrenz.
 
@@ -34,6 +42,10 @@ Logik für Machtfragen: Wer **wenige Alternativen** hat, ist schwach. Wenige Kä
 Fünf Bereiche: politisch-rechtlich, ökonomisch, gesellschaftlich, technologisch, ökologisch.
 
 ### 🧠 Unternehmensanalyse: Ressourcen und Kernkompetenzen
+
+[Grafik: Wertkette nach Porter mit unterstützenden und primären Aktivitäten]
+
+Primäre Aktivitäten stellen das Produkt her und verkaufen es. Die unterstützenden machen das möglich.
 
 Der ressourcenorientierte Ansatz sagt: Erfolg kommt von **innen** – aus Ressourcen, die wertvoll, selten und schwer nachzumachen sind. **Kernkompetenzen**: Nutzen für den Kunden, schwer imitierbar, auf neue Märkte übertragbar.
 Wertkette (Porter): primär = alles, was das Produkt direkt herstellt und verkauft; unterstützend = Infrastruktur, Personal, Technologie, Beschaffung.

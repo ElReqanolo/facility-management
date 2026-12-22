@@ -16,6 +16,10 @@ Grundwasser bestimmt, wie ein Keller abgedichtet wird, und viele Bauwerksschäde
 
 ### 🛠️ Stark oder wenig durchlässig?
 
+[Grafik: Durchlässigkeitsbeiwerte von Kies bis Ton auf einer Zehnerpotenz-Skala, Grenze bei 10 hoch minus 4]
+
+Links von der roten Linie ist der Boden stark durchlässig. Sand liegt auf beiden Seiten.
+
 1. k-Wert des Bodens bestimmen oder abschätzen: Kies ~10⁻²–10⁻³, Sand ~10⁻³–10⁻⁵, Schluff ~10⁻⁶–10⁻⁸, Ton < 10⁻⁹ m/s.
 2. Mit **10⁻⁴ m/s** vergleichen: größer = stark durchlässig.
 

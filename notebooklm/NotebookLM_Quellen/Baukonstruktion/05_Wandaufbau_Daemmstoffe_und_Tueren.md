@@ -24,6 +24,10 @@ Natur gleicht Unterschiede immer aus – das ist die ganze Logik.
 
 ### 🧠 Zweischalige Wand von innen nach außen
 
+[Grafik: Zweischalige Wand von innen nach außen: Innenputz, Hintermauerwerk, Kerndämmung, Luftschicht, Verblender]
+
+Die Anker aus nichtrostendem Stahl halten die äußere Schale an der tragenden Wand.
+
 Innenputz → tragendes Hintermauerwerk → Kerndämmung → (Luftschicht) → Verblendmauerwerk. Die beiden Schalen werden mit Ankern aus **nichtrostendem** Stahl verbunden – rostende Anker würden in der feuchten Außenschale schnell versagen.
 
 ### 🛠️ Dämmstoffe einordnen

@@ -16,6 +16,10 @@ Abstand heißt immer: **kürzeste** Entfernung – und die kürzeste Strecke ste
 
 ### 🛠️ Punkt – Ebene (Hesse-Formel)
 
+[Grafik: Abstand Punkt Ebene: das Lot von P auf die Ebene]
+
+Jeder schräge Weg ist länger. Der Abstand steht immer senkrecht und zeigt in Richtung von n.
+
 1. Ebene in Koordinatenform $n_1x_1+n_2x_2+n_3x_3=d$.
 2. Punkt in die **linke** Seite einsetzen und $d$ abziehen.
 3. Betrag nehmen und durch $|\vec n|$ teilen.
@@ -28,6 +32,10 @@ $P(1|-1|0)$, $E:\ x_1-8x_2+4x_3=0$: $|\vec n|=\sqrt{1+64+16}=9$, $d=\frac{|1+8+0
 
 ### 🛠️ Punkt – Gerade
 
+[Grafik: Abstand Punkt Gerade: d ist die Höhe des Parallelogramms aus Richtungsvektor r und Verbindung P nach Q]
+
+Parallelogrammfläche geteilt durch die Grundseite |r| ergibt die Höhe. Das ist der Abstand d.
+
 **Weg 1 (Formel):** $d=\dfrac{|(\vec Q-\vec P)\times\vec r|}{|\vec r|}$ – die Länge des Vektorprodukts ist eine Parallelogrammfläche, geteilt durch die Grundseite $|\vec r|$ bleibt die Höhe = Abstand.
 **Weg 2 (Lotfußpunkt):** allgemeiner Geradenpunkt $F=\vec P+t\vec r$; die Verbindung $\vec{FQ}$ muss senkrecht zu $\vec r$ sein → $(\vec Q-\vec F)\cdot\vec r=0$ nach $t$ auflösen; Abstand $=|\vec{FQ}|$.
 
@@ -36,6 +44,10 @@ $P(1|-1|0)$, $E:\ x_1-8x_2+4x_3=0$: $|\vec n|=\sqrt{1+64+16}=9$, $d=\frac{|1+8+0
 Gerade = $x_1$-Achse ($\vec P=\vec 0$, $\vec r=\begin{pmatrix}1\\0\\0\end{pmatrix}$), $Q(0|3|4)$: $\vec Q\times\vec r=\begin{pmatrix}0\\4\\-3\end{pmatrix}$, Länge 5, $|\vec r|=1$ → $d=5$.
 
 ### 🛠️ Windschiefe Geraden
+
+[Grafik: Abstand windschiefer Geraden: das gemeinsame Lot zwischen zwei parallelen Ebenen]
+
+Beide Geraden liegen in parallelen Ebenen. Der Abstand der Ebenen ist der Abstand der Geraden.
 
 1. $\vec n=\vec r_1\times\vec r_2$ steht auf beiden Geraden senkrecht.
 2. Verbindung zweier beliebiger Punkte $\vec P_2-\vec P_1$ auf diese Richtung projizieren: $d=\dfrac{|(\vec P_2-\vec P_1)\cdot\vec n|}{|\vec n|}$.

@@ -14,6 +14,10 @@ Die Kernmodelle der Grundlagen: **Leistungsmodell** und **Funktionsmodell** (Rea
 
 Facility Management (FM) sorgt dafür, dass das **Kerngeschäft** eines Unternehmens (z. B. Autos bauen, Patienten behandeln) ungestört und produktiv laufen kann: mit passenden Räumen, funktionierender Technik und Services wie Reinigung oder Catering. FM ist **mehr als Hausmeister** – es ist Management.
 
+[Grafik: Kerngeschäft wird von Facility Management mit zwei Säulen getragen]
+
+FM ist alles, was nicht Kerngeschäft ist, es aber möglich macht.
+
 ### 🛠️ Die drei Definitionen auseinanderhalten
 
 Achte auf die **Schlüsselwörter**:
@@ -180,6 +184,10 @@ Frag: **Wird entschieden, gesteuert oder ausgeführt?**
 
 ### 🧠 Interaktionsmodell
 
+[Grafik: Interaktionsmodell als Dreieck: Dienstleistende erbringen, Nutzende beziehen, Auftraggebende beschaffen Leistungen]
+
+Drei Rollen, die zusammenspielen. Eine Person kann das Gebäude nutzen, ohne den Auftrag zu geben.
+
 Drei Rollen: **Auftraggebende** beschaffen die Leistung, **Dienstleistende** erbringen sie, **Nutzende** beziehen sie – und das sind **alle**, die im Gebäude sind (auch Besucher).
 
 ### 🧠 Abgrenzung zu Architekten & Ingenieuren
@@ -317,6 +325,10 @@ Das FM-Modell der DIN EN 15221 zeigt, wie **Kerngeschäft** und **FM** zusammena
 
 ### 🧠 Zwei Richtungen
 
+[Grafik: FM-Modell DIN EN 15221: Organisation mit Bedarf und SLA links, Leistungserbringer mit Angebot und KPI rechts, dazwischen strategische, taktische und operative Ebene]
+
+Links steht, was die Organisation braucht. Rechts steht, wer es liefert. Abgestimmt wird auf drei Ebenen.
+
 - **Top-down** (Planung): Von der Strategie über die Taktik zur operativen Ausführung – „von oben werden Vorgaben gemacht“.
 - **Bottom-up** (Serviceplanung): Von unten kommen Daten über Zustand und Nutzerwünsche zurück – „unten weiß man, was gebraucht wird“.
 
@@ -444,6 +456,10 @@ FM ist schrittweise aus einfachen Gebäudediensten entstanden. Die Entwicklung (
 
 ### 🛠️ Phase I, II oder III? – Was fordert der Auftraggeber?
 
+[Grafik: Drei Phasen nach GEFMA 650-2: Gebäudedienste, Gebäudemanagement, Facility Management]
+
+Die Tätigkeiten blieben ähnlich. Gewachsen ist das Management darüber.
+
 - **Dienste** („Putz bitte das Büro“): einzelne Tätigkeiten, keine Planung, kein Reporting → **Phase I – Gebäudedienste**.
 - **Resultate** („Das Büro soll sauber sein“): definierte Leistungen, Transparenz, Planbarkeit, Kostensenkung → **Phase II – Gebäudemanagement** (operatives Management).
 - **Problemlösungen** („Unterstütze unser Kerngeschäft optimal“): Ziele, Standards, Strategien, über den ganzen Lebenszyklus → **Phase III – Facility Management** (normatives + strategisches Management).
@@ -455,9 +471,17 @@ Kausalkette: Reinigen (Prozess) → Sauberkeit (Produkt) → Zufriedenheit (Nutz
 
 ### 🛠️ Lebenszyklus der Immobilie – als Geschichte
 
+[Grafik: Lebenszyklus der Immobilie in neun Phasen von Konzeption bis Verwertung]
+
+Der Betrieb (Phase 6) dauert am längsten. Gute Entscheidungen fallen aber schon in der Planung.
+
 Idee haben (**Konzeption**) → **planen** → bauen (**Errichtung**) → verkaufen/vermieten (**Vermarktung**) → jemand übernimmt es (**Beschaffung**) → **Betrieb & Nutzung** (längste Phase) → **Umbau & Sanierung** → **Leerstand** → **Verwertung** (Abriss/Verkauf).
 
 ### 🧠 Prozesse
+
+[Grafik: Allgemeines Prozessmodell: Anforderungen der Kunden, Facility Prozess aus Services und Facilities, Facility Produkt, Nutzen, Zufriedenheit]
+
+Der Kunde steht am Anfang und am Ende. Erst der Nutzen des Produkts macht ihn zufrieden.
 
 Porter: FM gehört zu den **unterstützenden** (sekundären) Aktivitäten. 3-Teilung im Qualitätsmanagement: Führungs-, Kern-, unterstützende Prozesse. Prozesse + ihr Management = **FM-System**.
 
@@ -561,6 +585,10 @@ Die Kernmodelle der Grundlagen: **Leistungsmodell** und **Funktionsmodell** (Rea
 
 ### 🧠 Zwei Unterschiede – Zeit und Organisation
 
+[Grafik: Abgrenzung nach GEFMA: FM umfasst normative, strategische und operative Führung in allen Lebenszyklusphasen, Gebäudemanagement nur die operative Ebene in der Nutzung, Unternehmenspolitik gehört zu keinem von beiden]
+
+Gebäudemanagement ist nur der gelbe Teil: operativ und in der Nutzungsphase. FM ist die ganze blaue Fläche.
+
 1. **Zeithorizont**: FM umfasst **alle Lebenszyklusphasen** (schon ab der Planung), GM nur die Nutzungsphase.
 2. **Organisationshorizont**: FM umfasst auch die **normative und strategische** Führung, GM nur die operative.
 
@@ -576,6 +604,10 @@ Gehe die Ebenen von oben nach unten durch:
 Typische Leistungsgrenze zwischen Auftraggeber und Dienstleister: zwischen strategischer und operativer Führung – die Strategie gibt man nicht aus der Hand.
 
 ### 🧠 Gebäudemanagement aufgebaut
+
+[Grafik: Gebäudemanagement: technisch, infrastrukturell und kaufmännisch auf dem Fundament Flächenmanagement]
+
+Drei Säulen stehen auf einem Fundament. Ohne Flächenmanagement fehlt allen dreien die Grundlage.
 
 Drei Säulen **TGM** (technisch), **IGM** (infrastrukturell), **KGM** (kaufmännisch) auf dem Fundament **Flächenmanagement**.
 
@@ -688,6 +720,10 @@ Das Leistungsmodell (RealFM) beschreibt **WAS** bei jeder Dienstleistung zu tun 
 - War es gut? Was ändern? Analysieren, reflektieren, optimieren (auch: abbestellen) → **Output-Phase**.
 
 ### 🛠️ Reihenfolge der Leistungserbringung – als Geschichte
+
+[Grafik: Leistungsmodell RealFM: Input, elf Schritte der Leistungserbringung mit zwei Schleifen, Output]
+
+Kurze Schleife (rot): Mängel nachbessern. Lange Schleife (grün): die Detailvereinbarung anpassen. ⭐ = Meilenstein.
 
 Erst schließt man einen groben Vertrag (**Rahmenvereinbarung**), richtet die Leistung ein (**Implementierung**), legt die Details fest (**Detailvereinbarung**), plant die Arbeit (**Arbeitsvorbereitung**), gibt sie frei (**Leistungsfreigabe** ⭐), führt sie aus (**Leistungserbringung**), prüft sie (**Leistungskontrolle**), schreibt sie auf (**Leistungsdokumentation**), nimmt sie ab (**Leistungsabnahme** ⭐), verwaltet sie (**Leistungsverwaltung**) und verbessert sie (**Leistungsverbesserung**).
 ⭐ = die beiden Meilensteine: Freigabe **vor** der Arbeit, Abnahme **nach** der Prüfung.
@@ -802,6 +838,10 @@ Die Kernmodelle der Grundlagen: **Leistungsmodell** und **Funktionsmodell** (Rea
 Das Funktionsmodell (RealFM) klärt **WER** welche Verantwortung trägt. Es hat fünf Funktionen, die wie eine **Kaskade** aufeinander aufbauen: vier Managementebenen und darunter die Ausführung.
 
 ### 🧠 Die Kaskade von oben nach unten
+
+[Grafik: Funktionsmodell RealFM als Kaskade: FRM, FPM, FOM, FSM, FS]
+
+Merkwort R-P-O-S-S: Jede Stufe übergibt an die nächste. Der Blick wird vom Unternehmen bis zur Tätigkeit enger.
 
 | **FRM** Resource | Hat das Unternehmen die **Ressourcen**, die es braucht? (Geld, Personal, Flächen …) – Organisationsverantwortung, kerngeschäftsbezogen |
 |---|---|
@@ -938,6 +978,10 @@ Die Kernmodelle der Grundlagen: **Leistungsmodell** und **Funktionsmodell** (Rea
 Damit alle über dieselben Leistungen reden, gliedern Normen die Facility Services. In der Klausur musst du eine Leistung der richtigen Gruppe zuordnen.
 
 ### 🛠️ DIN 32736 – drei Gruppen, drei Fragen
+
+[Grafik: DIN 32736: 10 technische, 19 infrastrukturelle, 7 kaufmännische Leistungen]
+
+Die meisten Leistungen sind infrastrukturell. Auch Flächenmanagement und Telekommunikation gehören dorthin.
 
 - **A – Technisch**: Geht es darum, dass **Anlagen funktionieren**? Bedienen, Inspizieren, Warten, Instandsetzen, Prüfen, Not- und Störungsdienst, Dokumentieren, Gewährleistung verfolgen.
 - **B – Infrastrukturell**: Ist es ein **Dienst für Menschen oder das Gebäude im Alltag**? Reinigung, Sicherheit, Catering, Post, Hausmeister, Winterdienst, Gärtner, Umzüge, Transport, Logistik, Ver- und Entsorgung, Flächenmanagement …

@@ -23,6 +23,10 @@ $\dfrac{3+2i}{1-i}=\dfrac{(3+2i)(1+i)}{(1-i)(1+i)}=\dfrac{3+5i+2i^2}{2}=\dfrac{1
 
 ### 🛠️ Gaußsche Zahlenebene (Klick-Aufgaben)
 
+[Grafik: Gaußsche Zahlenebene mit z=2+i, dem Konjugierten 2−i, −z=−2−i und i·z=−1+2i]
+
+Konjugieren spiegelt an der waagerechten Achse, −z am Ursprung, mal i dreht um 90°.
+
 Realteil nach **rechts**, Imaginärteil nach **oben**: $2-3i$ liegt bei 2 rechts, 3 runter.
 
 - $\bar z$ (konjugiert) = Spiegelung an der waagerechten Achse: Vorzeichen vor $i$ umdrehen.

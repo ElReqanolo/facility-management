@@ -33,6 +33,10 @@ Für Einzahlung – Einnahme – Ertrag gilt dasselbe mit „steigt“.
 
 ### 🛠️ Fahrradrahmen-Aufgabe (Monat für Monat)
 
+[Grafik: Fahrradrahmen-Beispiel: Ausgabe im Januar, Auszahlungen im Februar und März, Aufwand im März]
+
+Kauf, Zahlung und Verbrauch liegen in verschiedenen Monaten. Genau das unterscheidet die drei Begriffe.
+
 - **Ausgabe** entsteht im Monat des **Kaufs** (Verbindlichkeit entsteht): Menge · Preis.
 - **Auszahlung** im Monat der **Zahlung** (Rate) – das ist dann keine Ausgabe mehr.
 - **Aufwand** im Monat des **Verbrauchs**: verbrauchte Rahmen · Preis.

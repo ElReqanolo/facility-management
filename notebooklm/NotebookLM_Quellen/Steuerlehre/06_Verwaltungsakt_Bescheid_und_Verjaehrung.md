@@ -20,6 +20,10 @@ Die **Fragestellung 1.9** (Fall Fröhlich) kombiniert: Darf das Finanzamt einen 
 
 ### 🛠️ Rezept Festsetzungsverjährung
 
+[Grafik: Festsetzungsverjährung im Fall Fröhlich: Steuerjahr 2018, Frist endet 31.12.2023, Bescheid 2026 zu spät]
+
+Die Frist beginnt erst am Ende des Jahres, in dem die Erklärung abgegeben wurde.
+
 1. Steuerjahr = Jahr der Entstehung.
 2. Beginn: Ende des Jahres, in dem die Erklärung abgegeben wurde – **spätestens** Ende des 3. Jahres nach dem Steuerjahr.
 3. + Frist: 4 Jahre (keine Straftat), 5 (leichtfertig), 10 (Hinterziehung).

@@ -16,6 +16,10 @@ Damit alle über dieselben Leistungen reden, gliedern Normen die Facility Servic
 
 ### 🛠️ DIN 32736 – drei Gruppen, drei Fragen
 
+[Grafik: DIN 32736: 10 technische, 19 infrastrukturelle, 7 kaufmännische Leistungen]
+
+Die meisten Leistungen sind infrastrukturell. Auch Flächenmanagement und Telekommunikation gehören dorthin.
+
 - **A – Technisch**: Geht es darum, dass **Anlagen funktionieren**? Bedienen, Inspizieren, Warten, Instandsetzen, Prüfen, Not- und Störungsdienst, Dokumentieren, Gewährleistung verfolgen.
 - **B – Infrastrukturell**: Ist es ein **Dienst für Menschen oder das Gebäude im Alltag**? Reinigung, Sicherheit, Catering, Post, Hausmeister, Winterdienst, Gärtner, Umzüge, Transport, Logistik, Ver- und Entsorgung, Flächenmanagement …
 - **C – Kaufmännisch**: Geht es um **Geld, Verträge oder Einkauf**? Vertragsmanagement, Objektbuchhaltung, Beschaffung, Controlling, Akquisition …

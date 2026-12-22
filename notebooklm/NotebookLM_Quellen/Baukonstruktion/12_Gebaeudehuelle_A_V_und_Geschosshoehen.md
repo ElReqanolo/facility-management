@@ -26,6 +26,10 @@ Alles mit **❗** stand auf Folien mit dem Ausrufezeichen-Männchen – laut Vor
 
 ### 🧠 Warum ist kompakt besser?
 
+[Grafik: A/V-Verhältnis: acht kleine Würfel haben doppelt so viel Hüllfläche je Volumen wie ein großer]
+
+Beide haben 8.000 m³ Volumen. Der große Würfel verliert über halb so viel Hüllfläche Wärme.
+
 Vergleich: Ein Würfel 10 × 10 × 10 m hat $\frac{600}{1.000}=0{,}6$. Ein Würfel 20 × 20 × 20 m hat $\frac{2.400}{8.000}=0{,}3$. **Große** Gebäude und **kompakte** Formen haben ein kleineres A/V – die Fläche wächst nur quadratisch, das Volumen aber kubisch. Die kompakteste Form ist die Halbkugel; verwinkelte Gebäude mit Erkern und Vorsprüngen haben das größte A/V.
 Darum sinkt A/V, wenn man mehrere kleine Häuser zu einem großen zusammensetzt (z. B. Reihenhaus statt Einzelhäuser).
 

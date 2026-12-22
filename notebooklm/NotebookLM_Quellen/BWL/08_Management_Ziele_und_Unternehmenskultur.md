@@ -16,6 +16,10 @@ Management heißt, ein Unternehmen zu **steuern**: Ziele setzen, planen, organis
 
 ### 🧠 Management-Ebenen – Frage: Wie langfristig und wie grundsätzlich?
 
+[Grafik: Management-Ebenen: normativ, strategisch, operativ]
+
+Oben geht es um das Grundsätzliche und Langfristige, unten um das Tagesgeschäft.
+
 - **Normativ** – „Wer wollen wir sein?“: Vision, Leitbild, Werte, Kultur, Verfassung.
 - **Strategisch** – „Wo wollen wir hin?“: Erfolgspotenziale aufbauen, Strategien.
 - **Operativ** – „Was tun wir heute?“: Pläne umsetzen, Budgets, Mitarbeiter führen.
@@ -31,6 +35,10 @@ Jahresüberschuss ± Ergebnisvortrag + Entnahmen aus Rücklagen − **Einstellun
 
 ### 🧠 Kulturebenen nach Schein – ein Eisberg
 
+[Grafik: Kulturebenen nach Schein als Eisberg: Artefakte sichtbar, Werte und Normen teils sichtbar, Grundannahmen unbewusst]
+
+Sichtbar ist nur die Spitze. Was eine Kultur wirklich trägt, liegt unter Wasser.
+
 - **Artefakte** (über Wasser, sichtbar): Kleidung, Sprache, Logos, Rituale, Weihnachtsfeier.
 - **Werte & Normen** (teils sichtbar): was als richtig gilt; Normen = von außen gesetzte Regeln.
 - **Grundannahmen** (tief unten, unbewusst): selbstverständliche Überzeugungen.
@@ -38,6 +46,10 @@ Jahresüberschuss ± Ergebnisvortrag + Entnahmen aus Rücklagen − **Einstellun
 Frage dich: Kann man es **sehen oder anfassen**? → Artefakt. Wird es **gesagt/gefordert**? → Wert/Norm. Ist es **so selbstverständlich, dass niemand darüber redet**? → Grundannahme.
 
 ### 🛠️ Kulturtypen nach Deal/Kennedy
+
+[Grafik: Kulturtypen nach Deal und Kennedy nach Risiko und Feedback]
+
+Zwei Fragen: Wie riskant ist eine Entscheidung? Wie schnell weiß man, ob sie richtig war?
 
 Zwei Fragen: **Wie hoch ist das Risiko** einer Entscheidung? **Wie schnell** erfährt man, ob sie richtig war?
 

@@ -16,6 +16,10 @@ Das Funktionsmodell (RealFM) klärt **WER** welche Verantwortung trägt. Es hat 
 
 ### 🧠 Die Kaskade von oben nach unten
 
+[Grafik: Funktionsmodell RealFM als Kaskade: FRM, FPM, FOM, FSM, FS]
+
+Merkwort R-P-O-S-S: Jede Stufe übergibt an die nächste. Der Blick wird vom Unternehmen bis zur Tätigkeit enger.
+
 | **FRM** Resource | Hat das Unternehmen die **Ressourcen**, die es braucht? (Geld, Personal, Flächen …) – Organisationsverantwortung, kerngeschäftsbezogen |
 |---|---|
 | **FPM** Performance | Wird der **Bedarf** der Nutzer erfüllt? Definiert die SLAs – objekt**übergreifend** |

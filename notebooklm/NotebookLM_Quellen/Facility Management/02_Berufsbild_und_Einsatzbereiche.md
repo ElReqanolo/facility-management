@@ -30,6 +30,10 @@ Frag: **Wird entschieden, gesteuert oder ausgeführt?**
 
 ### 🧠 Interaktionsmodell
 
+[Grafik: Interaktionsmodell als Dreieck: Dienstleistende erbringen, Nutzende beziehen, Auftraggebende beschaffen Leistungen]
+
+Drei Rollen, die zusammenspielen. Eine Person kann das Gebäude nutzen, ohne den Auftrag zu geben.
+
 Drei Rollen: **Auftraggebende** beschaffen die Leistung, **Dienstleistende** erbringen sie, **Nutzende** beziehen sie – und das sind **alle**, die im Gebäude sind (auch Besucher).
 
 ### 🧠 Abgrenzung zu Architekten & Ingenieuren

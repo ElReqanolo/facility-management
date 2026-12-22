@@ -20,6 +20,10 @@ Die Vorlesung teilt Steuern nach **Empfänger, Gegenstand und wirtschaftlichem T
 
 ### 🛠️ Für jedes Kriterium eine Frage
 
+[Grafik: Direkte Steuer: Schuldner trägt selbst. Indirekte Steuer: der Kunde trägt sie über den Preis]
+
+Direkt heißt: Schuldner und Träger sind dieselbe Person. Indirekt wird die Steuer über den Preis weitergegeben.
+
 - **Empfänger** – Wer bekommt das Geld? Bund, Land, Gemeinde oder gemeinsam (ESt, KSt, USt → vertikaler Finanzausgleich).
 - **Gegenstand** – Woran knüpft sie an? Einkommen/Ertrag → Besitz. Rechtsvorgang → Verkehr. Verbrauch einer Ware → Verbrauch. Vermögen → Substanz.
 - **Wirtschaftlicher Träger** – Trägt der Schuldner sie selbst (direkt) oder wird sie über den Preis weitergegeben (indirekt)?

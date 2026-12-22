@@ -22,6 +22,10 @@ Das Leistungsmodell (RealFM) beschreibt **WAS** bei jeder Dienstleistung zu tun 
 
 ### 🛠️ Reihenfolge der Leistungserbringung – als Geschichte
 
+[Grafik: Leistungsmodell RealFM: Input, elf Schritte der Leistungserbringung mit zwei Schleifen, Output]
+
+Kurze Schleife (rot): Mängel nachbessern. Lange Schleife (grün): die Detailvereinbarung anpassen. ⭐ = Meilenstein.
+
 Erst schließt man einen groben Vertrag (**Rahmenvereinbarung**), richtet die Leistung ein (**Implementierung**), legt die Details fest (**Detailvereinbarung**), plant die Arbeit (**Arbeitsvorbereitung**), gibt sie frei (**Leistungsfreigabe** ⭐), führt sie aus (**Leistungserbringung**), prüft sie (**Leistungskontrolle**), schreibt sie auf (**Leistungsdokumentation**), nimmt sie ab (**Leistungsabnahme** ⭐), verwaltet sie (**Leistungsverwaltung**) und verbessert sie (**Leistungsverbesserung**).
 ⭐ = die beiden Meilensteine: Freigabe **vor** der Arbeit, Abnahme **nach** der Prüfung.
 

@@ -20,6 +20,10 @@ Quelldokument für die Klausurvorbereitung (Thema 5 von 9 im Fach Steuerlehre, S
 
 ### 🛠️ Rezept
 
+[Grafik: Zeitstrahl Einspruchsfrist: Post 26.06.2026, Bekanntgabe 30.06., Fristende 30.07.2026]
+
+Erst vier Tage bis zur Bekanntgabe, dann ein Monat bis zum Fristende.
+
 1. **Bekanntgabe**: Aufgabe zur Post + **4 Tage**. Sa/So/Feiertag? → nächster Werktag.
 2. **Fristende**: gleicher Tag im **nächsten Monat**. Gibt es den nicht (31.), dann der letzte Tag des Monats.
 3. Fristende Sa/So/Feiertag? → **nächster Werktag**.

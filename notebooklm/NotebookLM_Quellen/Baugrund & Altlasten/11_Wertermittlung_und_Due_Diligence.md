@@ -23,6 +23,10 @@ Beim Kauf oder Verkauf eines Grundstücks muss die Belastung in Geld übersetzt 
 
 ### 🛠️ Grundstücke vergleichen
 
+[Grafik: Kostenvergleich: sauberes Grundstück 550.000 Euro, Altlast-Grundstück 500.000 Euro]
+
+Mit Altlast ist der Kauf hier trotz Sanierung 50.000 € günstiger.
+
 Alle Kosten je Variante addieren: Kaufpreis + Aushub + Entsorgungsmehrkosten gegen reduzierten Kaufpreis + Sanierung. Folienbeispiel: 500.000 + 35.000 + 15.000 = 550.000 € gegen 350.000 + 150.000 = 500.000 € → das Altlast-Grundstück ist günstiger.
 
 ### 🧠 Fallen

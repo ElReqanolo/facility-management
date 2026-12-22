@@ -558,6 +558,8 @@ body.focusing header>.stat:hover,body.focusing header>.bar:hover,body.focusing #
 .theory h3{color:var(--ink);font-size:1.3rem;letter-spacing:-.02em;margin:1.8rem 0 .4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
 .theory h3:first-of-type{border-top:0;padding-top:0}
 .theory video{border-radius:10px}
+.bild{margin:1rem 0}.bild svg{display:block;width:100%;max-width:560px;margin:auto;font-size:13px;fill:var(--ink)}
+.bild figcaption{color:var(--mut);font-size:.92rem;text-align:center;max-width:560px;margin:.5rem auto 0}
 #app>.card>.row:last-child{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
 /* Knöpfe: Hauptaktion als dunkle Pille, Nebenaktionen als ruhiger Text */
 button.sec{background:none;box-shadow:none;color:var(--mut);padding:.55rem .8rem}

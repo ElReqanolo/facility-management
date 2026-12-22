@@ -38,6 +38,10 @@ Schau dir die Stufenform Zeile für Zeile an:
 
 ### 🛠️ Aufgabe „Parabel durch drei Punkte“ (Interpolation)
 
+[Grafik: Parabel f(x)=x²+1 durch die Punkte P(0|1), Q(1|2) und R(2|5)]
+
+Drei Punkte legen genau eine Parabel fest. Jeder Punkt liefert eine Gleichung.
+
 Gesucht sind $a,b,c$ in $f(x)=ax^2+bx+c$. Jeder Punkt $(x|y)$ liefert eine Gleichung $a\,x^2+b\,x+c=y$ → drei Punkte, drei Gleichungen, drei Unbekannte → Gauß.
 
 ✍️ Beispiel
@@ -148,6 +152,10 @@ Ein Vektor ist eine **Verschiebung**: „so weit nach rechts, so weit nach hinte
 
 ### 🛠️ Verbindungsvektor und Länge
 
+[Grafik: Vektor von A nach B als Differenz der Ortsvektoren]
+
+Der direkte Weg von A nach B ist Ziel minus Start.
+
 $\vec{AB}=\vec B-\vec A$ – **„Spitze minus Fuß“**. Warum? Du willst wissen, wie man von A nach B kommt: Ziel minus Start.
 Länge = Satz des Pythagoras im Raum: $|\vec v|=\sqrt{v_1^2+v_2^2+v_3^2}$.
 
@@ -170,6 +178,10 @@ Warum? Jeder Punkt der Geraden entsteht durch **einen** Wert von $t$ – und der
 Beispiel: $g:\vec x=\begin{pmatrix}1\\0\\2\end{pmatrix}+t\begin{pmatrix}2\\1\\-1\end{pmatrix}$, $Q(5|2|0)$: $1+2t=5$, $t=2$, $2-t=0$ → jedes Mal $t=2$ ✓ Q liegt auf g.
 
 ### 🛠️ Lage zweier Geraden – immer in dieser Reihenfolge
+
+[Grafik: Vier Lagen zweier Geraden: identisch, echt parallel, schneidend, windschief]
+
+Unten links schneiden sich die Geraden wirklich. Unten rechts läuft eine hinter der anderen vorbei, wie Straße und Brücke.
 
 1. **Sind die Richtungsvektoren Vielfache** voneinander ($\vec r_1=k\cdot\vec r_2$)? Dann zeigen beide Geraden in dieselbe Richtung.Stützpunkt von h liegt auf g (Punktprobe) → **identisch**sonst → **echt parallel**
 2. **Nicht parallel:** Geraden gleichsetzen (mit **verschiedenen** Parametern $t$ und $s$!). Das gibt 3 Gleichungen mit 2 Unbekannten: Löse zwei davon, prüfe mit der dritten.dritte Gleichung passt → **schneidend** (Schnittpunkt: $t$ in g einsetzen)passt nicht → **windschief**
@@ -318,6 +330,10 @@ Vorzeichen deuten: **positiv** → spitzer Winkel, **null** → rechter Winkel, 
 
 ### 🛠️ Winkel zwischen zwei Vektoren
 
+[Grafik: Vorzeichen des Skalarprodukts: positiv bei spitzem, null bei rechtem, negativ bei stumpfem Winkel]
+
+Am Vorzeichen siehst du sofort, was für ein Winkel es ist.
+
 1. Skalarprodukt berechnen.
 2. Beide Längen berechnen.
 3. $\cos\alpha=\dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}$, dann $\alpha=\cos^{-1}(\dots)$ – Taschenrechner auf **DEG**.
@@ -452,6 +468,10 @@ $\begin{pmatrix}1\\2\\0\end{pmatrix}\times\begin{pmatrix}2\\1\\1\end{pmatrix}=\b
 
 ### 🛠️ Ebene durch drei Punkte → Koordinatenform
 
+[Grafik: Ebene mit zwei Spannvektoren u und v und dem Normalenvektor n, der auf beiden senkrecht steht]
+
+Das Vektorprodukt liefert einen Vektor, der auf beiden Spannvektoren senkrecht steht.
+
 1. Zwei Spannvektoren: $\vec u=\vec{AB}$, $\vec v=\vec{AC}$.
 2. $\vec n=\vec u\times\vec v$.
 3. $d$ berechnen, indem du einen Punkt einsetzt: $d=\vec n\cdot\vec A$.
@@ -465,6 +485,10 @@ Ein Spurpunkt liegt auf einer Koordinatenachse, dort sind die **anderen beiden K
 $2x_1-x_2-3x_3=6$: $S_1(3|0|0)$, $S_2(0|-6|0)$, $S_3(0|0|-2)$.
 
 ### 🛠️ Lage Gerade – Ebene
+
+[Grafik: Lage Gerade und Ebene: Schnittpunkt, parallel, liegt in der Ebene]
+
+Ein t heißt Schnittpunkt. Fällt t weg, ist die Gerade parallel (0 = 5) oder liegt in der Ebene (0 = 0).
 
 Gerade zeilenweise in die Koordinatenform einsetzen und nach $t$ auflösen:
 
@@ -704,6 +728,10 @@ Abstand heißt immer: **kürzeste** Entfernung – und die kürzeste Strecke ste
 
 ### 🛠️ Punkt – Ebene (Hesse-Formel)
 
+[Grafik: Abstand Punkt Ebene: das Lot von P auf die Ebene]
+
+Jeder schräge Weg ist länger. Der Abstand steht immer senkrecht und zeigt in Richtung von n.
+
 1. Ebene in Koordinatenform $n_1x_1+n_2x_2+n_3x_3=d$.
 2. Punkt in die **linke** Seite einsetzen und $d$ abziehen.
 3. Betrag nehmen und durch $|\vec n|$ teilen.
@@ -716,6 +744,10 @@ $P(1|-1|0)$, $E:\ x_1-8x_2+4x_3=0$: $|\vec n|=\sqrt{1+64+16}=9$, $d=\frac{|1+8+0
 
 ### 🛠️ Punkt – Gerade
 
+[Grafik: Abstand Punkt Gerade: d ist die Höhe des Parallelogramms aus Richtungsvektor r und Verbindung P nach Q]
+
+Parallelogrammfläche geteilt durch die Grundseite |r| ergibt die Höhe. Das ist der Abstand d.
+
 **Weg 1 (Formel):** $d=\dfrac{|(\vec Q-\vec P)\times\vec r|}{|\vec r|}$ – die Länge des Vektorprodukts ist eine Parallelogrammfläche, geteilt durch die Grundseite $|\vec r|$ bleibt die Höhe = Abstand.
 **Weg 2 (Lotfußpunkt):** allgemeiner Geradenpunkt $F=\vec P+t\vec r$; die Verbindung $\vec{FQ}$ muss senkrecht zu $\vec r$ sein → $(\vec Q-\vec F)\cdot\vec r=0$ nach $t$ auflösen; Abstand $=|\vec{FQ}|$.
 
@@ -724,6 +756,10 @@ $P(1|-1|0)$, $E:\ x_1-8x_2+4x_3=0$: $|\vec n|=\sqrt{1+64+16}=9$, $d=\frac{|1+8+0
 Gerade = $x_1$-Achse ($\vec P=\vec 0$, $\vec r=\begin{pmatrix}1\\0\\0\end{pmatrix}$), $Q(0|3|4)$: $\vec Q\times\vec r=\begin{pmatrix}0\\4\\-3\end{pmatrix}$, Länge 5, $|\vec r|=1$ → $d=5$.
 
 ### 🛠️ Windschiefe Geraden
+
+[Grafik: Abstand windschiefer Geraden: das gemeinsame Lot zwischen zwei parallelen Ebenen]
+
+Beide Geraden liegen in parallelen Ebenen. Der Abstand der Ebenen ist der Abstand der Geraden.
 
 1. $\vec n=\vec r_1\times\vec r_2$ steht auf beiden Geraden senkrecht.
 2. Verbindung zweier beliebiger Punkte $\vec P_2-\vec P_1$ auf diese Richtung projizieren: $d=\dfrac{|(\vec P_2-\vec P_1)\cdot\vec n|}{|\vec n|}$.
@@ -856,6 +892,10 @@ Bei $x^2=-1$ gibt es keine reelle Lösung. Man erfindet deshalb eine neue Zahl $
 $\dfrac{3+2i}{1-i}=\dfrac{(3+2i)(1+i)}{(1-i)(1+i)}=\dfrac{3+5i+2i^2}{2}=\dfrac{1+5i}{2}=0{,}5+2{,}5i$
 
 ### 🛠️ Gaußsche Zahlenebene (Klick-Aufgaben)
+
+[Grafik: Gaußsche Zahlenebene mit z=2+i, dem Konjugierten 2−i, −z=−2−i und i·z=−1+2i]
+
+Konjugieren spiegelt an der waagerechten Achse, −z am Ursprung, mal i dreht um 90°.
 
 Realteil nach **rechts**, Imaginärteil nach **oben**: $2-3i$ liegt bei 2 rechts, 3 runter.
 
@@ -994,6 +1034,10 @@ Statt „wie weit rechts, wie weit oben“ beschreibt die Polarform eine komplex
 
 ### 🛠️ $a+bi$ → Polarform
 
+[Grafik: Komplexe Zahl z=−2+2i mit Betrag r und Winkel 135 Grad]
+
+Der Taschenrechner zeigt nach rechts unten. Weil a negativ ist, kommen 180° dazu.
+
 1. $r=\sqrt{a^2+b^2}$
 2. $\varphi=\arctan\frac ba$
 3. **Quadrant prüfen!** Ist $a<0$ (Punkt links), musst du $180°$ addieren – der Taschenrechner kennt nur die rechte Hälfte.
@@ -1006,6 +1050,10 @@ $a=r\cos\varphi$, $b=r\sin\varphi$ (Euler: $e^{i\varphi}=\cos\varphi+i\sin\varph
 $2e^{i\pi/3}=2(\cos60°+i\sin60°)=2\left(\tfrac12+i\tfrac{\sqrt3}{2}\right)=1+i\sqrt3$.
 
 ### 🛠️ n-te Wurzeln: $z^n=w$
+
+[Grafik: Die drei Lösungen von z³=8i liegen bei 30, 150 und 270 Grad auf einem Kreis mit Radius 2]
+
+Startwinkel 90° : 3 = 30°, danach immer 360° : 3 = 120° weiter.
 
 1. $w$ in Polarform: $r$, $\varphi$.
 2. Betrag aller Lösungen: $\sqrt[n]{r}$.

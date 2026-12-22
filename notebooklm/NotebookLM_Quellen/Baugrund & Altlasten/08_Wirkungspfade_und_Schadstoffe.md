@@ -16,9 +16,17 @@ Ein Schadstoff ist nur gefährlich, wenn er jemanden erreicht. Der **Wirkungspfa
 
 ### 🛠️ Wirkungspfad bestimmen
 
+[Grafik: Wirkungspfade vom belasteten Boden zu Mensch, Nutzpflanze, Grundwasser und Gebäude]
+
+Gefährlich wird ein Schadstoff erst, wenn er auf einem dieser Wege jemanden erreicht.
+
 Wer oder was wird geschädigt? Mensch direkt (Spielen, Staub) → Boden-Mensch. Essen aus dem Garten/Acker → Boden-Nutzpflanze. Sickerwasser, Ölphase → Boden-Grundwasser. Gas im Keller → Gaspfad.
 
 ### 🛠️ LNAPL oder DNAPL
+
+[Grafik: LNAPL schwimmt auf dem Grundwasser, DNAPL sinkt bis zur dichten Schicht]
+
+Mineralöl schwimmt auf dem Grundwasser. PER, TRI und Teeröl sinken bis zur nächsten dichten Schicht.
 
 Mineralöl (Benzin, Diesel, Heizöl) ist **leichter** als Wasser und schwimmt oben. Chlorierte Lösemittel (PER, TRI) und Teeröl sind **schwerer** und sinken bis zur nächsten dichten Schicht.
 

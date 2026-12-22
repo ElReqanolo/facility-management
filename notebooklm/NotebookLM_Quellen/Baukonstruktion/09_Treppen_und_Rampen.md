@@ -20,6 +20,10 @@ Ein normaler Schritt in der Ebene ist etwa 63 cm lang. Auf der Treppe kostet Hoc
 
 ### 🛠️ Treppe berechnen
 
+[Grafik: Treppe mit Steigung 17,5 cm und Auftritt 28 cm]
+
+Hochsteigen kostet doppelt so viel Kraft wie Vorwärtsgehen. Darum zählt s in der Schrittmaßregel doppelt.
+
 1. Steigungshöhe: $s=\frac{\text{Geschosshöhe}}{\text{Anzahl Steigungen}}$ (Geschosshöhe von Fertigfußboden zu Fertigfußboden).
 2. Auftritt aus der Schrittmaßregel: $a=63-2s$.
 3. Kontrolle: Sicherheit $a+s\approx46$ cm, Bequemlichkeit $a-s\approx12$ cm.
@@ -29,6 +33,10 @@ Ein normaler Schritt in der Ebene ist etwa 63 cm lang. Auf der Treppe kostet Hoc
 Geschosshöhe 280 cm, 16 Steigungen: $s=\frac{280}{16}=17{,}5$ cm, $a=63-35=28$ cm. Kontrolle: $a+s=45{,}5$ (≈ 46 ✓), $a-s=10{,}5$ (etwas steiler als „bequem“).
 
 ### 🛠️ Rampe berechnen
+
+[Grafik: Rampe mit 60 cm Höhe: Lauf 6 m, Zwischenpodest 1,50 m, Lauf 4 m]
+
+0,60 m : 0,06 = 10 m Rampe. Nach 6 m braucht es ein Podest, danach folgen die restlichen 4 m.
 
 Max. **6 %** Steigung heißt: 6 cm Höhe auf 100 cm Länge. Also $L=\frac{\Delta h}{0{,}06}$ – Höhe in **Meter** einsetzen.
 Alle **6 m** Lauflänge braucht man ein Zwischenpodest (1,50 × 1,50 m) zum Ausruhen. Anzahl Podeste = Anzahl Teilstücke − 1.

@@ -22,6 +22,10 @@ Wer ein Unternehmen gründet, muss eine Rechtsform wählen. Sie entscheidet vor 
 
 ### 🧠 Organe der AG – wie ein kleiner Staat
 
+[Grafik: Organe der AG: Hauptversammlung wählt Aufsichtsrat, Aufsichtsrat bestellt und kontrolliert Vorstand]
+
+Jede Ebene bestimmt die nächste. Ins Tagesgeschäft greift die Hauptversammlung nicht ein.
+
 **Hauptversammlung** (die Eigentümer, „das Volk“) wählt den **Aufsichtsrat** („Parlament“), der bestellt und kontrolliert den **Vorstand** („Regierung“), der das Tagesgeschäft leitet. Deshalb: Die HV entscheidet über Bilanzgewinn und Satzung, aber **nicht** über das Tagesgeschäft.
 
 ### 🧠 Kaufmannsarten – Frage: Warum ist jemand Kaufmann?

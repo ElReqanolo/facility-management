@@ -16,6 +16,10 @@ Die Landesbauordnung teilt Gebäude in **Gebäudeklassen** ein. Je höher die Kl
 
 ### 🛠️ Gebäudeklasse bestimmen – Entscheidungsbaum
 
+[Grafik: Gebäudeklassen nach Höhe des obersten Fußbodens: 7, 13 und 22 Meter]
+
+Es zählt der Fußboden des obersten Geschosses mit Aufenthaltsraum (dicke Linie), nicht der First. Zwischen 7 und 13 m gilt GK 4 nur, wenn jede Einheit höchstens 400 m² hat.
+
 Höhe = Fußboden des höchsten Geschosses mit Aufenthaltsraum, im Mittel über Gelände (nicht die Firsthöhe!).
 
 1. **Höher als 22 m?** → Hochhaus (Sonderbau).

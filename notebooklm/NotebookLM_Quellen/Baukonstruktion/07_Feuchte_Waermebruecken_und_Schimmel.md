@@ -21,11 +21,19 @@ Schimmel braucht nicht einmal Tauwasser: Liegt die relative Feuchte an der Oberf
 
 ### 🛠️ Drei Temperatur-Bedingungen für die Innenoberfläche $\vartheta_{oi}$
 
+[Grafik: Sättigungskurve: Luft mit 20 Grad und 50 Prozent Feuchte erreicht bei 12,6 Grad 80 Prozent und bei 9,3 Grad den Taupunkt]
+
+Kühlt die Raumluft an einer kalten Wand ab, steigt ihre relative Feuchte. Schimmel droht schon vor dem Taupunkt.
+
 - kein Tauwasser: $\vartheta_{oi}>\vartheta_T$ (Taupunkt)
 - kein Schimmel: $\vartheta_{oi}>\vartheta_{80}$ (Temperatur, bei der 80 % rel. Feuchte erreicht werden) – das ist strenger als der Taupunkt
 - behaglich: $\vartheta_{oi}>\vartheta_i-3\,K$
 
 ### 🛠️ Wärmebrücke erkennen – geometrisch oder stofflich?
+
+[Grafik: Geometrische Wärmebrücke an der Außenecke und stoffliche Wärmebrücke an der Balkonplatte]
+
+An beiden Stellen (blauer Punkt) ist die Innenseite am kältesten. Dort entstehen Tauwasser und Schimmel.
 
 Frag: **Liegt es an der Form oder am Material?**
 

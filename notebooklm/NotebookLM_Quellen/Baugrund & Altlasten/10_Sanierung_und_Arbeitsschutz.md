@@ -16,6 +16,10 @@ Steht fest, dass saniert werden muss, sucht die Sanierungsuntersuchung das passe
 
 ### 🛠️ Verfahren zuordnen
 
+[Grafik: Dekontamination entfernt den Schadstoff, Sicherung schließt ihn ein]
+
+Frag dich: Werden die Schadstoffe weniger? Ja heißt Dekontamination, nein heißt Sicherung.
+
 Frag: **Werden die Schadstoffe weniger?** Ja → Dekontamination (mit Aushub oder vor Ort: absaugen, erhitzen, Mikroben). Nein, sie werden nur festgehalten → **Sicherung** (Abdichtung, Dichtwand, hydraulische Sicherung, Funnel & Gate).
 
 ### 🛠️ STOP anwenden

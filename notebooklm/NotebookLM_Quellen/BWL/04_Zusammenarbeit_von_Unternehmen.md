@@ -16,6 +16,10 @@ Unternehmen arbeiten zusammen, um **wirtschaftlicher** zu werden, **Marktmacht**
 
 ### 🧠 Die Leiter der Selbständigkeit
 
+[Grafik: Kooperation, Konzern und Fusion nach rechtlicher und wirtschaftlicher Selbständigkeit]
+
+Je enger die Zusammenarbeit, desto mehr Selbständigkeit geht verloren. Im Konzern gibt es eine einheitliche Leitung.
+
 |  | **rechtlich selbständig?** | **wirtschaftlich selbständig?** |
 |---|---|---|
 | Kooperation (Kartell, Franchise, Joint Venture) | ja | ja (außer im Kooperationsbereich) |
@@ -33,6 +37,10 @@ Das Kartell heißt nach dem, **was abgesprochen wird**: Preise → Preiskartell 
 Gleiche Produktionsstufe (zwei Brauereien) → **horizontal** · vor-/nachgelagerte Stufe (Hersteller + Zulieferer) → **vertikal** · branchenfremd → **diagonal**.
 
 ### 🛠️ Beteiligungsaufgaben (Prozent → Art)
+
+[Grafik: Beteiligungsstufen: unter 25 Minderheit, 25 bis 50 Sperrminorität, über 50 Mehrheit, über 95 Prozent Eingliederung]
+
+Ab mehr als 25 % kannst du wichtige Beschlüsse blockieren, weil sie 75 % der Stimmen brauchen.
 
 Die Grenzen kommen aus den Abstimmungsregeln der Hauptversammlung:
 

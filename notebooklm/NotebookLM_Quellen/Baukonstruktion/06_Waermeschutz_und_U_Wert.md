@@ -16,6 +16,10 @@ Der **U-Wert** sagt, wie viel Wärme durch 1 m² Bauteil verloren geht, wenn inn
 
 ### 🛠️ U-Wert einer Wand – Schritt für Schritt
 
+[Grafik: Wandschnitt mit Temperaturverlauf: fast der ganze Temperaturabfall liegt in der Dämmung]
+
+Die Linie zeigt die Temperatur in der Wand. Im Ziegel fällt sie nur um etwa 1 K, in der Dämmung um fast 28 K.
+
 1. **Dicken in Meter** umrechnen (24 cm = 0,24 m)!
 2. Für jede Schicht $R=\frac{d}{\lambda}$ – wie stark diese Schicht bremst.
 3. Alles addieren plus die Übergangswiderstände: $R_T=R_{si}+\sum\frac{d}{\lambda}+R_{se}$ mit $R_{si}=0{,}13$ (innen) und $R_{se}=0{,}04$ (außen).

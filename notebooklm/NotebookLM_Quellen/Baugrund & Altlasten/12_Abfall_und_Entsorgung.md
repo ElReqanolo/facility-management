@@ -16,6 +16,10 @@ Auch ohne Altlast wird belasteter Aushub zum teuren **Abfall**. Wer baut, muss w
 
 ### 🛠️ Abfallhierarchie anwenden
 
+[Grafik: Abfallhierarchie: Vermeiden, Wiederverwendung, Recycling, sonstige Verwertung, Beseitigung]
+
+Von oben nach unten prüfen. Erst wenn nichts anderes geht, kommt der Abfall auf die Deponie.
+
 Von oben nach unten prüfen: Vermeiden (am Herkunftsort wieder einbauen) → zur Wiederverwendung vorbereiten → Recycling (brechen, sieben, als Ersatzbaustoff) → sonstige, z. B. energetische Verwertung → Beseitigung (Deponie).
 
 ### 🛠️ Gefährlich oder nicht?

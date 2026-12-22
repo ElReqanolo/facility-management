@@ -31,6 +31,10 @@ $r_{EK}=\frac{150.000}{1.000.000}=15\,\%$ · $r_{GK}=\frac{150.000+100.000}{3.00
 
 ### 🛠️ Leverage-Effekt
 
+[Grafik: Leverage-Effekt: bei 6 Prozent Zins steigt die Eigenkapitalrendite mit dem Verschuldungsgrad, bei 12 Prozent fällt sie]
+
+Kostet der Kredit weniger, als das Unternehmen verdient, steigt die Rendite der Eigentümer mit jedem geliehenen Euro.
+
 $$r_{EK}=r+(r-r_f)\cdot\frac{FK}{EK}$$**Die Idee:** Jeder Euro Fremdkapital bringt im Unternehmen die Rendite $r$, kostet aber nur den Zins $r_f$. Die **Differenz** $r-r_f$ bekommen die Eigentümer geschenkt – und zwar für jeden geliehenen Euro.
 
 ✍️ Beispiel

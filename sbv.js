@@ -421,38 +421,39 @@ SUBJ.sbv={emo:'🪨',name:'Baugrund & Altlasten',short:'SBV',desc:'Baugrund (Fel
 Object.entries({
 sb_boden:`
 <h3>🎯 Worum geht's – und wozu?</h3>Bevor gebaut wird, muss klar sein, worauf: auf <b>Fels</b> oder auf <b>Boden</b>. Der Geologe beschreibt beides mit festen Begriffen, damit Planer und Statiker damit rechnen können. Für Facility Manager zählt das, weil viele Schäden am Gebäude später aus dem Untergrund kommen.
+${BILD.sb_phasen}
 <h3>🛠️ Druckfestigkeit aus der Handprüfung ablesen</h3>Geh die Werkzeuge der Reihe nach durch – je mehr Gewalt nötig ist, desto fester:<ol><li><b>Fingernagel</b> ritzt → außerordentlich gering oder sehr gering (zerdrückbar zwischen den Fingern = außerordentlich gering).</li><li><b>Handdruck</b> bricht Ecken → gering; nur <b>starker</b> Handdruck → mäßig schwach.</li><li><b>Messer ritzt nicht mehr</b>, ein fester Hammerschlag → mäßig hoch.</li><li><b>Mehr als ein Schlag</b> → hoch · <b>viele Schläge</b> → sehr hoch · <b>nur Splitter</b> → außerordentlich hoch.</li></ol>
 Beispiel: „Probe braucht mehrere Schläge mit dem Geologenhammer“ → mehr als einer → <b>hoch (50–100 MPa)</b>; „viele Schläge“ wäre sehr hoch.
 <h3>🛠️ Verwitterungsstufe bestimmen</h3>Frag zuerst: <b>Ist überhaupt etwas zersetzt?</b> Nein → 0 (frisch) oder 1 (nur verfärbt). Ja → <b>weniger oder mehr als die Hälfte?</b> → 2 oder 3. Alles zu Boden → <b>Struktur noch erkennbar?</b> Ja = 4, nein = 5.
 <h3>🧠 Fallen</h3>Konsistenz, Plastizität und Lagerungsdichte sind <b>Boden</b>-Eigenschaften, Trennflächen und Gebirgsdurchlässigkeit <b>Fels</b>-Eigenschaften. Boden = <b>drei Phasen</b>: Feststoff, Wasser, Luft – nicht „Kies, Sand, Ton“.`,
 sb_erk:`
 <h3>🎯 Worum geht's – und wozu?</h3>Die Baugrunderkundung klärt, welche Schichten wo liegen, wie das Grundwasser steht und welche Proben ins Labor gehen. Ohne sie kann niemand eine Gründung bemessen.
-<h3>🛠️ Mindest-Aufschlusstiefe berechnen</h3><ol><li>Bauwerkstyp erkennen: Hochbau, Damm oder Einschnitt (Baugrube).</li><li>Formel wählen: Hochbau $3\\cdot b$, Damm $0{,}8\\cdot h$, Einschnitt $0{,}4\\cdot t$.</li><li>Mit der Mindesttiefe vergleichen (6 m, 6 m bzw. 2 m) – <b>der größere Wert gilt</b>.</li></ol>
+<h3>🛠️ Mindest-Aufschlusstiefe berechnen</h3>${BILD.sb_tiefe}<ol><li>Bauwerkstyp erkennen: Hochbau, Damm oder Einschnitt (Baugrube).</li><li>Formel wählen: Hochbau $3\\cdot b$, Damm $0{,}8\\cdot h$, Einschnitt $0{,}4\\cdot t$.</li><li>Mit der Mindesttiefe vergleichen (6 m, 6 m bzw. 2 m) – <b>der größere Wert gilt</b>.</li></ol>
 Beispiel: Fundament b = 2,5 m → $3\\cdot2{,}5=7{,}5$ m > 6 m → <b>7,5 m</b>. Bei b = 1,5 m wären es 4,5 m → also <b>6 m</b>.
 <h3>🛠️ Vor- und Nachteile von Bohrungen</h3>Plus: tief, gute Qualität, Messstellen, Bohrlochtests, genug Probenmaterial. Minus: braucht zugängliches, flaches Gelände, Flurschaden, <b>teuer</b>.
 <h3>🧠 Fallen</h3>Die Tabellenwerte sind <b>Richtwerte</b> – festgelegt wird im Einzelfall vom Sachverständigen für Geotechnik. Probenmengen schon bei der <b>Planung</b> bedenken. Punktlastversuch = Fels, Proctor/Konsistenzgrenzen = Boden.`,
 sb_klass:`
 <h3>🎯 Worum geht's – und wozu?</h3>Die DIN 18196 sortiert Böden in Gruppen mit ähnlichem Verhalten. Ein Kürzel wie „SU*“ sagt dem Planer sofort, wie der Boden sich verhält – vor allem, ob er <b>bindig</b> ist (empfindlich gegen Wasser, setzt langsam).
-<h3>🛠️ Hauptgruppe aus dem Feinkornanteil</h3><ol><li>Feinkorn = alles ≤ 0,063 mm.</li><li>< 5 % → <b>grobkörnig</b> · 5–40 % → <b>gemischtkörnig</b> · ≥ 40 % → <b>feinkörnig</b>.</li><li>Bindig? Ab <b>mehr als 15 %</b> Feinkorn.</li></ol>
+<h3>🛠️ Hauptgruppe aus dem Feinkornanteil</h3>${BILD.sb_feinkorn}<ol><li>Feinkorn = alles ≤ 0,063 mm.</li><li>< 5 % → <b>grobkörnig</b> · 5–40 % → <b>gemischtkörnig</b> · ≥ 40 % → <b>feinkörnig</b>.</li><li>Bindig? Ab <b>mehr als 15 %</b> Feinkorn.</li></ol>
 Beispiel: 22 % Feinkorn → gemischtkörnig und über 15 % → <b>bindig</b> (z. B. SU*). 10 % → gemischtkörnig, aber nichtbindig (z. B. SU).
 <h3>🛠️ Gruppensymbol lesen</h3>Erster Buchstabe = Hauptbestandteil: G Kies, S Sand, U Schluff, T Ton. Zweiter = Körnungslinie (E eng, W weit, I mit Lücke) oder Plastizität (L, M, A) oder Beimengung (U, T). Der <b>Stern</b> heißt: viel Feinkorn → bindig.
 <h3>🧠 Fallen</h3>„Gemischtkörnig“ heißt nicht automatisch bindig – der Stern entscheidet. Alle U- und T-Gruppen (UL … TA) sind feinkörnig und bindig.`,
 sb_gruend:`
 <h3>🎯 Worum geht's – und wozu?</h3>Jedes Gebäude drückt den Boden zusammen und setzt sich. Schlimm wird es, wenn sich Teile <b>unterschiedlich</b> setzen – dann reißen Wände. Und wenn der Boden seitlich wegbricht, ist es ein <b>Grundbruch</b>.
-<h3>🛠️ Winkelverdrehung berechnen</h3><ol><li>Setzungsdifferenz Δs und Abstand l in <b>dieselbe Einheit</b> bringen (cm).</li><li>$\\Delta s/l=1/n$, also $n=l/\\Delta s$.</li><li>Mit 1/500 vergleichen: <b>n ≥ 500</b> → eingehalten, n < 500 → zu groß.</li></ol>
+<h3>🛠️ Winkelverdrehung berechnen</h3>${BILD.sb_winkel}<ol><li>Setzungsdifferenz Δs und Abstand l in <b>dieselbe Einheit</b> bringen (cm).</li><li>$\\Delta s/l=1/n$, also $n=l/\\Delta s$.</li><li>Mit 1/500 vergleichen: <b>n ≥ 500</b> → eingehalten, n < 500 → zu groß.</li></ol>
 Beispiel Folie: 2 cm auf 5 m = 2/500 = <b>1/250</b> → n = 250 < 500 → zu groß.
 <h3>🛠️ Setzungsart zuordnen</h3>Sofort und Volumen bleibt gleich → Sofortsetzung. Porenwasser fließt ab, bindiger Boden → Konsolidation. Noch lange danach → Kriechen.
-<h3>🛠️ Grundbruch erklären</h3>Drei Einflüsse = drei Glieder der Gleichung: <b>Breite</b>, <b>Tiefe</b>, <b>Kohäsion</b> (plus Wichte). Bricht über die schmale Seite, zur ungünstigsten Seite. Gefährlich, wenn sich etwas ändert: seitliche Auflast weg, Boden nass, mehr Last.
+<h3>🛠️ Grundbruch erklären</h3>${BILD.sb_grundbruch}Drei Einflüsse = drei Glieder der Gleichung: <b>Breite</b>, <b>Tiefe</b>, <b>Kohäsion</b> (plus Wichte). Bricht über die schmale Seite, zur ungünstigsten Seite. Gefährlich, wenn sich etwas ändert: seitliche Auflast weg, Boden nass, mehr Last.
 <h3>🧠 Fallen</h3>Nichtbindige Böden setzen sich <b>schnell</b> und harmlos, bindige <b>langsam</b>. Die Spannungsausbreitung hängt von Last <b>und Lastfläche</b> ab – ein großes Fundament wirkt tiefer. Tiefgründung bei hohen Lasten, strengen Setzungsanforderungen, tiefem Tragboden oder Anbau.`,
 sb_grube:`
 <h3>🎯 Worum geht's – und wozu?</h3>Eine Baugrube muss stehen bleiben – entweder mit flacher <b>Böschung</b> oder mit einer <b>Wand (Verbau)</b>. Welche Lösung passt, hängt von Boden, Wasser und Nachbarbebauung ab.
-<h3>🛠️ Böschungswinkel nach DIN 4124</h3><ol><li>Liegen Störungen vor (Wasser, Erschütterungen, gefährdete Gebäude, Auffüllungen, organische Böden, tiefer als 5 m)? Dann <b>Nachweis nötig</b>.</li><li>Sonst nach Boden: nichtbindig/weich → <b>45°</b>, mind. steif bindig → <b>60°</b>, Fels → <b>80°</b>.</li></ol>
-<h3>🛠️ Verbau einordnen</h3>Zwei Fragen: <b>Kommt Wasser durch?</b> (Lücken = ja: Trägerbohlwand, tangierend/aufgelöst; dicht = Schlitzwand, überschnitten, Spundwand) und <b>verformt sie sich?</b> (Beton-Wände verformungsarm, Stahl/Holz biegeweich). Kosten: Schlitzwand am teuersten, Trägerbohlwand mit Holz am günstigsten.
+<h3>🛠️ Böschungswinkel nach DIN 4124</h3>${BILD.sb_boeschung}<ol><li>Liegen Störungen vor (Wasser, Erschütterungen, gefährdete Gebäude, Auffüllungen, organische Böden, tiefer als 5 m)? Dann <b>Nachweis nötig</b>.</li><li>Sonst nach Boden: nichtbindig/weich → <b>45°</b>, mind. steif bindig → <b>60°</b>, Fels → <b>80°</b>.</li></ol>
+<h3>🛠️ Verbau einordnen</h3>${BILD.sb_verbau}Zwei Fragen: <b>Kommt Wasser durch?</b> (Lücken = ja: Trägerbohlwand, tangierend/aufgelöst; dicht = Schlitzwand, überschnitten, Spundwand) und <b>verformt sie sich?</b> (Beton-Wände verformungsarm, Stahl/Holz biegeweich). Kosten: Schlitzwand am teuersten, Trägerbohlwand mit Holz am günstigsten.
 <h3>🛠️ Bohr- oder Rammpfahl</h3>Neben Bestandsgebäuden oder bei Hindernissen → <b>Bohrpfahl</b> (leise, flexibel, aber Bohrgut entsorgen). Freies Feld, keine Entsorgung gewünscht → <b>Rammpfahl</b> (laut, Erschütterungen).
 <h3>🧠 Fallen</h3>Die Spundwand ist dicht, aber <b>biegeweich</b>. DIN 4123 (Bestand): Berme ≥ 2 m, Neigung ≤ 1 : 2, Tiefe ≤ 4 m, 0,5 m über Grundwasser.`,
 sb_wasser:`
 <h3>🎯 Worum geht's – und wozu?</h3>Grundwasser bestimmt, wie ein Keller abgedichtet wird, und viele Bauwerksschäden haben mit Wasser zu tun – zu viel, zu wenig oder chemisch aktiv.
-<h3>🛠️ Stark oder wenig durchlässig?</h3><ol><li>k-Wert des Bodens bestimmen oder abschätzen: Kies ~10⁻²–10⁻³, Sand ~10⁻³–10⁻⁵, Schluff ~10⁻⁶–10⁻⁸, Ton < 10⁻⁹ m/s.</li><li>Mit <b>10⁻⁴ m/s</b> vergleichen: größer = stark durchlässig.</li></ol>
+<h3>🛠️ Stark oder wenig durchlässig?</h3>${BILD.sb_kwert}<ol><li>k-Wert des Bodens bestimmen oder abschätzen: Kies ~10⁻²–10⁻³, Sand ~10⁻³–10⁻⁵, Schluff ~10⁻⁶–10⁻⁸, Ton < 10⁻⁹ m/s.</li><li>Mit <b>10⁻⁴ m/s</b> vergleichen: größer = stark durchlässig.</li></ol>
 Aufpassen bei Hochzahlen: $10^{-3}$ ist <b>größer</b> als $10^{-4}$, $10^{-5}$ ist kleiner.
 <h3>🛠️ Grundwasserleiter erkennen</h3>Lockergestein → Poren · Risse im Fels → Kluft · gelöste Hohlräume im Kalk → Karst.
 <h3>🛠️ Vorgehen bei Bauwerksschäden</h3>Erst schauen und fragen (Begehung, Rissbild, Chronologie), dann untersuchen (Recherche, Rissaufnahme, Erkundung, Labor, Messung über Zeit). Ursache eingrenzen über <b>wann</b>, <b>wie entwickelt</b> und <b>wo</b>.
@@ -461,39 +462,39 @@ sb_recht:`
 <h3>🎯 Worum geht's – und wozu?</h3>Ob eine Fläche eine Altlast ist, entscheidet das <b>Bundes-Bodenschutzgesetz</b>. Für FM ist das Geld wert: Altlasten bedeuten Untersuchungs- und Sanierungspflichten und senken den Grundstückswert.
 <h3>🛠️ Altablagerung oder Altstandort?</h3>Frag: <b>Wurde dort Abfall abgelagert?</b> → Altablagerung (Müllkippe, Deponie). <b>Wurde dort mit Schadstoffen gearbeitet?</b> → Altstandort (Tankstelle, Galvanik, Reinigung). Beides nur, wenn <b>stillgelegt</b> – laufende Betriebe sind keine Altlasten.
 <h3>🛠️ Bodenfunktion zuordnen</h3>Lebt oder filtert etwas → natürlich. Erzählt der Boden Geschichte → Archiv. Wird er genutzt (Bauen, Rohstoffe, Landwirtschaft, Verkehr) → Nutzung.
-<h3>🛠️ Gefahrenmaßstab</h3>Je höher der Gehalt: Hintergrund → Vorsorgewert (Vorsorge) → Prüfwert (Gefahrenverdacht) → Maßnahmenwert (Gefahr). Ein Wert allein reicht nie: <b>Nutzung und Exposition</b> entscheiden.
+<h3>🛠️ Gefahrenmaßstab</h3>${BILD.sb_werte}Je höher der Gehalt: Hintergrund → Vorsorgewert (Vorsorge) → Prüfwert (Gefahrenverdacht) → Maßnahmenwert (Gefahr). Ein Wert allein reicht nie: <b>Nutzung und Exposition</b> entscheiden.
 <h3>🧠 Fallen</h3>Kampfmittel = <b>Baugrundrisiko des Bauherrn</b>, nicht des Bauunternehmers. Auch der <b>Eigentümer</b> kann zahlen müssen, obwohl er nichts verursacht hat (Zustandsstörer).`,
 sb_pfad:`
 <h3>🎯 Worum geht's – und wozu?</h3>Ein Schadstoff ist nur gefährlich, wenn er jemanden erreicht. Der <b>Wirkungspfad</b> beschreibt diesen Weg: vom Boden zum Menschen, zur Pflanze oder ins Grundwasser.
-<h3>🛠️ Wirkungspfad bestimmen</h3>Wer oder was wird geschädigt? Mensch direkt (Spielen, Staub) → Boden-Mensch. Essen aus dem Garten/Acker → Boden-Nutzpflanze. Sickerwasser, Ölphase → Boden-Grundwasser. Gas im Keller → Gaspfad.
-<h3>🛠️ LNAPL oder DNAPL</h3>Mineralöl (Benzin, Diesel, Heizöl) ist <b>leichter</b> als Wasser und schwimmt oben. Chlorierte Lösemittel (PER, TRI) und Teeröl sind <b>schwerer</b> und sinken bis zur nächsten dichten Schicht.
+<h3>🛠️ Wirkungspfad bestimmen</h3>${BILD.sb_pfade}Wer oder was wird geschädigt? Mensch direkt (Spielen, Staub) → Boden-Mensch. Essen aus dem Garten/Acker → Boden-Nutzpflanze. Sickerwasser, Ölphase → Boden-Grundwasser. Gas im Keller → Gaspfad.
+<h3>🛠️ LNAPL oder DNAPL</h3>${BILD.sb_napl}Mineralöl (Benzin, Diesel, Heizöl) ist <b>leichter</b> als Wasser und schwimmt oben. Chlorierte Lösemittel (PER, TRI) und Teeröl sind <b>schwerer</b> und sinken bis zur nächsten dichten Schicht.
 <h3>🛠️ Mobilität einschätzen</h3>Klein, flüchtig, wasserlöslich → mobil (BTEX, Benzin). Groß, ölig, fettlöslich → wenig mobil (PCB, Schmieröl, BaP). Naphthalin ist der mobile Ausreißer bei den PAK.
 <h3>🧠 Fallen</h3>Auf Gewerbeflächen zählt nur der <b>inhalative</b> Pfad. Für Kinderspielflächen wird bis 35 cm beprobt, weil Kinder so tief graben können.`,
 sb_ablauf:`
 <h3>🎯 Worum geht's – und wozu?</h3>Altlasten werden <b>stufenweise</b> bearbeitet: erst billig nachschauen, dann gezielt bohren, erst am Ende sanieren. Jede Stufe beantwortet eine Ja/Nein-Frage – bei „Nein“ ist Schluss.
-<h3>🛠️ Stufen in Reihenfolge</h3>Erfassung/HU (Anhaltspunkte?) → OU (hinreichender Verdacht?) → DU (Altlast ja/nein?) → SU (wie sanieren?) → Sanierungsplanung → Sanierung. Bis zur OU zahlt die <b>Behörde</b>, ab der DU der <b>Pflichtige</b>.
+<h3>🛠️ Stufen in Reihenfolge</h3>${BILD.sb_stufen}Erfassung/HU (Anhaltspunkte?) → OU (hinreichender Verdacht?) → DU (Altlast ja/nein?) → SU (wie sanieren?) → Sanierungsplanung → Sanierung. Bis zur OU zahlt die <b>Behörde</b>, ab der DU der <b>Pflichtige</b>.
 <h3>🛠️ Fracht berechnen und bewerten</h3><ol><li>Einheiten: µg/l · m³/Tag. 1 m³ = 1000 l.</li><li>$E=c_A\\cdot Q$, Ergebnis in µg/Tag, durch 1.000.000 → g/Tag.</li><li>Prüfen: $c_A<$ Prüfwert <b>und</b> $E\\lt E_{max}$? Beides ja → Gefahr hinnehmbar (BN 3). Eins nein → Sanierung (BN 4).</li></ol>
 Beispiel: $c_A=8$ µg/l, $Q=50$ m³/Tag → $8\\cdot50\\,000=400\\,000$ µg/Tag = <b>0,4 g/Tag</b>.
 <h3>🧠 Fallen</h3>Eine Prüfwertüberschreitung am Ort der Beurteilung macht die Fläche zur Altlast – aber nicht automatisch sanierungspflichtig. Die OU arbeitet verbal-argumentativ, erst die DU rechnet quantitativ. GFS überschritten ≠ automatisch Schaden.`,
 sb_san:`
 <h3>🎯 Worum geht's – und wozu?</h3>Steht fest, dass saniert werden muss, sucht die Sanierungsuntersuchung das passende Verfahren: geeignet, machbar, wirksam und bezahlbar.
-<h3>🛠️ Verfahren zuordnen</h3>Frag: <b>Werden die Schadstoffe weniger?</b> Ja → Dekontamination (mit Aushub oder vor Ort: absaugen, erhitzen, Mikroben). Nein, sie werden nur festgehalten → <b>Sicherung</b> (Abdichtung, Dichtwand, hydraulische Sicherung, Funnel & Gate).
+<h3>🛠️ Verfahren zuordnen</h3>${BILD.sb_sanierung}Frag: <b>Werden die Schadstoffe weniger?</b> Ja → Dekontamination (mit Aushub oder vor Ort: absaugen, erhitzen, Mikroben). Nein, sie werden nur festgehalten → <b>Sicherung</b> (Abdichtung, Dichtwand, hydraulische Sicherung, Funnel & Gate).
 <h3>🛠️ STOP anwenden</h3>Immer in der Reihenfolge prüfen: Geht es ohne den Stoff (S)? Dann Technik (T, Absaugung), dann Organisation (O, Unterweisung), erst zuletzt Schutzausrüstung (P).
 <h3>🧠 Sanierungsziele</h3>Erst die Prüfwerte, im Einzelfall eM-Werte aus Immission und Emission. Wenn weitere Sanierung unverhältnismäßig ist: Natural Attenuation mit Monitoring und Rückfalloption.
 <h3>🧠 Fallen</h3>Sicherung muss <b>wiederherstellbar</b> sein. Der Sanierungsplan nach § 13 schafft Rechtssicherheit und bündelt Genehmigungen.`,
 sb_wert:`
 <h3>🎯 Worum geht's – und wozu?</h3>Beim Kauf oder Verkauf eines Grundstücks muss die Belastung in Geld übersetzt werden. Dafür trennt man sauber, <b>wer</b> wann zahlen muss.
 <h3>🛠️ Risiko zuordnen</h3><ul><li>Behörde verlangt etwas, auch wenn alles bleibt, wie es ist → <b>Inanspruchnahmerisiko</b>.</li><li>Kosten entstehen erst, weil man bauen oder umnutzen will (Aushub entsorgen) → <b>Investitionsrisiko</b>.</li><li>Die geplante Nutzung geht gar nicht → <b>Nutzbarkeitsrisiko</b>.</li><li>Käufer zahlen weniger aus Angst → <b>merkantiler Minderwert</b>.</li></ul>
-<h3>🛠️ Grundstücke vergleichen</h3>Alle Kosten je Variante addieren: Kaufpreis + Aushub + Entsorgungsmehrkosten gegen reduzierten Kaufpreis + Sanierung. Folienbeispiel: 500.000 + 35.000 + 15.000 = 550.000 € gegen 350.000 + 150.000 = 500.000 € → das Altlast-Grundstück ist günstiger.
+<h3>🛠️ Grundstücke vergleichen</h3>${BILD.sb_vergleich}Alle Kosten je Variante addieren: Kaufpreis + Aushub + Entsorgungsmehrkosten gegen reduzierten Kaufpreis + Sanierung. Folienbeispiel: 500.000 + 35.000 + 15.000 = 550.000 € gegen 350.000 + 150.000 = 500.000 € → das Altlast-Grundstück ist günstiger.
 <h3>🧠 Fallen</h3>SBV/Altlast = <b>Schadstoff + Nutzung + Exposition</b>. Verträge, die nur „echte Altlasten“ regeln, lassen die Entsorgungsrelevanz offen. Red Flag wird <b>sofort und mündlich</b> gemeldet.`,
 sb_abfall:`
 <h3>🎯 Worum geht's – und wozu?</h3>Auch ohne Altlast wird belasteter Aushub zum teuren <b>Abfall</b>. Wer baut, muss wissen, wie er ihn einstufen und entsorgen muss.
-<h3>🛠️ Abfallhierarchie anwenden</h3>Von oben nach unten prüfen: Vermeiden (am Herkunftsort wieder einbauen) → zur Wiederverwendung vorbereiten → Recycling (brechen, sieben, als Ersatzbaustoff) → sonstige, z. B. energetische Verwertung → Beseitigung (Deponie).
+<h3>🛠️ Abfallhierarchie anwenden</h3>${BILD.sb_abfall}Von oben nach unten prüfen: Vermeiden (am Herkunftsort wieder einbauen) → zur Wiederverwendung vorbereiten → Recycling (brechen, sieben, als Ersatzbaustoff) → sonstige, z. B. energetische Verwertung → Beseitigung (Deponie).
 <h3>🛠️ Gefährlich oder nicht?</h3>Abfallschlüssel mit <b>Stern</b> = gefährlich. Bei Spiegeleinträgen entscheidet die Analyse. Gefährlich heißt: Register, eANV, Nachweise.
 <h3>🧠 Fallen</h3>Boden, der am Herkunftsort im ursprünglichen Zweck bleibt, ist <b>kein Abfall</b>. Die EBV gilt für technische Bauwerke, die BBodSchV für bodenähnliche Anwendungen. Abfallerzeuger ist im Zweifel, wer die Baumaßnahme steuert – meist der Bauherr.`,
 sb_geb:`
 <h3>🎯 Worum geht's – und wozu?</h3>Vor Umbau oder Abbruch muss klar sein, welche Schadstoffe im Gebäude stecken. Sonst gefährdet man Arbeiter, und der ganze Bauschutt wird gefährlicher Abfall.
-<h3>🛠️ Schadstoff am Fundort erkennen</h3>Schwarzer Kleber, Spachtel, Putz, Brandschutzplatten (vor 1993) → <b>Asbest</b> · Dämmwolle vor 1996 → <b>KMF</b> · elastische Fugen, Kondensatoren → <b>PCB</b> · Teerkleber, Teerestrich → <b>PAK</b> · behandelte Holzdecken → <b>Holzschutzmittel</b>.
+<h3>🛠️ Schadstoff am Fundort erkennen</h3>${BILD.sb_haus}Schwarzer Kleber, Spachtel, Putz, Brandschutzplatten (vor 1993) → <b>Asbest</b> · Dämmwolle vor 1996 → <b>KMF</b> · elastische Fugen, Kondensatoren → <b>PCB</b> · Teerkleber, Teerestrich → <b>PAK</b> · behandelte Holzdecken → <b>Holzschutzmittel</b>.
 <h3>🛠️ Abbruchmenge abschätzen</h3>Umbauter Raum × 0,12 bis × 0,20. Beispiel: 2.500 m³ → 300 bis 500 m³ mineralischer Abfall. Die Spanne zeigt, warum Pauschal-Ausschreibungen riskant sind.
 <h3>🛠️ Rückbau planen</h3>LS 0 Bedarf → LS 1 Rückbaustudie → LS 2 Rückbaukonzept + technische Erkundung → LS 3 Planung, Ausschreibung, Vergabe → LS 4 Überwachung und Dokumentation. Merksatz: <b>Erkundung vor Planung!</b>
 <h3>🧠 Fallen</h3>Regelverdacht Asbest gilt für alles mit Baubeginn <b>vor dem 31.10.1993</b>. RW I = Sanierungsziel, RW II = Eingreifen. TRGS 519 Asbest, 521 KMF, 524 kontaminierte Bereiche, 551 Teer/PAK.`,

@@ -16,11 +16,19 @@ Organisation regelt **wer was macht** (Aufbauorganisation: Stellen, Abteilungen,
 
 ### 🧠 Leitungssysteme – zähle die Chefs
 
+[Grafik: Leitungssysteme: Einlinien, Mehrlinien und Stablinien]
+
+Zähle die Linien, die bei einer Stelle ankommen. So viele Chefs hat sie.
+
 - **Einlinien:** jeder hat genau **einen** Chef → klar, aber lange Dienstwege und überlastete Spitze.
 - **Mehrlinien:** **mehrere** fachliche Chefs → schnell und kompetent, aber widersprüchliche Anweisungen.
 - **Stablinien:** Einlinie + **Berater** (Stäbe) ohne Weisungsrecht → bessere Entscheidungen, aber „Macht ohne Verantwortung“.
 
 ### 🧠 Organisationsformen – wonach ist die 2. Ebene gegliedert?
+
+[Grafik: Organisationsformen: funktional, divisional und Matrix]
+
+In der Matrix hat jede Stelle (Punkt) zwei Chefs: einen für die Funktion und einen für das Produkt.
 
 - Nach **Tätigkeiten** (Einkauf, Produktion, Vertrieb) → **funktional**. Gut bei wenigen, ähnlichen Produkten und stabilen Märkten (Spezialisierung). Nachteil: Abteilungsegoismus.
 - Nach **Objekten** (Produkte, Regionen, Kunden) → **divisional/Sparten**. Gut bei vielen verschiedenen Produkten und dynamischen Märkten – jede Sparte ist ein eigenes Profit-Center. Nachteil: doppelte Arbeit, wenig Synergien.

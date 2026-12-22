@@ -39,7 +39,7 @@ const DATEIEN=new Set(cp.execSync('git ls-files',{cwd:root,encoding:'utf8'}).spl
     const ALL=Object.values(SUBJ).flatMap(f=>f.topics());
     ALL.forEach(t=>t.gens.forEach(x=>{if(!G[x])bad.push('unbekannter Generator '+x)}));
     ALL.map(t=>t.id).forEach((id,i,a)=>{if(a.indexOf(id)!==i)bad.push('Themen-ID doppelt: '+id)});   // S.t ist fächerübergreifend nach ID
-    for(const t of ALL){if(!t.lern)bad.push('Erklärung fehlt: '+t.id)}
+    for(const t of ALL){if(!t.lern)bad.push('Erklärung fehlt: '+t.id);if(/undefined/.test(t.lern))bad.push('Erklärung mit undefined (Schaubild falsch benannt?): '+t.id)}
     for(const t of ALL){if(!POD[t.id]&&!NLM[t.id])bad.push('Podcast fehlt: '+t.id)}
     for(const t of ALL)for(const [k,h] of [['Spickzettel',t.theory],['Formeln',t.formeln||''],['Erklärung',t.lern||'']]){d.innerHTML=h;tex(d);const e=d.querySelector('.katex-error');if(e)bad.push(k+' '+t.id+': '+e.title)}
     // Tipp-Joker: nie die richtige Antwort ausblenden, eingetragene Werte müssen stimmen

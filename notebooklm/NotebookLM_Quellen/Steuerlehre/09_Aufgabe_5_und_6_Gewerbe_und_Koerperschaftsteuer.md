@@ -20,6 +20,10 @@ Die Klausur enthält eine Rechenaufgabe **im Stil von Aufgabe 5 bzw. 6** (Folie 
 
 ### 🛠️ Rezept in 7 Schritten
 
+[Grafik: Rechenschema Gewerbesteuer vom Jahresüberschuss bis zur Steuerschuld]
+
+Links steht das Zwischenergebnis, rechts der Rechenschritt dorthin.
+
 1. **Jahresüberschuss** = Umsatz − alle Aufwendungen.
 2. **Steuerlicher Gewinn** = JÜ + GewSt-VZ + 30 % Bewirtung.
 3. **Hinzurechnung**: Zinsen 100 %, Ladenmiete 50 %, Leasing 20 %, Software 25 % → Summe − 200.000 → × ¼.

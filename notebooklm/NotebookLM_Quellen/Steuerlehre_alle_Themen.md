@@ -20,6 +20,10 @@ Der Staat finanziert sich über **öffentliche Abgaben**. Typische Klausurfrage:
 
 ### 🛠️ Abgabe zuordnen – frag nach der Gegenleistung
 
+[Grafik: Entscheidungsbaum öffentliche Abgaben: Gebühr, Beitrag, Sonderabgabe, Steuer]
+
+Frag immer nach der Gegenleistung. Bleibt am Ende keine übrig, ist es eine Steuer.
+
 1. **Bekomme ich eine konkrete Leistung, die ich nutze?** → Gebühr (Pass, Baugenehmigung, LKW-Maut) – Äquivalenztheorie.
 2. **Könnte ich eine Leistung nutzen?** → Beitrag, „partielle Gegenleistung“ (Erschließung, Kurtaxe, Sozialversicherung) – Äquivalenztheorie.
 3. **Gar keine Gegenleistung?** → Steuer – Opfertheorie. Zahlt nur eine bestimmte Gruppe zweckgebunden → Sonderabgabe – ebenfalls Opfertheorie.
@@ -137,6 +141,10 @@ Quelldokument für die Klausurvorbereitung (Thema 2 von 9 im Fach Steuerlehre, S
 Die Vorlesung teilt Steuern nach **Empfänger, Gegenstand und wirtschaftlichem Träger** ein. In der Klausur nennst du das Kriterium und ordnest Beispiele zu.
 
 ### 🛠️ Für jedes Kriterium eine Frage
+
+[Grafik: Direkte Steuer: Schuldner trägt selbst. Indirekte Steuer: der Kunde trägt sie über den Preis]
+
+Direkt heißt: Schuldner und Träger sind dieselbe Person. Indirekt wird die Steuer über den Preis weitergegeben.
 
 - **Empfänger** – Wer bekommt das Geld? Bund, Land, Gemeinde oder gemeinsam (ESt, KSt, USt → vertikaler Finanzausgleich).
 - **Gegenstand** – Woran knüpft sie an? Einkommen/Ertrag → Besitz. Rechtsvorgang → Verkehr. Verbrauch einer Ware → Verbrauch. Vermögen → Substanz.
@@ -352,6 +360,10 @@ Welche Behörde ist zuständig? Die Vorlesung unterscheidet drei Ebenen: **sachl
 
 ### 🛠️ Zuständigkeit bestimmen
 
+[Grafik: Örtliche Zuständigkeit: Person, Kapitalgesellschaft, Gewerbebetrieb, Grundstück]
+
+Entscheidend ist, woran die Steuer anknüpft: Person, Geschäftsleitung, Betriebsstätte oder Grundstück.
+
 Erst **sachlich**: Verbrauchsteuern, Zölle, Kfz-Steuer → Hauptzollamt; sonst Finanzamt. Dann **örtlich**, je nachdem woran die Steuer anknüpft:
 
 - Person → **Wohnsitz**finanzamt (ESt)
@@ -456,6 +468,10 @@ Quelldokument für die Klausurvorbereitung (Thema 5 von 9 im Fach Steuerlehre, S
 
 ### 🛠️ Rezept
 
+[Grafik: Zeitstrahl Einspruchsfrist: Post 26.06.2026, Bekanntgabe 30.06., Fristende 30.07.2026]
+
+Erst vier Tage bis zur Bekanntgabe, dann ein Monat bis zum Fristende.
+
 1. **Bekanntgabe**: Aufgabe zur Post + **4 Tage**. Sa/So/Feiertag? → nächster Werktag.
 2. **Fristende**: gleicher Tag im **nächsten Monat**. Gibt es den nicht (31.), dann der letzte Tag des Monats.
 3. Fristende Sa/So/Feiertag? → **nächster Werktag**.
@@ -557,6 +573,10 @@ Quelldokument für die Klausurvorbereitung (Thema 6 von 9 im Fach Steuerlehre, S
 Die **Fragestellung 1.9** (Fall Fröhlich) kombiniert: Darf das Finanzamt einen Bescheid noch ändern (Verjährung)? Was kann der Steuerpflichtige tun (Einspruch, Aussetzung der Vollziehung)?
 
 ### 🛠️ Rezept Festsetzungsverjährung
+
+[Grafik: Festsetzungsverjährung im Fall Fröhlich: Steuerjahr 2018, Frist endet 31.12.2023, Bescheid 2026 zu spät]
+
+Die Frist beginnt erst am Ende des Jahres, in dem die Erklärung abgegeben wurde.
 
 1. Steuerjahr = Jahr der Entstehung.
 2. Beginn: Ende des Jahres, in dem die Erklärung abgegeben wurde – **spätestens** Ende des 3. Jahres nach dem Steuerjahr.
@@ -677,6 +697,10 @@ Quelldokument für die Klausurvorbereitung (Thema 7 von 9 im Fach Steuerlehre, S
 Gegen einen Bescheid wehrt man sich mit dem **Einspruch**. Die Folie prüft: **statthaft – Frist – Form – Beschwer** → zulässig. Danach erst: begründet?
 
 ### 🛠️ Prüfschema
+
+[Grafik: Prüfschema Einspruch: statthaft, Frist, Form, Beschwer, dann zulässig, danach begründet]
+
+Zulässig heißt nur, dass das Finanzamt den Einspruch prüfen muss. Recht bekommt man damit noch nicht.
 
 1. **Statthaft?** Gegen einen Steuerverwaltungsakt.
 2. **Frist?** 1 Monat ab Bekanntgabe.
@@ -810,6 +834,10 @@ Quelldokument für die Klausurvorbereitung (Thema 8 von 9 im Fach Steuerlehre, S
 Bei der Einkommensteuer wird in der Klausur **nicht gerechnet**. Gefragt: Wer ist steuerpflichtig (1.1), was wird besteuert (1.2), wie ist der Tarif (1.7)?
 
 ### 🛠️ Steuerpflicht prüfen (wie Folie 25)
+
+[Grafik: Entscheidungsbaum Einkommensteuerpflicht: natürliche Person, Wohnsitz, inländische Einkünfte]
+
+Es zählt der Wohnsitz oder Aufenthalt. Wie hoch das Einkommen ist, spielt keine Rolle.
 
 1. Natürliche Person? Nein (GmbH) → keine ESt, sondern KSt.
 2. Wohnsitz **oder** gewöhnlicher Aufenthalt (> 6 Monate) im Inland? → **unbeschränkt**, Welteinkommen. Einkommenshöhe egal!
@@ -986,6 +1014,10 @@ Quelldokument für die Klausurvorbereitung (Thema 9 von 9 im Fach Steuerlehre, S
 Die Klausur enthält eine Rechenaufgabe **im Stil von Aufgabe 5 bzw. 6** (Folie 80/81): andere Zahlen, gleiches Schema. Wer das Schema sicher kann, holt hier die meisten Punkte.
 
 ### 🛠️ Rezept in 7 Schritten
+
+[Grafik: Rechenschema Gewerbesteuer vom Jahresüberschuss bis zur Steuerschuld]
+
+Links steht das Zwischenergebnis, rechts der Rechenschritt dorthin.
 
 1. **Jahresüberschuss** = Umsatz − alle Aufwendungen.
 2. **Steuerlicher Gewinn** = JÜ + GewSt-VZ + 30 % Bewirtung.

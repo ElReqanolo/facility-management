@@ -20,6 +20,8 @@ Spielerische Lernseite für die Fächer unten. Wie die Seite funktioniert, wie s
 
 Alle Videos und Podcasts liegen je Semester in einem eigenen Repo (1. Semester: [semester-1-fm](https://github.com/ElReqanolo/semester-1-fm)), damit die Seite unter der 1-GB-Grenze von GitHub Pages bleibt. Details in `LERN-QUEST.md`.
 
+**Schaubilder** (`bilder.js`): 82 gezeichnete Bilder und Modelle in den Erklärungen aller sechs Fächer. Eingebaut werden sie in der Fach-Datei mit `${BILD.name}` im Feld `lern`.
+
 **NotebookLM-Folgen** für BWL, Baukonstruktion, Facility Management, Steuerlehre und Baugrund & Altlasten (57 Folgen, je etwa 15–25 Minuten). Eingetragen in `NLM` in `medien.js` (Themen-ID → Liste aus Datei und Titel; mehrere Folgen pro Thema möglich, eine Folge darf an mehreren Themen hängen). Unter der Fach-ID (`bwl`, `bau`, `fm`, `steuer`, `sbv`) stehen die Folgen über das ganze Fach, die auf der Fachseite unter dem Überblicksvideo erscheinen. Audio in `podcast/nlm/<datei>.m4a` (neue Folgen nach der Themen-ID benennen; vorhandene nicht umbenennen, weil der Speicherstand gehörte Folgen über den Dateinamen merkt). Erstellen, verkleinern und einbauen: [`notebooklm/ANLEITUNG.md`](notebooklm/ANLEITUNG.md).
 
 **Lena-und-Tom-Folgen** (Computerstimmen) für alle Themen ohne NotebookLM-Folge, also Mathe: Lena erklärt, Tom fragt nach, mit „Skript mitlesen“. Skripte in `POD` in `podcast.js`, Audio in `podcast/<id>.mp3` im Medien-Repo. Vertont offline mit [Piper](https://github.com/rhasspy/piper) (Stimmen „kerstin“ und „thorsten“) – nach einer Änderung am Skript: `MEDIEN=../semester-1-fm python3 tools/tts.py <stimmen-ordner> <id>` (Anleitung oben in der Datei).

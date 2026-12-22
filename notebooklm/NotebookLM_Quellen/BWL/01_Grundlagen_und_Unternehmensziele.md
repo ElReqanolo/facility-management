@@ -41,6 +41,10 @@ Gibt die Aufgabe eine Stückzahl an, ist das eine **Falle** – die brauchst du 
 
 ### 🛠️ Wissensfragen sicher beantworten
 
+[Grafik: Maslow-Pyramide von Grundbedürfnissen bis Entwicklungsbedürfnisse]
+
+Erst wenn die unteren Bedürfnisse erfüllt sind, werden die oberen wichtig. Ganz oben steht die Selbstverwirklichung.
+
 - Maslow: von unten nach oben **Grund → Sicherheit → Soziales → Wertschätzung → Selbstverwirklichung**.
 - Dispositive Faktoren = **„die Köpfe“** (Planung, Organisation, Führung); elementare = „die Hände und Dinge“ (Arbeit, Betriebsmittel, Werkstoffe).
 - Shareholder = nur EK-Geber · Stakeholder = alle, die Ansprüche haben.

@@ -20,9 +20,17 @@ Das Ohr hört einen riesigen Bereich – vom Flüstern bis zum Düsentriebwerk i
 
 ### 🧠 Pegel zum Einordnen
 
+[Grafik: Schalldruckpegel von der Hörschwelle 0 dB bis zum Düsentriebwerk 140 dB]
+
+Plus 10 dB klingt etwa doppelt so laut. Darum darf man dB-Werte nicht einfach addieren.
+
 0 Hörschwelle · 30 Flüstern · 50–60 Unterhaltung · 80 Hauptstraße · 100 Presslufthammer · 130 Schmerzschwelle · 140 Düsentriebwerk.
 
 ### 🧠 Schalldämmmaß R und R’
+
+[Grafik: Schall geht direkt durch die Wand und über Nebenwege durch Decke und Boden]
+
+Am Bau läuft Schall auch um die Wand herum. Deshalb ist R’ höchstens so groß wie R.
 
 $R$ gibt an, wie viel ein **Bauteil allein** dämmt (Labor). $R'$ ist der Wert **am Bau** – inklusive aller Nebenwege, über die Schall um die Wand herum läuft (flankierende Wände, Decke, Fugen). Deshalb ist $R'$ immer kleiner oder gleich $R$.
 

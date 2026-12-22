@@ -16,6 +16,10 @@ Altlasten werden **stufenweise** bearbeitet: erst billig nachschauen, dann gezie
 
 ### 🛠️ Stufen in Reihenfolge
 
+[Grafik: Stufen der Altlastenbearbeitung von der historischen Untersuchung bis zur Sanierung]
+
+Jede Stufe beantwortet eine Frage. Lautet die Antwort „nein“, ist Schluss. Mit jeder Stufe steigen die Kosten.
+
 Erfassung/HU (Anhaltspunkte?) → OU (hinreichender Verdacht?) → DU (Altlast ja/nein?) → SU (wie sanieren?) → Sanierungsplanung → Sanierung. Bis zur OU zahlt die **Behörde**, ab der DU der **Pflichtige**.
 
 ### 🛠️ Fracht berechnen und bewerten
