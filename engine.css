@@ -541,7 +541,7 @@ body.focusing header>.stat:hover,body.focusing header>.bar:hover,body.focusing #
 .trow .rmeta{display:block;margin:.35rem 0 0;font-size:.82rem;color:var(--mut)}.trow .stars{font-size:.9rem;letter-spacing:1px}
 .trow .rbar{display:block;height:2px;background:var(--line);margin-top:.6rem;max-width:340px}.trow .rbar i{display:block;height:100%;background:var(--ink)}
 .tlinks{display:flex;flex-wrap:wrap;gap:0 .1rem;margin:.6rem 0 0 -.6rem}
-.tlinks button.sec{font-size:.85rem;padding:.35rem .6rem}
+.tlinks button.sec,.tlinks a.btn{font-size:.85rem;padding:.35rem .6rem}
 .trow>.go{margin-top:.2rem}
 .media{padding:1.3rem 0;border-bottom:1px solid var(--line)}.media:first-of-type{border-top:1px solid var(--line)}
 .media h3{margin:0;font-size:1.25rem;letter-spacing:-.02em}.media>p{margin:.2rem 0 .8rem}
@@ -608,3 +608,9 @@ button.mo.right{box-shadow:inset 0 0 0 2px var(--ok)}
 .mrow.bad button.mo.sel{background:var(--bad)}
 .mrow.given button.mo.sel{background:var(--gold);color:#121318}
 .arten{margin-top:1.4rem;font-size:.92rem}.arten summary{cursor:pointer;color:var(--mut)}.arten .pts{margin:.7rem 0 .3rem}
+/* Herunterladen: PDF-Links sehen aus wie Nebenknöpfe */
+a.btn{display:inline-block;font-weight:600;padding:.55rem .8rem;color:var(--mut);text-decoration:none;border-radius:10px}
+a.btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dlp{border-top:1px solid var(--line)}.dlp a.btn{display:block;color:var(--ink);padding:.8rem .2rem;border-bottom:1px solid var(--line);border-radius:0}.dlp a.btn::after{content:"PDF ↓";float:right;color:var(--mut);font-size:.9rem}
+.dlr{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line)}.dlr>div:first-child{flex:1 1 12rem}.dlr small{display:block}.dlb{display:flex;gap:.3rem;align-items:center}

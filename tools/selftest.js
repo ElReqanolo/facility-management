@@ -183,6 +183,25 @@ const DATEIEN=new Set(cp.execSync('git ls-files',{cwd:root,encoding:'utf8'}).spl
   if(da('podcast.js')){const src=require('fs').readFileSync(path.join(root,'podcast.js'),'utf8');try{JSON.parse(src.slice(src.indexOf('{'),src.lastIndexOf('}')+1))}catch(e){errs.push('podcast.js ist für tools/tts.py nicht lesbar: '+e.message)}}
   // ?v=-Nummern in index.html passen zum Inhalt der Dateien (sonst lädt der Browser alte Dateien aus dem Cache)
   try{cp.execFileSync('node',[path.join(__dirname,'versionen.js'),'--check'],{stdio:'pipe'})}catch(e){errs.push(String(e.stderr).trim())}
+  // Lernzettel (PDF): zu jedem Thema und Fach vorhanden und passend zum Inhalt. Seiten ohne Lernzettel (kein lernzettel.js) überspringen das
+  {const crypto=require('crypto'),[PDF,Q]=await p.evaluate(()=>[PDF,Object.fromEntries(Object.entries(SUBJ).flatMap(([k,f])=>[k,...f.topics().map(t=>t.id)]).map(id=>[id,lzQuelle(id)]))]);
+   if(Object.keys(PDF).length){const alt=Object.keys(Q).filter(id=>PDF[id]!==crypto.createHash('sha1').update(Q[id]).digest('hex').slice(0,8)),weg=Object.keys(PDF).filter(id=>!da('pdf/'+id+'.pdf'));
+    if(alt.length)errs.push('Lernzettel veraltet → node tools/pdf.js, dann node tools/versionen.js: '+alt.join(', '));if(weg.length)errs.push('Lernzettel fehlt in Git (pdf/): '+weg.join(', '));
+    const l=await p.evaluate(()=>{const k=Object.keys(SUBJ)[0],id=SUBJ[k].topics()[0].id;S.f=k;const q=(f,i)=>{f();return!!document.querySelector(`a[download][href^="pdf/${i}.pdf"]`)};return q(home,k)&&q(home,id)&&q(()=>lern(id),id)&&q(()=>theory(id),id)});if(!l)errs.push('Lernzettel-Knopf fehlt')}}
+  // App: Seite über http öffnen, Netz weg, neu laden → läuft weiter; gespeicherte Podcasts/Videos liefern Teilstücke. Nur wenn die Seite ein Manifest hat
+  if(da('sw.js')){const fs=require('fs'),TYP={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+    const srv=require('http').createServer((q,a)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{a.writeHead(e?404:200,{'content-type':TYP[path.extname(f)]||'application/octet-stream'});a.end(d)})});
+    await new Promise(r=>srv.listen(0,'127.0.0.1',r));const url=`http://127.0.0.1:${srv.address().port}/`,cx=await b.newContext(),a=await cx.newPage();a.on('pageerror',e=>errs.push('App: '+e.message));
+    try{await a.goto(url);await a.evaluate(()=>Promise.race([navigator.serviceWorker.ready.then(()=>new Promise(r=>navigator.serviceWorker.controller?r():navigator.serviceWorker.addEventListener('controllerchange',r))),new Promise((_,x)=>setTimeout(()=>x(new Error('sw.js wird nicht aktiv')),20000))]));
+      srv.closeAllConnections();await new Promise(r=>srv.close(r));   // Server wirklich aus, nicht nur simuliert
+      await a.goto(url+'?offline');await a.waitForFunction(()=>window.renderMathInElement&&document.querySelector('.card.topic'),null,{timeout:8000});
+      const r=await a.evaluate(async()=>{const bad=[],k=Object.keys(SUBJ)[0],L=[...dlMed(k,'p'),...dlMed(k,'v')];await document.fonts.load('16px KaTeX_Main').catch(()=>bad.push('Formel-Schrift fehlt offline'));
+        laden();await new Promise(r=>setTimeout(r,300));if(!/ohne Internet/.test($('dl').textContent))bad.push('Seite „Herunterladen“ leer');
+        if(L.length){const c=await dlCache();await c.put(L[0],new Response('0123456789',{headers:{'content-type':'audio/mp4'}}));
+          for(const [h,w] of [['bytes=2-4','234'],['bytes=7-','789'],['bytes=-2','89']]){const x=await fetch(L[0],{headers:{range:h}});if(x.status!==206||await x.text()!==w)bad.push('gespeichertes Medium: '+h+' falsch')}
+          await dlDel(k,'p');await dlDel(k,'v');if((await c.keys()).length)bad.push('Medien löschen kaputt')}return bad});
+      errs.push(...r.map(x=>'Offline: '+x))}catch(e){errs.push('Offline-Nutzung kaputt: '+e.message.split('\n')[0])}
+    await cx.close();srv.close()}
   // kaputter Speicherstand darf die Seite nicht leer lassen
   const p2=await b.newPage();p2.on('pageerror',e=>errs.push('kaputter Speicher: '+e.message));
   const key=await p.evaluate(()=>SITE.key);await p2.addInitScript(k=>localStorage.setItem(k,'{kaputt'),key);await p2.goto('file://'+root+'/index.html');

@@ -51,6 +51,7 @@ Aufbau exakt wie `fm.js` / `steuer.js`, in dieser Reihenfolge:
 
 - `index.html`: `<script src="<fach>.js"></script>` **nach** `steuer.js` und **vor** `medien.js`.
 - `site.js`: in `hue:{…}` einen Farbton für das Fach ergänzen (0–360, deutlich anders als die vorhandenen: mathe 215, bwl 32, bau 12, fm 168, steuer 262).
+- Nach jeder Änderung an Erklärung, Spickzettel oder Formeln zuerst `node tools/pdf.js` (baut die Lernzettel-PDFs).
 - Nach jeder Änderung an einer `.js`- oder `.css`-Datei: `node tools/versionen.js` (setzt die `?v=`-Prüfsummen; `npm test` schlägt sonst fehl).
 - `README.md`: Absatz **<Fachname>** (`<fach>.js`, Quelle, Klausurrahmen): Themen mit `·` getrennt – wie bei Steuerlehre. In „Aufbau“ die Dateiliste ergänzen.
 

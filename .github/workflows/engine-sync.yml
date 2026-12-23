@@ -39,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node tools/versionen.js && git add index.html
+          node tools/versionen.js && git add index.html && for f in sw.js manifest.webmanifest; do if [ -f "$f" ]; then git add "$f"; fi; done
           npm ci
           npx playwright install --with-deps chromium
           npm test

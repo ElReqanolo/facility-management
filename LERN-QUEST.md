@@ -26,6 +26,12 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 
 **Videos** 🎬: Überblicksvideo je Fach auf der Fachseite (`video/<fach>.mp4`) und Themenvideos oben in der Erklärung (`video/<themen-id>.mp4`), eingetragen in `VIDEO` in `medien.js`. Erstellen, verkleinern und einbauen: `notebooklm/ANLEITUNG.md`.
 
+**Herunterladen** ⬇️ (Startseite unten „Zum Mitnehmen“ oder im Menü):
+
+- 📄 **Lernzettel als PDF**, pro Thema (Knopf „📄 PDF“) und pro Fach: Erklärung, Spickzettel und Formelsammlung. Die PDFs liegen in `pdf/`, die Liste dazu in `lernzettel.js`. Beides baut `node tools/pdf.js`.
+- 📲 **Als App installieren:** Beim ersten Besuch speichert `sw.js` die ganze Seite auf dem Gerät. Danach läuft sie ohne Internet, mit Internet kommt immer die neueste Version. Lernzettel-PDFs und Medien sind darin nicht enthalten.
+- 🎧 **Podcasts und Videos offline:** pro Fach speichern und wieder löschen. Vor dem Laden zeigt die Seite die Größe an. Die Dateien liegen im Browser-Speicher unter `<key>-medien`.
+
 ## Aufbau
 
 Nur diese Dateien sind je Seite verschieden (die Fächer und Themen):
@@ -33,13 +39,14 @@ Nur diese Dateien sind je Seite verschieden (die Fächer und Themen):
 - `site.js` – Titel, Name, Speicher-Schlüssel, Startfach, Farbe je Fach.
 - `<fach>.js` – je ein Fach: Fragenbank (`QB`), Generatoren (`G`), Themenliste mit Spickzettel, Erklärung (`lern`), Karteikarten, Eintrag `SUBJ.<fach>`.
 - `medien.js` und `podcast.js` – Videos, NotebookLM-Folgen, Lena-und-Tom-Skripte. Die Dateien selbst liegen im Medien-Repo des Semesters (siehe unten).
+- `lernzettel.js` und `pdf/` (aus `tools/pdf.js`), `sw.js` und `manifest.webmanifest` (aus `tools/versionen.js`) – automatisch erstellt, nicht von Hand ändern. `icon-*.png` – App-Symbol.
 - `index.html` – bei beiden gleich bis auf die `<script>`-Zeilen der Fach- und Mediendateien.
 - `README.md`, `notebooklm/` – was gelernt wird und die Quellen dafür.
 
 Alles andere ist bei beiden Seiten gleich, mit dem **Original in facility-management**:
 
 - `engine.js` + `engine.css` – Spiellogik und Design plus gemeinsame Helfer für die Fach-Dateien (`ri`, `pick`, `shuffle`, `de`, `eur`, `tn`, `mc`, `mcq`, `cls`, `KA`, `begriffe`).
-- `tools/` – `selftest.js` (`npm test`), `versionen.js`, `export-notebooklm.js`, `tts.py`.
+- `tools/` – `selftest.js` (`npm test`), `versionen.js`, `sw.js` (Vorlage für die Offline-Kopie), `pdf.js`, `export-notebooklm.js`, `tts.py`.
 - `katex/` (KaTeX 0.16.11, MIT-Lizenz), `.github/workflows/`, `package.json`, `package-lock.json`, `.gitignore`, `.graphifyignore`, diese Datei.
 
 **Neue Funktion bauen:** nur in facility-management. Der Testlauf dort testet die Änderung auch mit den Fächern von bwl-sportmanagement. Nach dem Merge übernimmt bwl-sportmanagement die gemeinsamen Dateien von selbst (Workflow „Engine übernehmen“, stündlich oder sofort über Actions → „Engine übernehmen“ → Run workflow), aber nur, wenn sein Selbsttest damit grün ist. Beide Seiten bleiben eigenständig: Jede hat ihre eigene Kopie und läuft weiter, wenn die andere offline ist. GitHub pausiert stündliche Workflows in Repos ohne Aktivität nach 60 Tagen; dann einmal von Hand starten.
@@ -59,7 +66,9 @@ Darin dieselben Ordner wie früher: `video/<id>.mp4`, `podcast/nlm/<name>.m4a`, 
 
 **Neues Fach:** eigene `<fach>.js` anlegen, in `index.html` vor `medien.js` einbinden, in `site.js` unter `hue` einen Farbton ergänzen. Mit `sem:2` (bis `sem:6`) im `SUBJ`-Eintrag erscheint es unter dem passenden Semester. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
 
-**Nach jeder Änderung an einer `.js`- oder `.css`-Datei:** `node tools/versionen.js`. Das setzt hinter jede Datei in `index.html` eine Prüfsumme (`?v=…`), damit der Browser die neue Version lädt. Der Selbsttest schlägt fehl, wenn es vergessen wurde.
+**Nach jeder Änderung an Erklärung, Spickzettel, Formeln oder Schaubildern:** `node tools/pdf.js` baut die betroffenen Lernzettel neu (braucht Playwright, siehe Selbsttest). Der Selbsttest nennt veraltete Lernzettel.
+
+**Nach jeder Änderung an einer `.js`- oder `.css`-Datei:** `node tools/versionen.js`. Das setzt hinter jede Datei in `index.html` eine Prüfsumme (`?v=…`), damit der Browser die neue Version lädt, und erneuert `sw.js` und das Manifest. Der Selbsttest schlägt fehl, wenn es vergessen wurde.
 
 ## Online stellen (GitHub Pages)
 

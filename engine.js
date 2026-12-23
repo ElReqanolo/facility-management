@@ -7,7 +7,7 @@ document.title=SITE.title;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-const G={},QB={},SUBJ={},VIDEO={},NLM={},POD={};   // füllen die Fach-Dateien, medien.js und podcast.js
+const G={},QB={},SUBJ={},VIDEO={},NLM={},POD={},PDF={};   // füllen die Fach-Dateien, medien.js, podcast.js und lernzettel.js
 // Zahlen deutsch formatieren (de), als Euro (eur), für KaTeX (tn)
 const de=(x,d=2)=>(Math.round(x*10**d)/10**d).toLocaleString('de-DE',{maximumFractionDigits:d});
 const eur=x=>de(x,2)+' €';
@@ -221,7 +221,7 @@ function menu(open){let m=$('menu');const bg=$('burger');
   <div class="msems" role="group" aria-label="Semester wählen"><small aria-hidden="true">Semester</small>${SEMS.map(n=>`<button class="msem${semN(n)?'':' empty'}" data-n="${n}" aria-pressed="false" aria-label="${n}. Semester${semN(n)?'':', kommt bald'}">${n}</button>`).join('')}</div></div>
   <div class="mbig" aria-hidden="true"></div><p class="msemlbl eyebrow" aria-live="polite"></p><ol class="mlist"></ol>
   <div class="mpage" aria-hidden="true"><span></span><i><b></b></i></div>
-  <div class="mfoot"><span>Level ${l} · ${rankOf(l)} · ${S.xp.toLocaleString('de-DE')} XP</span><span><button class="ml" data-a="subjects">Startseite</button><button class="ml" data-a="ranks">Ränge</button><button class="ml" data-a="toggleTheme">Hell / Dunkel</button></span></div>`;
+  <div class="mfoot"><span>Level ${l} · ${rankOf(l)} · ${S.xp.toLocaleString('de-DE')} XP</span><span><button class="ml" data-a="subjects">Startseite</button><button class="ml" data-a="ranks">Ränge</button><button class="ml" data-a="laden">Herunterladen</button><button class="ml" data-a="toggleTheme">Hell / Dunkel</button></span></div>`;
   document.body.appendChild(m);fx(m.querySelector('canvas'));bg.setAttribute('aria-expanded','true');
   const set=j=>{i=(j+B.length)%B.length;B.forEach((b,k)=>{const d=k-i,li=b.parentNode;li.style.setProperty('--d',d);li.classList.toggle('on',!d);li.classList.toggle('near',Math.abs(d)===1);b.tabIndex=d?-1:0});
     B.forEach(b=>{const n=b.firstChild;b.parentNode.style.setProperty('--c',n.offsetTop+n.offsetHeight/2+'px')});   // Abstand von Name zu Name, nicht von Kasten zu Kasten: die (unsichtbare) Beschreibung ist je Fach verschieden hoch
@@ -377,7 +377,8 @@ function homeBody(){const L=lvInfo(),tabs=(fn)=>`<div class="sems" role="tablist
   return`<div class="home"><section class="hudA">${ring(L.pct,92,7,`<b>${L.l}</b><small>Level</small>`)}<div class="hudAt"><p class="eyebrow">Dein Rang</p><h3>${L.re} ${L.rank}</h3><p>Noch <b>${L.need.toLocaleString('de-DE')} XP</b> bis Level ${L.l+1}${L.what?` · danach: ${L.what} ab Level ${L.nx}`:''}</p></div>
     <ul class="hudAc"><li><b>${S.tip||0}</b><span>💡 Tipp</span></li><li><b>${S.skip||0}</b><span>⏭️ Skip</span></li><li><b>${livesOf(L.l)}</b><span>❤️ Leben</span></li></ul>${jokerHelp()}</section>
     <h3 class="sect"><span>Studienverlauf</span></h3>${tabs(n=>`<i></i><b>${n}</b><small>${semN(n)?semN(n)+' Fächer':'bald'}</small>`)}
-    ${semPanels((d,i)=>`<div class="card topic rowA" style="--h:${d.h}" onclick="${go(d.k)}"><span class="rnum" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="rmain"><h3><span class="remo">${d.f.emo}</span> ${d.f.name}</h3><p class="mut">${d.f.desc}</p><span class="rbar" aria-hidden="true"><i style="width:${d.pc}%"></i></span><small class="rmeta">${d.T.length} Themen · ${d.pc} %</small></div><div class="rstat"><b>${d.T.length}</b> Themen<br><b>${d.ok}</b> richtig<br><span class="stars">★</span> <b>${d.full}</b>/${d.T.length} gemeistert</div>${ring(d.pc,64,5,d.pc+'%')}<button class="go" onclick="event.stopPropagation();${go(d.k)}" aria-label="${d.f.name} lernen">Lernen</button></div>`)}</div>`;}
+    ${semPanels((d,i)=>`<div class="card topic rowA" style="--h:${d.h}" onclick="${go(d.k)}"><span class="rnum" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="rmain"><h3><span class="remo">${d.f.emo}</span> ${d.f.name}</h3><p class="mut">${d.f.desc}</p><span class="rbar" aria-hidden="true"><i style="width:${d.pc}%"></i></span><small class="rmeta">${d.T.length} Themen · ${d.pc} %</small></div><div class="rstat"><b>${d.T.length}</b> Themen<br><b>${d.ok}</b> richtig<br><span class="stars">★</span> <b>${d.full}</b>/${d.T.length} gemeistert</div>${ring(d.pc,64,5,d.pc+'%')}<button class="go" onclick="event.stopPropagation();${go(d.k)}" aria-label="${d.f.name} lernen">Lernen</button></div>`)}
+    ${APP||Object.keys(PDF).length?`<h3 class="sect"><span>Zum Mitnehmen</span></h3><div class="acts"><div class="act" onclick="laden()"><span class="ae" aria-hidden="true">⬇️</span><div><h3>Herunterladen</h3><p class="mut">Lernzettel als PDF${APP?', die Seite als App und Podcasts oder Videos für unterwegs':' für jedes Fach'}.</p></div><button class="go" onclick="event.stopPropagation();laden()">Öffnen</button></div></div>`:''}</div>`;}
 // ---------- Semester ----------
 // Fach-Datei legt das Semester mit sem:N in SUBJ fest (ohne Angabe: 1). Leere Semester zeigen eine „kommt bald“-Bühne.
 const SEMS=[1,2,3,4,5,6],curSem=()=>SEMS.includes(S.sem)?S.sem:1,semN=n=>Object.values(SUBJ).filter(f=>(f.sem||1)===n).length;
@@ -389,7 +390,7 @@ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.close
   const n={ArrowLeft:curSem()-1,ArrowRight:curSem()+1,Home:1,End:6}[e.key];semTab(Math.min(6,Math.max(1,n)));$('semt'+curSem()).focus()});
 function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics(),k=kkStat(T),two=n=>String(n).padStart(2,'0');$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';
   show(`<div class="page"><section class="hero sm"><p class="eyebrow">${F.sem||1}. Semester · ${T.length} Themen</p><h2 class="display">${F.name}</h2><p class="lead">Lies zuerst die <b>Erklärung</b>, dann sammle XP beim <b>Üben</b>. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p></section>
-<nav class="crumbs"><button class="sec" onclick="subjects()">← Alle Fächer</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</nav>
+<nav class="crumbs"><button class="sec" onclick="subjects()">← Alle Fächer</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}${pdfBtn(S.f,'📄 Alle Lernzettel (PDF)')}</nav>
 <h3 class="sect"><span>Training</span></h3>
 <div class="acts"><div class="act" onclick="start(null)"><span class="ae" aria-hidden="true">👾</span><div><h3>Boss-Kampf</h3><p class="mut">10 gemischte Aufgaben · ${livesOf(lvlOf())} Leben · Rekord <b>${S[recK()]||0}</b></p></div><button class="go" onclick="event.stopPropagation();start(null)">Kampf starten</button></div>
 <div class="act" onclick="pruefung()"><span class="ae" aria-hidden="true">📝</span><div><h3>Prüfungsmodus</h3><p class="mut">Gemischte Aufgaben aus allen Themen, ein Versuch pro Aufgabe, am Ende eine Auswertung pro Thema und alle Fragen im Rückblick${((S.px||{})[S.f])?` · zuletzt <b>${S.px[S.f].p} %</b>`:''}.</p></div><button class="go" onclick="event.stopPropagation();pruefung()">Prüfung starten</button></div>
@@ -397,20 +398,65 @@ function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topi
 ${F.card?`<div class="fnote">${F.card}</div>`:''}
 <h3 class="sect"><span>Themen</span></h3>
 <div class="subs">${T.map((t,i)=>{const st=S.t[t.id]||{ok:0};return`<div class="trow"><span class="rnum" aria-hidden="true">${two(i+1)}</span><div class="tmain"><h3>${t.emo} ${t.name}</h3><p class="rmeta"><span class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</span> ${st.ok} richtig gelöst</p><span class="rbar" aria-hidden="true"><i style="width:${Math.min(100,st.ok/30*100)}%"></i></span>
-  <div class="tlinks"><button class="sec" onclick="lern('${t.id}')">📖 Erklärung</button>${VIDEO[t.id]?`<button class="sec" onclick="lern('${t.id}')">🎬 Video</button>`:''}${POD[t.id]||NLM[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div><button class="go" onclick="start('${t.id}')">Üben</button></div>`}).join('')}</div>
+  <div class="tlinks"><button class="sec" onclick="lern('${t.id}')">📖 Erklärung</button>${VIDEO[t.id]?`<button class="sec" onclick="lern('${t.id}')">🎬 Video</button>`:''}${POD[t.id]||NLM[t.id]?`<button class="sec" onclick="pod('${t.id}')">🎧 Podcast</button>`:''}<button class="sec" onclick="kk('${t.id}')">🗂️ Karten</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}${pdfBtn(t.id,'📄 PDF')}</div></div><button class="go" onclick="start('${t.id}')">Üben</button></div>`}).join('')}</div>
 ${VIDEO[S.f]||NLM[S.f]?`<h3 class="sect"><span>Hören & Sehen</span></h3>`:''}
 ${VIDEO[S.f]?`<div class="media"><h3>🎬 Überblicksvideo: ${VIDEO[S.f]}</h3><p class="mut">Das ganze Fach in etwa zehn Minuten – gut als Einstieg oder zum Wiederholen kurz vor der Klausur.</p><video id="vid" controls preload="metadata" playsinline src="${MED('video/'+S.f+'.mp4')}"></video></div>`:''}
 ${NLM[S.f]?`<div class="media"><h3>🎧 Podcast zum ganzen Fach</h3><p class="mut">Wiederholung über alle Themen mit den typischen Klausurfallen. Folgen zu einzelnen Themen findest du am jeweiligen Thema.</p>${NLM[S.f].map(([f,n])=>`<div class="ep"><b>${n}</b><audio controls preload="none" src="${MED('podcast/nlm/'+f+'.m4a')}"></audio></div>`).join('')}</div>`:''}
 <p class="mut">${F.hint||''}</p></div>`)}
-function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory">${back()}<div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory">${back()}<div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button>${pdfBtn(id)}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
-function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory">${back()}<div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${VIDEO[id]?`<h3>🎬 Video: ${VIDEO[id]}</h3><video id="tvid" controls preload="metadata" playsinline src="${MED('video/'+id+'.mp4')}" style="width:100%;border-radius:8px"></video>`:''}${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
+function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory">${back()}<div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${VIDEO[id]?`<h3>🎬 Video: ${VIDEO[id]}</h3><video id="tvid" controls preload="metadata" playsinline src="${MED('video/'+id+'.mp4')}" style="width:100%;border-radius:8px"></video>`:''}${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}${pdfBtn(id)}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function pod(id){const T=fach().topics(),i=T.findIndex(x=>x.id===id),t=T[i],nx=T.slice(i+1).find(x=>POD[x.id]||NLM[x.id]),E=NLM[id];
   show(`<div class="card theory">${back()}<div class="tag">🎧 Podcast${E?'':' · Lena erklärt, Tom fragt'}</div><h2>${t.emo} ${t.name}</h2>${E?E.map(([f,n])=>`<p style="margin:.6rem 0 .2rem"><b>${n}</b></p><audio controls preload="metadata" src="${MED('podcast/nlm/'+f+'.m4a')}" style="width:100%"></audio>`).join(''):`<audio controls preload="metadata" src="${MED('podcast/'+id+'.mp3')}" style="width:100%"></audio>`}
   <div class="row" role="group" aria-label="Tempo">${[1,1.25,1.5,1.75].map(v=>`<button class="sec" aria-pressed="${v===1}" onclick="document.querySelectorAll('audio').forEach(a=>a.playbackRate=${v});this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${de(v)}×</button>`).join('')}</div>
   ${E?'':`<details><summary>Skript mitlesen</summary>${POD[id].split('\n').map(l=>`<p><b>${l.startsWith('LENA')?'Lena':'Tom'}:</b> ${l.slice(l.indexOf(': ')+2)}</p>`).join('')}</details>`}
   <div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="lern('${id}')">📖 Erklärung</button>${nx?`<button class="sec" onclick="pod('${nx.id}')">Nächste Folge ▶</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function formeln(id){const T=fach().topics().filter(t=>t.formeln&&(!id||t.id===id));show(`<div class="card theory">${back()}<div class="tag">📋 Formelsammlung</div><h2>${id?T[0].name:fach().name}</h2>${T.map(t=>(id?'':`<h3>${t.emo} ${t.name}</h3>`)+t.formeln).join('')}<div class="row">${id?`<button onclick="start('${id}')">Jetzt üben</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
+// ---------- Herunterladen: Lernzettel als PDF, Seite als App, Podcasts und Videos offline ----------
+// Lernzettel baut tools/pdf.js; lernzettel.js sagt, welche es gibt (PDF[id] = Prüfsumme des Inhalts). lzQuelle = alles, was im Lernzettel eines Themas oder Fachs steht
+const lzQuelle=id=>(SUBJ[id]?SUBJ[id].topics():Object.values(SUBJ).flatMap(f=>f.topics()).filter(t=>t.id===id)).map(t=>[t.emo,t.name,t.theory,t.formeln||'',t.lern||''].join('\n')).join('\n');
+const pdfName=(k,id)=>`Lernzettel ${SUBJ[k].name}${id===k?'':' - '+SUBJ[k].topics().find(t=>t.id===id).name}.pdf`.replace(/[?"<>|*]+/g,'').replace(/[\\/:]+/g,'-');
+const pdfBtn=(id,txt='📄 Lernzettel (PDF)',k=S.f)=>PDF[id]?`<a class="btn sec" href="pdf/${id}.pdf?v=${PDF[id]}" download="${escH(pdfName(k,id))}" onclick="return pdfOk(this)">${txt}</a>`:'';
+function pdfOk(a){if(navigator.onLine!==false)return true;let h=a.parentNode.querySelector('.pdfoff');if(!h){h=document.createElement('p');h.className='mut pdfoff';h.setAttribute('role','status');a.after(h)}h.textContent='Zum Herunterladen brauchst du kurz Internet. Den Inhalt findest du auch offline unter Erklärung und Spickzettel.';return false}
+// App: sw.js legt alle Dateien der Seite auf dem Gerät ab. Nur online (https) und wenn die Seite ein Manifest hat; per Doppelklick geöffnet (file://) läuft sie ohnehin offline
+const APP=!!document.querySelector('link[rel=manifest]')&&'serviceWorker' in navigator&&'caches' in window&&/^http/.test(location.protocol);
+let instEv=null,appOk=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;dlDraw()});
+addEventListener('appinstalled',()=>{instEv=null;dlDraw()});
+if(APP){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(()=>{appOk=true;dlDraw()})}
+const alsApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function install(){if(!instEv)return;const e=instEv;instEv=null;e.prompt();await e.userChoice.catch(()=>{});dlDraw()}
+// Medien eines Fachs. Gespeichert wird im Cache <key>-medien, abgespielt über sw.js
+const dlMed=(k,art)=>{const ids=[k,...SUBJ[k].topics().map(t=>t.id)],base=(SITE.medien||'').replace('{n}',SUBJ[k].sem||1);
+  return[...new Set(art==='v'?ids.filter(i=>VIDEO[i]).map(i=>`video/${i}.mp4`):ids.flatMap(i=>NLM[i]?NLM[i].map(([f])=>`podcast/nlm/${f}.m4a`):POD[i]?[`podcast/${i}.mp3`]:[]))].map(p=>new URL(base+p,location.href).href)};
+const dlCache=()=>caches.open(SITE.key+'-medien'),dlMB=b=>b>=1e9?de(b/1e9,1)+' GB':Math.max(1,Math.round(b/1e6))+' MB';
+const DL={};   // laufende Downloads und Rückfragen: '<fach>-<v|p>' → {st:'frage'|'laden'|'fehler', …}
+async function dlAsk(k,art){const key=k+'-'+art,L=dlMed(k,art);DL[key]={st:'pruef'};dlDraw();
+  try{const c=await dlCache(),off=(await Promise.all(L.map(async u=>await c.match(u)?null:u))).filter(Boolean);
+    const gr=await Promise.all(off.map(async u=>{const r=await fetch(u,{method:'HEAD'});if(!r.ok)throw 0;return+r.headers.get('content-length')||0}));
+    DL[key]={st:'frage',off,mb:gr.reduce((a,b)=>a+b,0)}}catch(e){DL[key]={st:'fehler',t:'Keine Verbindung. Versuch es mit Internet noch einmal.'}}dlDraw()}
+async function dlLoad(k,art){const key=k+'-'+art,d=DL[key];if(!d||d.st!=='frage')return;const off=d.off;DL[key]={st:'laden',i:0,n:off.length};dlDraw();
+  try{navigator.storage?.persist?.().catch(()=>{});const c=await dlCache();
+    for(const u of off){if(DL[key]?.stop)break;const r=await fetch(u);if(r.status!==200)throw 0;await c.put(u,r);DL[key].i++;dlDraw()}delete DL[key]}
+  catch(e){DL[key]={st:'fehler',t:e&&e.name==='QuotaExceededError'?'Der Speicher auf deinem Gerät reicht nicht. Lösche etwas oder lade nur die Podcasts.':'Abgebrochen. Was schon geladen ist, bleibt gespeichert; tippe noch einmal zum Weiterladen.'}}dlDraw()}
+async function dlDel(k,art){const c=await dlCache();await Promise.all(dlMed(k,art).map(u=>c.delete(u)));delete DL[k+'-'+art];dlDraw()}
+function dlNo(key){if(DL[key]?.st==='laden')DL[key].stop=true;else delete DL[key];dlDraw()}
+async function dlRow(k,art,c){const L=dlMed(k,art);if(!L.length)return'';const key=k+'-'+art,d=DL[key]||{},da=(await Promise.all(L.map(u=>c.match(u)))).filter(Boolean).length,
+    was=art==='v'?'🎬 Videos':'🎧 Podcasts',A=`'${k}','${art}'`,b=(f,t,s='')=>`<button class="${s}" onclick="${f}">${t}</button>`;
+  const [t,x]=d.st==='pruef'?['Größe wird geprüft …','']:d.st==='frage'?[`${d.off.length} Dateien, ${dlMB(d.mb)}. Am besten im WLAN laden.`,b(`dlLoad(${A})`,'Laden')+b(`dlNo('${key}')`,'Abbrechen','sec')]
+    :d.st==='laden'?[d.stop?'Wird nach dieser Datei angehalten …':`${d.i} von ${d.n} geladen. Lass die Seite so lange offen.`,d.stop?'':b(`dlNo('${key}')`,'Anhalten','sec')]
+    :[d.st==='fehler'?d.t:da===L.length?`✅ Alle ${L.length} offline gespeichert`:da?`${da} von ${L.length} offline gespeichert`:`${L.length} ${L.length===1?'Datei':'Dateien'}`,(da<L.length?b(`dlAsk(${A})`,da?'Rest speichern':'Offline speichern'):'')+(da?b(`dlDel(${A})`,'Löschen','sec'):'')];
+  return`<div class="dlr"><div><b>${was}</b><small class="mut" role="status">${t}</small></div><div class="dlb">${x}</div></div>`}
+let dlN=0;
+async function dlDraw(){if(!$('dl'))return;const n=++dlN,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inst=alsApp()?'<p>✅ Du benutzt die Seite gerade als App.</p>':instEv?'<p>Die Lernseite kommt als eigenes Symbol auf deinen Startbildschirm und öffnet sich wie eine App.</p><div class="row"><button onclick="install()">App installieren</button></div>'
+    :ios?'<p>Öffne die Seite in Safari, tippe unten auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>.</p>':'<p>Öffne das Menü deines Browsers (⋮) und tippe auf <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>. Falls die App schon installiert ist, findest du sie bei deinen Apps.</p>';
+  const c=APP?await dlCache():null,M=c?await Promise.all(Object.keys(SUBJ).map(async k=>[k,(await dlRow(k,'p',c))+(await dlRow(k,'v',c))])):[];
+  if(n!==dlN||!$('dl'))return;
+  $('dl').innerHTML=(APP?`<h3>📲 Als App installieren</h3>${inst}<p class="mut" role="status">${appOk?'✅ Erklärungen, Aufgaben, Karteikarten und Schaubilder funktionieren auf diesem Gerät auch ohne Internet.':'Die Seite wird gerade für die Nutzung ohne Internet gespeichert …'}</p>`:'')
+    +(Object.keys(PDF).length?`<h3>📄 Lernzettel als PDF</h3><p>Pro Fach ein PDF mit allen Themen: Erklärung, Spickzettel und Formeln. Einzelne Themen lädst du auf der Seite des Fachs herunter.</p><div class="dlp">${Object.entries(SUBJ).map(([k,f])=>pdfBtn(k,f.emo+' '+f.name,k)).join('')}</div>`:'')
+    +(M.some(([,h])=>h)?`<h3>🎧 Podcasts und Videos offline</h3><p>Einmal speichern, danach laufen sie in der Lernseite ohne Internet.</p>${M.filter(([,h])=>h).map(([k,h])=>`<h4>${SUBJ[k].emo} ${SUBJ[k].name}</h4>${h}`).join('')}`:'')}
+function laden(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<div class="card theory"><nav class="crumbs back"><button class="sec" onclick="subjects()">← Alle Fächer</button></nav><div class="tag">⬇️ Herunterladen</div><h2>Lernen ohne Internet</h2><div id="dl"></div></div>`);dlDraw()}
 
 // ---------- Karteikarten (Leitner-System) ----------
 // Fach 0 = neu bzw. nicht gewusst (kommt in derselben Runde wieder), Fach 1–5 = so viele Tage Pause bis zur nächsten Abfrage
