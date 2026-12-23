@@ -30,6 +30,7 @@ An die bestehenden Einträge anhängen. Vorhandene Fragen nicht umformulieren un
 ## Abschluss (immer)
 
 ```bash
+node tools/pdf.js        # Lernzettel-PDFs neu bauen
 node tools/versionen.js
 npm test
 ```
